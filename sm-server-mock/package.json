@@ -1,0 +1,19 @@
+{
+  "name": "server-mock-nivola",
+  "version": "1.0.0",
+  "description": "server nivola",
+  "main": "index.js",
+  "scripts": {
+    "test": "test"
+  },
+  "author": "ahmad nazha",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.17.1",
+    "form-data": "^4.0.4",
+    "https": "^1.0.0",
+    "multer": "^2.0.1",
+    "node-fetch": "^2.7.0"
+  }
+}

@@ -1,0 +1,407 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.6'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'eclipse'
+    id 'org.openapi.generator' version '7.15.0'
+    id 'com.diffplug.spotless' version '6.25.0'
+}
+
+group = 'com.sm'
+version = '0.0.1-SNAPSHOT'
+description = 'SM Momsy Maritime Order Management System'
+
+java {
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    set('springCloudVersion', "2025.0.0")
+    set('mapstructVersion', "1.6.2")
+    set('querydslVersion', "5.1.0")
+    set('springdocVersion', "2.7.0")
+    set('hypersistenceVersion', "3.7.3")
+    set('openapiGeneratorVersion', "7.15.0")
+}
+
+dependencies {
+    // Spring Boot Starters
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-websocket'
+    implementation 'org.springframework.boot:spring-boot-starter-batch'
+    implementation 'org.springframework.boot:spring-boot-starter-quartz'
+    
+    // Spring Security
+    implementation 'org.springframework.security:spring-security-messaging'
+    
+    // Spring Session with Redis
+    implementation 'org.springframework.session:spring-session-data-redis'
+    
+    // Spring Cloud
+    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+    implementation 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j'
+    
+    // Database
+    runtimeOnly 'org.postgresql:postgresql'
+    
+    // Hypersistence Utils for PostgreSQL arrays and JSONB
+    implementation "io.hypersistence:hypersistence-utils-hibernate-63:${hypersistenceVersion}"
+    
+    // QueryDSL
+    implementation "com.querydsl:querydsl-jpa:${querydslVersion}:jakarta"
+    annotationProcessor "com.querydsl:querydsl-apt:${querydslVersion}:jakarta"
+    annotationProcessor "jakarta.persistence:jakarta.persistence-api"
+    annotationProcessor "jakarta.annotation:jakarta.annotation-api"
+    
+    // MapStruct
+    implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+    annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+    
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+    
+    // JWT
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+    
+    // SpringDoc OpenAPI (Swagger)
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
+    
+    // OpenAPI Generator - necessario per i client generati
+    implementation 'org.openapitools:jackson-databind-nullable:0.2.6'
+    
+    // Utilities
+    implementation 'org.apache.commons:commons-lang3'
+    implementation 'commons-codec:commons-codec'
+    
+    // Development
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.springframework.batch:spring-batch-test'
+    testImplementation 'com.h2database:h2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
+}
+
+// IMPORTANT: Order matters for annotation processors
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += [
+        '-parameters',
+        '-Xlint:unchecked',
+        '-Xlint:deprecation'
+    ]
+    options.annotationProcessorPath = configurations.annotationProcessor
+}
+
+compileJava {
+    options.compilerArgs += ['-parameters']
+    // NON dipende dalla generazione automatica - i client vanno generati manualmente
+}
+
+// Add generated sources to source sets
+sourceSets {
+    main {
+        java {
+            srcDirs = [
+                'src/main/java', 
+                'build/generated/sources/annotationProcessor/java/main',
+                'build/generated/openapi/src/main/java'
+            ]
+        }
+    }
+}
+
+// ============================================
+// OPENAPI GENERATOR TASKS
+// ============================================
+// Configurazione Spotless - SOLO per codice generato OpenAPI
+spotless {
+    java {
+        // Applica SOLO ai file generati
+        target 'build/generated/openapi/**/*.java'
+        
+        // Formatter
+        googleJavaFormat('1.19.2')  // Versione più recente
+        
+        // Rimuovi import non usati
+        removeUnusedImports()
+        
+        // Sostituisci wildcard imports con import specifici
+        replaceRegex 'Remove wildcard imports', 
+            'import org\\.hibernate\\.validator\\.constraints\\.\\*;', 
+            ''
+            
+        // Ordina import
+        importOrder()
+        
+        // Formattazione finale
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+// Task per generare il client Maersk
+task generateMaerskClient(type: org.openapitools.generator.gradle.plugin.tasks.GenerateTask) {
+	group = 'openapi-clients'
+    description = 'Genera il client Java per le API Maersk'
+
+    generatorName = 'java'
+    library = 'restclient'
+    inputSpec = "$rootDir/src/main/resources/openapi/maersk-api.yaml"
+    outputDir = "$buildDir/generated/openapi"
+    apiPackage = 'com.sm.oms.client.maersk.api'
+    modelPackage = 'com.sm.oms.client.maersk.model'
+    invokerPackage = 'com.sm.oms.client.maersk.invoker'
+
+    generateApiTests = false
+    generateModelTests = false
+    generateApiDocumentation = false
+    generateModelDocumentation = false
+
+    configOptions = [
+        java8: 'false',
+        dateLibrary: 'java8',
+        useJakartaEe: 'true',
+        useBeanValidation: 'true',
+        performBeanValidation: 'true',
+        openApiNullable: 'false',
+        serializationLibrary: 'jackson',
+        useOptional: 'false',
+        interfaceOnly: 'false',
+        skipDefaultInterface: 'false',
+        documentationProvider: 'none',
+        annotationLibrary: 'none',
+        hideGenerationTimestamp: 'true',
+        useEnumCaseInsensitive: 'false',
+        useOneOfDiscriminatorLookup: 'true',
+        legacyDiscriminatorBehavior: 'false',
+        containerDefaultToNull: 'true',
+        library: 'restclient',
+        developerEmail: "ahmad.nazha@libero.it",
+        developerName: "Ahmad Nazha",
+        developerOrganization: "SM-Momsy",
+        
+        // QUESTE SONO LE OPZIONI CHIAVE PER RISOLVERE IL PROBLEMA:
+        //unaliasSchema: 'true',  // Evita gli "Inner" classes
+        resolveAllOfMaxDepth: '10',
+        resolveAllOfMaxProperties: '500',
+    ]
+
+    additionalProperties = [
+        removeEnumValuePrefix: 'false',
+        hideGenerationTimestamp: 'true',
+        // IMPORTANTE: Questa opzione controlla come vengono generati gli schema inline
+        disallowAdditionalPropertiesIfNotPresent: 'false'
+    ]
+    
+    typeMappings = [:]
+    importMappings = [:]
+    validateSpec = false
+    
+    // AGGIUNGI QUESTO per forzare nomi corretti
+    /*schemaMappings = [
+        'Event': 'Event',
+        'ShipmentEvent': 'ShipmentEvent', 
+        'TransportEvent': 'TransportEvent',
+        'EquipmentEvent': 'EquipmentEvent',
+        'Events': 'Events'
+    ]*/
+}
+
+// Task per generare il client MSC
+task generateMscClient(type: org.openapitools.generator.gradle.plugin.tasks.GenerateTask) {
+    group = 'openapi-clients'
+    description = 'Genera il client Java per le API MSC'
+    
+    generatorName = 'java'
+    library = 'restclient'
+    inputSpec = "$rootDir/src/main/resources/openapi/msc-api.json"
+    outputDir = "$buildDir/generated/openapi"
+    
+    apiPackage = 'com.sm.oms.client.msc.api'
+    modelPackage = 'com.sm.oms.client.msc.model'
+    invokerPackage = 'com.sm.oms.client.msc.invoker'
+    
+    generateApiTests = false
+    generateModelTests = false
+    generateApiDocumentation = false
+    generateModelDocumentation = false
+    
+    configOptions = [
+	    java8: 'false',
+	    dateLibrary: 'java8',
+	    useJakartaEe: 'true',
+	    useBeanValidation: 'true',
+	    performBeanValidation: 'true',
+	    openApiNullable: 'false',
+	    serializationLibrary: 'jackson',
+	    useOptional: 'false',
+	    interfaceOnly: 'false',
+	    skipDefaultInterface: 'false',
+	    documentationProvider: 'none',
+	    annotationLibrary: 'none',
+	    hideGenerationTimestamp: 'true',
+	    useEnumCaseInsensitive: 'false',
+	    //additionalModelTypeAnnotations: '@lombok.Data @lombok.NoArgsConstructor @lombok.AllArgsConstructor @lombok.Builder',
+	    containerDefaultToNull: 'true',
+	    library: 'restclient',
+	    developerEmail       : "ahmad.nazha@libero.it",
+        developerName        : "Ahmad Nazha",
+        developerOrganization: "SM-Momsy",
+	]
+	
+	// E aggiungi ANCHE questo:
+	additionalProperties = [
+	    removeEnumValuePrefix: 'false',
+	    hideGenerationTimestamp: 'true'
+	]
+    typeMappings = [:]
+    importMappings = [:]
+    validateSpec = false
+}
+
+task generateHapagLloydClient(type: org.openapitools.generator.gradle.plugin.tasks.GenerateTask) {
+    group = 'openapi-clients'
+    description = 'Genera il client Java per le API hapag-lloyd'
+    
+    generatorName = 'java'
+    library = 'restclient'
+    inputSpec = "$rootDir/src/main/resources/openapi/hapag-lloyd.yaml"
+    outputDir = "$buildDir/generated/openapi"
+    
+    apiPackage = 'com.sm.oms.client.hapag.api'
+    modelPackage = 'com.sm.oms.client.hapag.model'
+    invokerPackage = 'com.sm.oms.client.hapag.invoker'
+    
+    generateApiTests = false
+    generateModelTests = false
+    generateApiDocumentation = false
+    generateModelDocumentation = false
+    
+    configOptions = [
+	    java8: 'false',
+	    dateLibrary: 'java8',
+	    useJakartaEe: 'true',
+	    useBeanValidation: 'true',
+	    performBeanValidation: 'true',
+	    openApiNullable: 'false',
+	    serializationLibrary: 'jackson',
+	    useOptional: 'false',
+	    interfaceOnly: 'false',
+	    skipDefaultInterface: 'false',
+	    documentationProvider: 'none',
+	    annotationLibrary: 'none',
+	    hideGenerationTimestamp: 'true',
+	    useEnumCaseInsensitive: 'false',
+	    //additionalModelTypeAnnotations: '@lombok.Data @lombok.NoArgsConstructor @lombok.AllArgsConstructor @lombok.Builder',
+	    containerDefaultToNull: 'true',
+	    library: 'restclient',
+	    developerEmail       : "ahmad.nazha@libero.it",
+        developerName        : "Ahmad Nazha",
+        developerOrganization: "SM-Momsy",
+	]
+	
+	// E aggiungi ANCHE questo:
+	additionalProperties = [
+	    removeEnumValuePrefix: 'false',
+	    hideGenerationTimestamp: 'true'
+	]
+    typeMappings = [:]
+    importMappings = [:]
+    validateSpec = false
+}
+
+// Task aggregato per generare tutti i client
+task generateAllClients {
+    group = 'openapi-clients'
+    description = 'Genera tutti i client OpenAPI'
+    dependsOn 'generateMaerskClient', 'generateHapagLloydClient', 'generateMscClient'
+}
+
+// Task per pulire i client generati
+task cleanGeneratedClients(type: Delete) {
+    group = 'openapi-clients'
+    description = 'Elimina tutti i client generati'
+    delete "$buildDir/generated/openapi"
+}
+
+// Aggiungi clean dei client al task clean principale
+clean.dependsOn cleanGeneratedClients
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Clean generated sources
+clean {
+    delete 'build/generated'
+}
+
+task cleanBuildCompileNoTest {
+    description = 'Esegue clean, build/compile, e aggiorna la configurazione Eclipse (saltando i test).'
+    group = 'build'
+    
+    dependsOn clean, tasks.named('cleanEclipse'), generateMaerskClient, spotlessApply, compileJava, build, 
+              tasks.named('eclipse')
+
+    doFirst {
+        tasks.named('test') {
+            enabled = false
+        }
+    }
+    
+    doLast {
+        println 'Build/Compile completato e configurazione Eclipse aggiornata.'
+    }
+}
+
+task formatGeneratedClients {
+    group = 'openapi-clients'
+    description = 'Formatta i client OpenAPI generati con Spotless'
+    dependsOn 'spotlessApply'
+}
+
+tasks.named("spotlessJava") {
+    dependsOn(tasks.named("generateMaerskClient"))
+    dependsOn(tasks.named("generateMscClient"))
+    dependsOn(tasks.named("generateHapagLloydClient"))
+    
+}
+
+tasks.named('compileJava') {
+    // Dipendenza da Maersk e MSC per compilare i client generati
+    dependsOn 'generateMaerskClient', 'generateMscClient', 'generateHapagLloydClient'
+}

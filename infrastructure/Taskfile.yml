@@ -1,0 +1,125 @@
+version: '3'
+
+interval: 1s
+
+vars:
+  NAMESPACE: sm-momsy
+  POSTGRES_CHART_VERSION: 13.2.24
+  REDIS_CHART_VERSION: 18.4.0
+  POSTGRES_VALUES: ./values/sm-momsy-postgresql-values.yaml
+  REDIS_VALUES: ./values/sm-momsy-redis-values.yaml
+  POSTGRES_VOLUME: ./manifests/sm-momsy-postgresql-volume.yaml
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  deploy:
+    desc: Deploy complete infrastructure (PostgreSQL + Redis) to Kubernetes
+    cmds:
+      - echo "🚀 Deploying SM Momsy infrastructure..."
+      - kubectl config use-context rancher-desktop
+      - kubectl create namespace {{.NAMESPACE}} || true
+      - echo "📦 Applying PostgreSQL persistent volume..."
+      - kubectl apply -n {{.NAMESPACE}} -f {{.POSTGRES_VOLUME}}
+      - echo "📥 Adding Bitnami Helm repository..."
+      - helm repo add bitnami https://charts.bitnami.com/bitnami
+      - helm repo update
+      - echo "🐘 Deploying PostgreSQL..."
+      - helm upgrade --install postgresql bitnami/postgresql --version {{.POSTGRES_CHART_VERSION}} -n {{.NAMESPACE}} --values {{.POSTGRES_VALUES}}
+      - echo "🔴 Deploying Redis..."
+      - helm upgrade --install redis bitnami/redis --version {{.REDIS_CHART_VERSION}} -n {{.NAMESPACE}} --values {{.REDIS_VALUES}}
+      - echo "✅ Infrastructure deployed successfully!"
+      - echo ""
+      - task: status
+
+  undeploy:
+    desc: Remove all infrastructure components from Kubernetes
+    cmds:
+      - echo "🗑️  Removing SM Momsy infrastructure..."
+      - kubectl config use-context rancher-desktop
+      - echo "Uninstalling Helm releases..."
+      - helm uninstall -n {{.NAMESPACE}} postgresql || true
+      - helm uninstall -n {{.NAMESPACE}} redis || true
+      - echo "Deleting persistent volume..."
+      - kubectl delete -n {{.NAMESPACE}} -f {{.POSTGRES_VOLUME}} || true
+      - echo "Deleting namespace..."
+      - kubectl delete namespace {{.NAMESPACE}} || true
+      - echo "✅ Infrastructure removed successfully!"
+
+  status:
+    desc: Check status of all infrastructure components
+    cmds:
+      - echo "📊 Infrastructure Status:"
+      - echo ""
+      - echo "--- Namespace ---"
+      - kubectl get namespace {{.NAMESPACE}} || echo "Namespace not found"
+      - echo ""
+      - echo "--- Pods ---"
+      - kubectl get pods -n {{.NAMESPACE}} || echo "No pods found"
+      - echo ""
+      - echo "--- Services ---"
+      - kubectl get svc -n {{.NAMESPACE}} || echo "No services found"
+      - echo ""
+      - echo "--- Persistent Volumes ---"
+      - kubectl get pv -n {{.NAMESPACE}} || echo "No PVs found"
+      - echo ""
+      - echo "--- Persistent Volume Claims ---"
+      - kubectl get pvc -n {{.NAMESPACE}} || echo "No PVCs found"
+
+  logs-postgres:
+    desc: View PostgreSQL logs
+    cmds:
+      - kubectl logs -n {{.NAMESPACE}} -l app.kubernetes.io/name=postgresql -f
+
+  logs-redis:
+    desc: View Redis logs
+    cmds:
+      - kubectl logs -n {{.NAMESPACE}} -l app.kubernetes.io/name=redis -f
+
+  port-forward-postgres:
+    desc: Port-forward PostgreSQL to localhost:5432
+    cmds:
+      - echo "🔌 Port-forwarding PostgreSQL to localhost:5432..."
+      - echo "Press Ctrl+C to stop"
+      - kubectl port-forward -n {{.NAMESPACE}} svc/postgresql 5432:5432
+
+  port-forward-redis:
+    desc: Port-forward Redis to localhost:6379
+    cmds:
+      - echo "🔌 Port-forwarding Redis to localhost:6379..."
+      - echo "Press Ctrl+C to stop"
+      - kubectl port-forward -n {{.NAMESPACE}} svc/redis-master 6379:6379
+
+  connect-postgres:
+    desc: Connect to PostgreSQL using psql (requires psql installed)
+    cmds:
+      - echo "🐘 Connecting to PostgreSQL..."
+      - kubectl run -n {{.NAMESPACE}} psql-client --rm -i --tty --image postgres:15 -- psql -h postgresql.{{.NAMESPACE}}.svc.cluster.local -U sm_momsy_user -d sm_momsy_db
+
+  connect-redis:
+    desc: Connect to Redis using redis-cli
+    cmds:
+      - echo "🔴 Connecting to Redis..."
+      - kubectl run -n {{.NAMESPACE}} redis-client --rm -i --tty --image redis:7 -- redis-cli -h redis-master.{{.NAMESPACE}}.svc.cluster.local
+
+  backup-postgres:
+    desc: Backup PostgreSQL database
+    cmds:
+      - echo "💾 Creating PostgreSQL backup..."
+      - kubectl exec -n {{.NAMESPACE}} postgresql-0 -- pg_dump -U sm_momsy_user sm_momsy_db > backup-$(date +%Y%m%d-%H%M%S).sql
+      - echo "✅ Backup created successfully!"
+
+  restart-postgres:
+    desc: Restart PostgreSQL pods
+    cmds:
+      - kubectl rollout restart statefulset/postgresql -n {{.NAMESPACE}}
+
+  restart-redis:
+    desc: Restart Redis pods
+    cmds:
+      - kubectl rollout restart statefulset/redis-master -n {{.NAMESPACE}}
+      - kubectl rollout restart statefulset/redis-replicas -n {{.NAMESPACE}} || true

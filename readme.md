@@ -1,8 +1,7 @@
 # 🚢 SM Momsy - Maritime Order Management System
 
-[![Work in Progress](https://img.shields.io/badge/Status-Work%20in%20Progress-yellow)](https://github.com/yourusername/sm-momsy)
+[![Work in Progress](https://img.shields.io/badge/Status-Work%20in%20Progress-yellow)](https://github.com/nazha1986/sm-momsy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ## 📖 Overview
 
@@ -10,7 +9,7 @@
 
 > ⚠️ **Project Status**: This project is under development. Some features are complete while others are still being implemented and refined.
 
----
+
 
 ## ✨ Key Features
 
@@ -91,7 +90,7 @@
 
 > **Note**: Carrier APIs require business registration. A mock server is provided for testing without real API access.
 
----
+
 
 ### 📱 Progressive Web App (PWA)
 
@@ -108,7 +107,7 @@ The long-term vision for this project is to transform it into a full **Progressi
 ![Mobile View](docs/images/3_mobile_view.png)
 ![Mobile View 2](docs/images/4_mobile_view.png)
 
----
+
 
 ### 📋 Planned Features (Not Implemented)
 - **Orders Management**: Complete customer order workflow
@@ -119,14 +118,50 @@ The long-term vision for this project is to transform it into a full **Progressi
 - **Analytics Dashboard**: Statistics and charts
 - **Document Management**: Certificate and bill of lading handling
 
----
+
+
+## 🏗️ Architecture
+
+The system is built with Spring Boot (backend), Angular 19 (frontend), and includes a Node.js mock server for testing carrier API integrations. Infrastructure components (PostgreSQL, Redis) are deployed on Kubernetes via Rancher Desktop.
+
+📖 **[View full architecture details →](./docs/architecture.md)**
+
+
+## 🚀 Getting Started
+
+Ready to run SM Momsy locally? Follow our comprehensive setup guide that covers everything from infrastructure deployment to running the application.
+
+📖 **[View Complete Setup Guide →](./docs/setup.md)**
+
+The setup guide includes:
+- **Prerequisites**: Required software and tools
+- **Infrastructure Setup**: PostgreSQL and Redis on Kubernetes
+- **Backend Setup**: Spring Boot application and carrier clients
+- **Frontend Setup**: Angular application and API client generation
+- **Mock Server**: Testing without real carrier API credentials
+- **Verification**: Ensuring everything works correctly
+
+### Quick Start
+
+```bash
+# 1. Deploy infrastructure (PostgreSQL & Redis)
+cd infrastructure && task deploy
+
+# 2. Start backend
+cd sm-momsy-backend && ./gradlew bootRun
+
+# 3. Start frontend
+cd sm-momsy-frontend && npm install && npm start
+
+# Access the application at http://localhost:4200
+```
 
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
----
+
 
 ## 📞 Contact
 
@@ -134,4 +169,3 @@ For questions, issues, or suggestions:
 - 📧 Email: [ahmad.nazha@libero.it]
 - 🐛 Issues: [GitHub Issues](https://github.com/nazha1986/sm-momsy/issues)
 
----

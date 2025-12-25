@@ -1,0 +1,219 @@
+# ============================================================
+# SM Momsy - Global .gitignore
+# ============================================================
+
+# ============================================================
+# IDE / Editors
+# ============================================================
+# Visual Studio Code
+.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.apt_generated
+.factorypath
+bin/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# Other
+.c9/
+*.launch
+*.sublime-workspace
+
+# ============================================================
+# Operating Systems
+# ============================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ============================================================
+# Build Outputs & Dependencies
+# ============================================================
+# Node.js / Frontend
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log*
+.pnpm-debug.log*
+
+# Angular
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+/.angular/
+/.angular/cache/
+.sass-cache/
+
+# Java / Gradle / Backend
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.gradle/
+target/
+
+# Generated sources (OpenAPI clients)
+**/build/generated/
+**/generated/
+**/generated-sources/
+
+# ============================================================
+# Logs & Temporary Files
+# ============================================================
+logs/
+*.log
+*.log.*
+*.gz
+
+# Test coverage
+/coverage/
+*.lcov
+
+# ============================================================
+# Database & Data Files
+# ============================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================
+# Environment & Configuration
+# ============================================================
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Secrets
+secrets/
+*.key
+*.pem
+
+# SSL Certificates (local development)
+cert/key.pem
+cert/cert.pem
+key.pem
+cert.pem
+
+# ============================================================
+# Frontend Specific
+# ============================================================
+# Compiled output
+/connect.lock
+/libpeerconnection.log
+testem.log
+/typings
+
+# ============================================================
+# Backend Specific
+# ============================================================
+# Spring Boot
+HELP.md
+
+# QueryDSL generated
+**/QAuditLog.java
+**/QBaseEntity.java
+**/QCarrier.java
+**/QGeoLocation.java
+**/QLocation.java
+**/QPasswordResetToken.java
+**/QPollingHistory.java
+**/QPort.java
+**/QTrackingAlert.java
+**/QTrackingContainer.java
+**/QTrackingEvent.java
+**/QTrackingLocation.java
+**/QUser.java
+**/QUserAlertRead.java
+**/QUserLocation.java
+
+# MapStruct generated
+**/*MapperImpl.java
+
+# ============================================================
+# Infrastructure
+# ============================================================
+# Helm charts (downloaded from Bitnami)
+infrastructure/helm/
+infrastructure/charts/
+
+# ============================================================
+# Documentation (keep source, ignore generated)
+# ============================================================
+# Keep markdown files, ignore generated HTML/PDF
+*.html
+*.pdf
+!docs/**/*.html
+!docs/**/*.pdf
+
+# ============================================================
+# Version Control & CI/CD
+# ============================================================
+# Git
+*.orig
+*.rej
+
+# ============================================================
+# Miscellaneous
+# ============================================================
+# Backup files
+*.bak
+*.swp
+*.swo
+*~
+
+# Package files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Exclude build artifacts but keep wrapper
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+!**/src/main/**/out/
+!**/src/test/**/out/
+!**/src/main/**/bin/
+!**/src/test/**/bin/

@@ -1,0 +1,49 @@
+{
+  "name": "sm-momsy",
+  "version": "1.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host 0.0.0.0",
+    "build": "ng build",
+    "build:pwa": "ng build --configuration=production",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "serve:pwa_o": "npx http-server dist/sm-momsy -p 8080 -c-1",
+    "serve:pwa": "npx http-server dist/sm-momsy/browser -p 8080 -c-1 --ssl --key ./cert/key.pem --cert ./cert/cert.pem",
+    "generate-sm-client-from-file": "npx openapi-generator-cli generate -i ./src/swagger-specs/sm-openapi.json -g typescript-angular -o ./src/app/clients/sm -t ./src/swagger-specs/templates --additional-properties fileNaming=kebab-case,withInterfaces=true,supportsES6=true,apiModulePrefix=PteBff,ngVersion=16.1.0 --generate-alias-as-model && (if exist .\\src\\app\\clients\\sm\\.openapi-generator (rmdir /S /Q .\\src\\app\\clients\\sm\\.openapi-generator)) && (if exist .\\src\\app\\clients\\sm\\.openapi-generator-ignore (del /Q .\\src\\app\\clients\\sm\\.openapi-generator-ignore)) && (if exist .\\src\\app\\clients\\sm\\.gitignore (del /Q .\\src\\app\\clients\\sm\\.gitignore)) && (if exist .\\src\\app\\clients\\sm\\git_push.sh (del /Q .\\src\\app\\clients\\sm\\git_push.sh)) && (test -d ./src/app/clients/sm/.openapi-generator && rm -rf ./src/app/clients/sm/.openapi-generator || true) && (test -f ./src/app/clients/sm/.openapi-generator-ignore && rm -f ./src/app/clients/sm/.openapi-generator-ignore || true) && (test -f ./src/app/clients/sm/.gitignore && rm -f ./src/app/clients/sm/.gitignore || true) && (test -f ./src/app/clients/sm/git_push.sh && rm -f ./src/app/clients/sm/git_push.sh || true)",
+    "generate-sm-client-from-url": "npx openapi-generator-cli generate -i http://localhost:8080/api-docs -g typescript-angular -o ./src/app/clients/sm -t ./src/swagger-specs/templates --additional-properties fileNaming=kebab-case,withInterfaces=true,supportsES6=true,apiModulePrefix=SM,ngVersion=19.2.0 --generate-alias-as-model && (if exist .\\src\\app\\clients\\sm\\.openapi-generator (rmdir /S /Q .\\src\\app\\clients\\sm\\.openapi-generator)) && (if exist .\\src\\app\\clients\\sm\\.openapi-generator-ignore (del /Q .\\src\\app\\clients\\sm\\.openapi-generator-ignore)) && (if exist .\\src\\app\\clients\\sm\\.gitignore (del /Q .\\src\\app\\clients\\sm\\.gitignore)) && (if exist .\\src\\app\\clients\\sm\\git_push.sh (del /Q .\\src\\app\\clients\\sm\\git_push.sh)) && (test -d ./src/app/clients/sm/.openapi-generator && rm -rf ./src/app/clients/sm/.openapi-generator || true) && (test -f ./src/app/clients/sm/.openapi-generator-ignore && rm -f ./src/app/clients/sm/.openapi-generator-ignore || true) && (test -f ./src/app/clients/sm/.gitignore && rm -f ./src/app/clients/sm/.gitignore || true) && (test -f ./src/app/clients/sm/git_push.sh && rm -f ./src/app/clients/sm/git_push.sh || true)"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^19.2.15",
+    "@angular/common": "^19.2.0",
+    "@angular/compiler": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/forms": "^19.2.0",
+    "@angular/platform-browser": "^19.2.0",
+    "@angular/platform-browser-dynamic": "^19.2.0",
+    "@angular/router": "^19.2.0",
+    "@angular/service-worker": "^19.2.15",
+    "@openapitools/openapi-generator-cli": "^2.25.0",
+    "@types/flatpickr": "^3.1.4",
+    "angular-feather": "^6.5.1",
+    "flatpickr": "^4.6.13",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^19.2.10",
+    "@angular/cli": "^19.2.10",
+    "@angular/compiler-cli": "^19.2.0",
+    "@types/jasmine": "~5.1.0",
+    "http-server": "^14.1.1",
+    "jasmine-core": "~5.6.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.7.2"
+  }
+}
