@@ -1,0 +1,284 @@
+// scss/abstracts/_mixins.scss 
+@use "sass:color";
+@use "sass:map";
+@use 'variables' as *;
+
+// Responsive breakpoints
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$breakpoint}. Available breakpoints are: #{map.keys($breakpoints)}";
+  }
+}
+
+// Respond down (max-width)
+@mixin respond-down($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (max-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$breakpoint}. Available breakpoints are: #{map.keys($breakpoints)}";
+  }
+}
+
+// Theme transition
+@mixin theme-transition($properties...) {
+  transition-property: $properties;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+
+// Elevazione (ombra)
+@mixin elevation($level: 'base') {
+  @if map.has-key($box-shadow-levels, $level) {
+    box-shadow: map.get($box-shadow-levels, $level);
+  } @else {
+    @error "Unknown elevation level: #{$level}. Available levels are: #{map.keys($box-shadow-levels)}";
+  }
+}
+
+// Truncate text
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// Griglia semplice
+@mixin grid-columns($cols) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+}
+
+// Focus visible accessibile
+@mixin focus-outline {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+// Touch target
+@mixin touch-target($size: 44px) {
+  min-height: $size;
+  min-width: $size;
+}
+
+// Gradiente personalizzato
+@mixin gradient($direction, $start-color, $end-color) {
+  background: linear-gradient($direction, $start-color, $end-color);
+}
+
+// Stile scrollbar custom
+@mixin custom-scrollbar($width: 5px, $track-color: $gray-200, $thumb-color: $gray-400) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: 4px;
+    &:hover {
+      background: color.adjust($thumb-color, $lightness: 10%);
+    }
+  }
+}
+
+// Bottone con icona
+@mixin button-icon($position: 'left', $spacing: 0.5rem) {
+  @include flex-center;
+  @if $position == 'left' {
+    .icon {
+      margin-right: $spacing;
+    }
+  } @else {
+    .icon {
+      margin-left: $spacing;
+    }
+  }
+}
+
+// Adattamento Mobile/Desktop
+@mixin mobile-tablet-adaptation {
+  @include respond-down(lg) { // Stili per mobile e tablet
+    @content;
+  }
+}
+
+// Stile neumorphism (effetto 3D moderno)
+@mixin neumorphism($bg-color: white, $intensity: 0.1, $inset: false) {
+  background: $bg-color;
+  border-radius: $border-radius-lg;
+  @if $inset {
+    box-shadow: inset 3px 3px 7px rgba(0, 0, 0, $intensity),
+      inset -3px -3px 7px rgba(255, 255, 255, $intensity);
+  } @else {
+    box-shadow: 3px 3px 7px rgba(0, 0, 0, $intensity),
+      -3px -3px 7px rgba(255, 255, 255, $intensity);
+  }
+}
+
+// Tooltip
+@mixin tooltip($position: 'top', $bg-color: $dark, $text-color: white) {
+  position: relative;
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: map.get($z-index-levels, tooltip);
+    padding: 0.5rem 0.75rem;
+    border-radius: $border-radius;
+    background: $bg-color;
+    color: $text-color;
+    font-size: $font-size-sm;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  @if $position == 'top' {
+    &::after {
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+    }
+    &:hover::after {
+      transform: translateX(-50%) translateY(-5px);
+    }
+  } @else if $position == 'bottom' {
+    &::after {
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+    }
+    &:hover::after {
+      transform: translateX(-50%) translateY(5px);
+    }
+  } @else if $position == 'left' {
+    &::after {
+      right: 100%;
+      top: 50%;
+      transform: translateY(-50%) translateX(10px);
+    }
+    &:hover::after {
+      transform: translateY(-50%) translateX(-5px);
+    }
+  } @else if $position == 'right' {
+    &::after {
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%) translateX(-10px);
+    }
+    &:hover::after {
+      transform: translateY(-50%) translateX(5px);
+    }
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// Form Elements
+@mixin form-control {
+  width: 100%;
+  padding: $spacing-3 $spacing-4;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  transition: all $transition-fast;
+  background: $white;
+  font-family: $font-family-primary;
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+  }
+  &:disabled {
+    background-color: $light-color;
+    color:$secondary;
+    cursor: not-allowed;
+  }
+  &::placeholder {
+    color:$secondary;
+  }
+}
+
+// Card Component
+@mixin card {
+  background: $white;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow;
+  border: 1px solid $border-color;
+  overflow: hidden;
+  transition: all $transition-fast;
+  &:hover {
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin mobile-only {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: #{$breakpoint-md}) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: #{$breakpoint-lg}) {
+    @content;
+  }
+}
+
+@mixin large-desktop-up {
+  @media (min-width: #{$breakpoint-xl}) {
+    @content;
+  }
+}

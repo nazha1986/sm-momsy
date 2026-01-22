@@ -1,0 +1,286 @@
+// profile.component.scss
+@use 'sass:color';
+@use '../../../../assets/scss/abstracts' as *;
+
+.user-avatar-profile {
+  width: 120px;
+  height: 120px;
+  border-radius: $border-radius-full;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform $transition-fast;
+
+  &:hover {
+    transform: scale(1.05);
+
+    .user-avatar-profile__overlay {
+      opacity: 1;
+    }
+  }
+
+  .avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($black, 0.6);
+    @include flex-center;
+    opacity: 0;
+    transition: opacity $transition-fast;
+    color: $white;
+  }
+}
+
+.preference-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: $border-radius;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: $gray-50;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    @include flex-center;
+    border-radius: $border-radius;
+    background: rgba($primary, 0.1);
+  }
+
+  &__details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-weight: $font-weight-medium;
+    margin-bottom: 0.25rem;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: $secondary;
+  }
+
+  &__control {
+    flex-shrink: 0;
+  }
+}
+
+.avatar-preview {
+  display: inline-block;
+  width: 200px;
+  height: 200px;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  border: 2px solid $border-color;
+  background: $gray-100;
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+// Timeline Styles (if not already in your global SCSS)
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: $border-color;
+  }
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    width: 16px;
+    height: 16px;
+    border-radius: $border-radius-full;
+    background: $gray-300;
+    border: 2px solid $white;
+    z-index: 1;
+  }
+
+  &--primary::before {
+    background: $primary;
+  }
+
+  &--success::before {
+    background: $success;
+  }
+
+  &--warning::before {
+    background: $warning;
+  }
+
+  &--info::before {
+    background: $info;
+  }
+
+  &--danger::before {
+    background: $danger;
+  }
+
+  &__time {
+    font-size: $font-size-xs;
+    color: $secondary;
+    margin-bottom: 0.25rem;
+  }
+
+  &__title {
+    font-weight: $font-weight-medium;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+  }
+
+  &__content {
+    font-size: $font-size-sm;
+    color: $secondary;
+  }
+}
+
+// Mobile Responsiveness
+@include respond-down(md) {
+  .user-avatar-profile {
+    width: 100px;
+    height: 100px;
+  }
+
+  .preference-row {
+    flex-direction: column;
+    align-items: flex-start;
+
+    &__control {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+
+  .avatar-preview {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+
+
+.custom-file-upload {
+  position: relative;
+  display: block;
+
+  &__input {
+    position: absolute;
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    cursor: pointer;
+    margin: 0;
+    border: 1px solid $gray-300;
+    border-radius: $border-radius;
+    overflow: hidden;
+    transition: all $transition-fast;
+    background-color: $white;
+
+    &:hover {
+      border-color: $primary;
+
+      .custom-file-upload__button {
+        background-color: color.adjust($primary, $lightness: 5%);
+      }
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: $btn-padding-y $btn-padding-x;
+    background-color: $primary;
+    color: $white;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-base;
+    border: none;
+    transition: background-color $transition-fast;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    i-feather {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    padding: $input-padding-y $input-padding-x;
+    color: $gray-600;
+    font-size: $font-size-sm;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  // State quando file è selezionato
+  &__input:not([value=""]) + &__label &__text,
+  &__input:valid + &__label &__text {
+    color: $gray-900;
+    font-weight: $font-weight-medium;
+  }
+
+  // Focus state
+  &__input:focus + &__label {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+    border-color: $primary;
+  }
+
+  // Disabled state
+  &__input:disabled + &__label {
+    opacity: 0.6;
+    cursor: not-allowed;
+
+    .custom-file-upload__button {
+      background-color: $gray-400;
+    }
+  }
+}

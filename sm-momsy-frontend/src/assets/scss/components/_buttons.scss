@@ -1,0 +1,531 @@
+// _buttons.scss
+@use "sass:color";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $btn-padding-y $btn-padding-x;
+  font-size: $font-size-base;
+  font-weight: $btn-font-weight;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: $btn-border-radius;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &:focus,
+  &:active {
+    outline: 0;
+  }
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.65;
+    pointer-events: none;
+  }
+
+  // Icon in button
+  .icon, i-feather, .feather{
+    @include flex-center ;
+    font-size: 1.15em !important;
+
+    &:first-child:not(:last-child) {
+      margin-right: 0.5rem !important;
+      margin-left: -0.25rem !important;
+    }
+
+    &:last-child:not(:first-child) {
+      margin-left: 0.5rem !important;
+      margin-right: -0.25rem !important;
+    }
+  }
+
+  // Sizes
+    &--sm {
+      padding: $btn-padding-y-sm $btn-padding-x-sm;
+      font-size: $font-size-sm;
+  
+      .icon, i-feather, .feather {
+        @include flex-center;
+        width: 20px;
+        height: 20px;
+        &:first-child:not(:last-child) {
+          margin-right: 0.5rem !important;
+          margin-left: -0.25rem !important;
+        }
+  
+        &:last-child:not(:first-child) {
+          margin-left: 0.5rem !important;
+          margin-right: -0.25rem !important;
+        }
+      }
+  }
+
+  &--xsm {
+    padding: $btn-padding-y-xsm $btn-padding-x-xsm;
+    font-size: $font-size-xsm;
+
+    .icon, i-feather, .feather {
+      @include flex-center;
+      width: 20px;
+      height: 20px;
+
+      &:first-child:not(:last-child) {
+        margin-right: 0.25rem;
+        margin-left: -0.125rem;
+      }
+
+      &:last-child:not(:first-child) {
+        margin-left: 0.25rem;
+        margin-right: -0.125rem;
+      }
+    }
+  }
+
+  &--lg {
+    padding: $btn-padding-y-lg $btn-padding-x-lg;
+    font-size: $font-size-lg;
+  }
+
+  // Button with only icon
+  &--icon{
+    @include touch-target(38px);
+    padding: 0;
+
+    &.btn--xsm {
+      @include touch-target(28px);
+    }
+
+    &.btn--sm {
+      @include touch-target(32px);
+    }
+
+    &.btn--lg {
+      @include touch-target(46px);
+    }
+  }
+
+  // Variants
+  &--primary {
+    background-color: $primary;
+    color: white;
+    border-color: $primary;
+
+    &:hover,
+    &:focus {
+      background-color: color.adjust($primary, $lightness: 7.5%);
+      border-color: color.adjust($primary, $lightness: 10%);
+    }
+
+    &:active {
+      background-color: color.adjust($primary, $lightness: 10%);
+      border-color: color.adjust($primary, $lightness: 12.5%);
+    }
+
+    &.btn--outline {
+      background-color: transparent;
+      color: $primary;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($primary, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($primary, 0.2);
+      }
+    }
+
+    &.btn--ghost {
+      background-color: transparent;
+      border-color: transparent;
+      color: $primary;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($primary, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($primary, 0.2);
+      }
+    }
+
+    // Focus colorato automatico (stesso colore del bottone)
+    &.btn--focus-ring:focus {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba($primary, 0.25);
+    }
+  }
+
+  &--secondary {
+    background-color: $secondary;
+    color: white;
+    border-color: $secondary;
+
+    &:hover,
+    &:focus {
+      background-color: color.adjust($secondary, $lightness: 7.5%);
+      border-color: color.adjust($secondary, $lightness: 10%);
+    }
+
+    &:active {
+      background-color: color.adjust($secondary, $lightness: 10%);
+      border-color: color.adjust($secondary, $lightness: 12.5%);
+    }
+
+    &.btn--outline {
+      background-color: transparent;
+      color: $secondary;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($secondary, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($secondary, 0.2);
+      }
+    }
+
+    &.btn--ghost {
+      background-color: transparent;
+      border-color: transparent;
+      color: $secondary;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($secondary, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($secondary, 0.2);
+      }
+    }
+
+    // Focus colorato automatico (stesso colore del bottone)
+    &.btn--focus-ring:focus {
+      outline: 2px solid $secondary;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba($secondary, 0.25);
+    }
+  }
+
+  &--success {
+    background-color: $success;
+    color: white;
+    border-color: $success;
+
+    &:hover,
+    &:focus {
+      background-color: color.adjust($success, $lightness: 7.5%);
+      border-color: color.adjust($success, $lightness: 10%);
+    }
+
+    &:active {
+      background-color: color.adjust($success, $lightness: 10%);
+      border-color: color.adjust($success, $lightness: 12.5%);
+    }
+
+    &.btn--outline {
+      background-color: transparent;
+      color: $success;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($success, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($success, 0.2);
+      }
+    }
+
+    &.btn--ghost {
+      background-color: transparent;
+      border-color: transparent;
+      color: $success;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($success, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($success, 0.2);
+      }
+    }
+
+    // Focus colorato automatico (stesso colore del bottone)
+    &.btn--focus-ring:focus {
+      outline: 2px solid $success;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba($success, 0.25);
+    }
+  }
+
+  &--danger {
+    background-color: $danger;
+    color: white;
+    border-color: $danger;
+
+    &:hover,
+    &:focus {
+      background-color: color.adjust($danger, $lightness: 7.5%);
+      border-color: color.adjust($danger, $lightness: 10%);
+    }
+
+    &:active {
+      background-color: color.adjust($danger, $lightness: 10%);
+      border-color: color.adjust($danger, $lightness: 12.5%);
+    }
+
+    &.btn--outline {
+      background-color: transparent;
+      color: $danger;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($danger, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($danger, 0.2);
+      }
+    }
+
+    &.btn--ghost {
+      background-color: transparent;
+      border-color: transparent;
+      color: $danger;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($danger, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($danger, 0.2);
+      }
+    }
+
+    // Focus colorato automatico (stesso colore del bottone)
+    &.btn--focus-ring:focus {
+      outline: 2px solid $danger;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba($danger, 0.25);
+    }
+  }
+
+  &--warning {
+    background-color: $warning;
+    color: $gray-900;
+    border-color: $warning;
+
+    &:hover,
+    &:focus {
+      background-color: color.adjust($warning, $lightness: 7.5%);
+      border-color: color.adjust($warning, $lightness: 10%);
+    }
+
+    &:active {
+      background-color: color.adjust($warning, $lightness: 10%);
+      border-color: color.adjust($warning, $lightness: 12.5%);
+    }
+
+    &.btn--outline {
+      background-color: transparent;
+      color: $warning;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($warning, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($warning, 0.2);
+      }
+    }
+
+    &.btn--ghost {
+      background-color: transparent;
+      border-color: transparent;
+      color: $warning;
+
+      &:hover,
+      &:focus {
+        background-color: rgba($warning, 0.1);
+      }
+
+      &:active {
+        background-color: rgba($warning, 0.2);
+      }
+    }
+
+    // Focus colorato automatico (stesso colore del bottone)
+    &.btn--focus-ring:focus {
+      outline: 2px solid $warning;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba($warning, 0.25);
+    }
+  }
+
+  &--light {
+    background-color: $light;
+    color: $gray-900;
+    border-color: $gray-200;
+
+    &:hover,
+    &:focus {
+      background-color: color.adjust($light, $lightness: -2%);
+      border-color: color.adjust($gray-300, $lightness: 5%);
+      
+    }
+
+    &:active {
+      background-color: color.adjust($light, $lightness: 7.5%);
+      border-color: color.adjust($gray-200, $lightness: 15%);
+    }
+
+    // Focus colorato automatico (stesso colore del bottone)
+    &.btn--focus-ring:focus {
+      outline: 2px solid $gray-400;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba($gray-400, 0.25);
+    }
+  }
+
+  &--dark {
+    background-color: $gray-800;
+    color: white;
+    border-color: $gray-800;
+
+    &:hover,
+    &:focus {
+      background-color: color.adjust($gray-800, $lightness: 5%);
+      border-color: color.adjust($gray-800, $lightness: 7.5%);
+    }
+
+    &:active {
+      background-color: color.adjust($gray-800, $lightness: 7.5%);
+      border-color: color.adjust($gray-800, $lightness: 10%);
+    }
+
+    // Focus colorato automatico (stesso colore del bottone)
+    &.btn--focus-ring:focus {
+      outline: 2px solid $gray-800;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba($gray-800, 0.4);
+    }
+  }
+
+  // Focus ring con colore personalizzato
+  &.focus-ring--primary:focus {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba($primary, 0.25);
+  }
+
+  &.focus-ring--secondary:focus {
+    outline: 2px solid $secondary;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba($secondary, 0.25);
+  }
+
+  &.focus-ring--success:focus {
+    outline: 2px solid $success;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba($success, 0.25);
+  }
+
+  &.focus-ring--danger:focus {
+    outline: 2px solid $danger;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba($danger, 0.25);
+  }
+
+  &.focus-ring--warning:focus {
+    outline: 2px solid $warning;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba($warning, 0.25);
+  }
+
+  &.focus-ring--light:focus {
+    outline: 2px solid $gray-400;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba($gray-400, 0.25);
+  }
+
+  &.focus-ring--dark:focus {
+    outline: 2px solid $gray-800;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba($gray-800, 0.4);
+  }
+
+  // Button con animazione ripple
+  &--ripple {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background-image: radial-gradient(circle, white 10%, transparent 10.01%);
+      background-repeat: no-repeat;
+      background-position: 50%;
+      transform: scale(10, 10);
+      opacity: 0;
+      transition: transform 0.3s, opacity 0.5s;
+    }
+
+    &:active::after {
+      transform: scale(0, 0);
+      opacity: 0.3;
+      transition: 0s;
+    }
+  }
+
+  // Pulsanti adiacenti
+  &-group {
+    display: inline-flex;
+
+    .btn {
+      position: relative;
+
+      &:not(:first-child) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        margin-left: -1px;
+      }
+
+      &:not(:last-child) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      &:focus {
+        z-index: 1;
+      }
+
+      &.active {
+        background-color: $primary;
+        color: white;
+        border-color: $primary;
+      }
+    }
+  }
+}

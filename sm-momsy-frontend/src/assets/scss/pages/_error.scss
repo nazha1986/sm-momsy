@@ -1,0 +1,396 @@
+// src/assets/scss/pages/_error.scss
+// Error pages styling - Beautiful, modern and reusable
+@use "sass:color";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// =====================================
+// ERROR PAGE LAYOUT
+// =====================================
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-8 $spacing-4;
+  background: linear-gradient(135deg, 
+    rgba($primary, 0.05) 0%, 
+    rgba($info, 0.05) 50%, 
+    rgba($primary, 0.08) 100%);
+  position: relative;
+  overflow: hidden;
+
+  // Background pattern
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba($primary, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba($info, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  // Container
+  &__container {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  // Error variants
+  &--403 {
+    .error-code__number {
+      color: $danger;
+    }
+    .error-illustration__icon {
+      color: $danger;
+    }
+  }
+
+  &--404 {
+    .error-code__number {
+      color: $warning;
+    }
+    .error-illustration__icon {
+      color: $warning;
+    }
+  }
+
+  &--500 {
+    .error-code__number {
+      color: $danger;
+    }
+    .error-illustration__icon {
+      color: $danger;
+    }
+  }
+
+  // Mobile adjustments
+  @include mobile-only {
+    padding: $spacing-6 $spacing-4;
+    min-height: calc(100vh - 64px); // Account for mobile header
+  }
+}
+
+// =====================================
+// ERROR ILLUSTRATION
+// =====================================
+.error-illustration {
+  position: relative;
+  margin: 0 auto $spacing-8;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // Background circle
+  &__circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, 
+      rgba($white, 0.8) 0%, 
+      rgba($white, 0.5) 100%);
+    backdrop-filter: blur(10px);
+    box-shadow: 
+      0 8px 32px rgba($black, 0.08),
+      inset 0 1px 0 rgba($white, 0.5);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  // Icon container
+  &__icon {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 12px rgba($black, 0.1));
+    animation: pulse 2s ease-in-out infinite;
+
+    svg {
+      width: 120px;
+      height: 120px;
+      stroke-width: 1.5;
+    }
+  }
+
+  // Floating decorative elements
+  &__float {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba($primary, 0.15);
+    pointer-events: none;
+
+    &--1 {
+      width: 60px;
+      height: 60px;
+      top: -10px;
+      right: -10px;
+      animation: float 4s ease-in-out infinite;
+      background: linear-gradient(135deg, 
+        rgba($primary, 0.2), 
+        rgba($info, 0.15));
+    }
+
+    &--2 {
+      width: 40px;
+      height: 40px;
+      bottom: 10px;
+      left: -5px;
+      animation: float 3.5s ease-in-out infinite reverse;
+      background: linear-gradient(135deg, 
+        rgba($info, 0.2), 
+        rgba($success, 0.15));
+    }
+
+    &--3 {
+      width: 30px;
+      height: 30px;
+      top: 50%;
+      right: -20px;
+      animation: float 5s ease-in-out infinite;
+      background: linear-gradient(135deg, 
+        rgba($warning, 0.2), 
+        rgba($primary, 0.15));
+    }
+  }
+
+  // Illustration variants
+  &--forbidden {
+    .error-illustration__circle {
+      background: linear-gradient(135deg, 
+        rgba($danger, 0.08) 0%, 
+        rgba($white, 0.5) 100%);
+    }
+  }
+
+  &--notFound {
+    .error-illustration__circle {
+      background: linear-gradient(135deg, 
+        rgba($warning, 0.08) 0%, 
+        rgba($white, 0.5) 100%);
+    }
+  }
+
+  &--serverError {
+    .error-illustration__circle {
+      background: linear-gradient(135deg, 
+        rgba($danger, 0.08) 0%, 
+        rgba($white, 0.5) 100%);
+    }
+  }
+
+  // Mobile adjustments
+  @include mobile-only {
+    width: 160px;
+    height: 160px;
+    margin-bottom: $spacing-6;
+
+    &__circle {
+      width: 140px;
+      height: 140px;
+    }
+
+    &__icon svg {
+      width: 90px;
+      height: 90px;
+    }
+
+    &__float {
+      &--1 {
+        width: 45px;
+        height: 45px;
+      }
+
+      &--2 {
+        width: 30px;
+        height: 30px;
+      }
+
+      &--3 {
+        width: 25px;
+        height: 25px;
+      }
+    }
+  }
+}
+
+// =====================================
+// ERROR CODE
+// =====================================
+.error-code {
+  margin-bottom: $spacing-4;
+
+  &__number {
+    font-size: 6rem;
+    font-weight: $font-weight-bold;
+    line-height: 1;
+    display: inline-block;
+    position: relative;
+    letter-spacing: -0.05em;
+    
+    // Use text shadow for gradient effect instead
+    filter: drop-shadow(0 2px 8px rgba($black, 0.15));
+  }
+
+  // Mobile adjustments
+  @include mobile-only {
+    &__number {
+      font-size: 4rem;
+    }
+  }
+}
+
+// =====================================
+// ERROR CONTENT
+// =====================================
+.error-content {
+  margin-bottom: $spacing-8;
+
+  &__title {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $gray-900;
+    margin-bottom: $spacing-4;
+    line-height: $line-height-tight;
+  }
+
+  &__message {
+    font-size: $font-size-lg;
+    color: $gray-600;
+    line-height: $line-height-relaxed;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  // Mobile adjustments
+  @include mobile-only {
+    margin-bottom: $spacing-6;
+
+    &__title {
+      font-size: $font-size-2xl;
+    }
+
+    &__message {
+      font-size: $font-size-base;
+    }
+  }
+}
+
+// =====================================
+// ERROR ACTIONS
+// =====================================
+.error-actions {
+  display: flex;
+  gap: $spacing-4;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-2;
+    min-width: 160px;
+    justify-content: center;
+    transition: all $transition-fast;
+    box-shadow: 0 2px 8px rgba($black, 0.08);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba($black, 0.12);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  // Mobile adjustments
+  @include mobile-only {
+    flex-direction: column;
+    gap: $spacing-3;
+
+    &__btn {
+      width: 100%;
+      min-width: auto;
+    }
+  }
+}
+
+// =====================================
+// ANIMATIONS
+// =====================================
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+// =====================================
+// ACCESSIBILITY
+// =====================================
+@media (prefers-reduced-motion: reduce) {
+  .error-illustration__circle,
+  .error-illustration__icon,
+  .error-illustration__float,
+  .error-code__number {
+    animation: none;
+  }
+}
+
+// =====================================
+// DARK MODE SUPPORT
+// =====================================
+@media (prefers-color-scheme: dark) {
+  .error-page {
+    background: linear-gradient(135deg, 
+      rgba($primary, 0.08) 0%, 
+      rgba($dark-color, 0.95) 50%, 
+      rgba($primary, 0.12) 100%);
+
+    &::before {
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba($primary, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba($info, 0.12) 0%, transparent 50%);
+    }
+  }
+
+  .error-illustration__circle {
+    background: linear-gradient(135deg, 
+      rgba($white, 0.1) 0%, 
+      rgba($white, 0.05) 100%);
+    box-shadow: 
+      0 8px 32px rgba($black, 0.3),
+      inset 0 1px 0 rgba($white, 0.1);
+  }
+
+  .error-content {
+    &__title {
+      color: $white;
+    }
+
+    &__message {
+      color: $gray-300;
+    }
+  }
+}

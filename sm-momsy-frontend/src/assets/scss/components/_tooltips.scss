@@ -1,0 +1,1078 @@
+// scss/components/_tooltips.scss
+// Tooltips e popovers per info contestuali
+@use "sass:color";
+@use "sass:map";
+@use '../abstracts' as *;
+@use '../base/animations';
+// -----------------------------
+// TOOLTIP BASE
+// -----------------------------
+.tooltip {
+  position: absolute;
+  z-index: map.get($z-index-levels, tooltip);
+  display: block;
+  margin: 0;
+  font-family: $font-family-base;
+  font-style: normal;
+  font-weight: $font-weight-normal;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  word-break: normal;
+  word-spacing: normal;
+  white-space: normal;
+  line-break: auto;
+  font-size: $font-size-sm;
+  word-wrap: break-word;
+  opacity: 0;
+  pointer-events: none;
+
+  &.show {
+    opacity: 1;
+  }
+
+  // Freccia
+  .arrow {
+    position: absolute;
+    display: block;
+    width: 0.8rem;
+    height: 0.4rem;
+
+    &::before {
+      position: absolute;
+      content: "";
+      border-color: transparent;
+      border-style: solid;
+    }
+  }
+
+  // Contenuto interno
+  &-inner {
+    max-width: 200px;
+    padding: 0.5rem 0.75rem;
+    color: white;
+    text-align: center;
+    background-color: $gray-900;
+    border-radius: $border-radius;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    @include theme-transition(background-color);
+  }
+
+  // Posizioni
+  // Top
+  &.tooltip-top,
+  &.tooltip-auto[x-placement^="top"] {
+    padding: 0.4rem 0;
+
+    .arrow {
+      bottom: 0;
+
+      &::before {
+        top: 0;
+        border-width: 0.4rem 0.4rem 0;
+        border-top-color: $gray-900;
+      }
+    }
+  }
+
+  // Right
+  &.tooltip-right,
+  &.tooltip-auto[x-placement^="right"] {
+    padding: 0 0.4rem;
+
+    .arrow {
+      left: 0;
+      width: 0.4rem;
+      height: 0.8rem;
+
+      &::before {
+        right: 0;
+        border-width: 0.4rem 0.4rem 0.4rem 0;
+        border-right-color: $gray-900;
+      }
+    }
+  }
+
+  // Bottom
+  &.tooltip-bottom,
+  &.tooltip-auto[x-placement^="bottom"] {
+    padding: 0.4rem 0;
+
+    .arrow {
+      top: 0;
+
+      &::before {
+        bottom: 0;
+        border-width: 0 0.4rem 0.4rem;
+        border-bottom-color: $gray-900;
+      }
+    }
+  }
+
+  // Left
+  &.tooltip-left,
+  &.tooltip-auto[x-placement^="left"] {
+    padding: 0 0.4rem;
+
+    .arrow {
+      right: 0;
+      width: 0.4rem;
+      height: 0.8rem;
+
+      &::before {
+        left: 0;
+        border-width: 0.4rem 0 0.4rem 0.4rem;
+        border-left-color: $gray-900;
+      }
+    }
+  }
+
+  // Varianti colore
+  &--primary {
+    .tooltip-inner {
+      background-color: $primary;
+    }
+
+    &.tooltip-top .arrow::before,
+    &.tooltip-auto[x-placement^="top"] .arrow::before {
+      border-top-color: $primary;
+    }
+
+    &.tooltip-right .arrow::before,
+    &.tooltip-auto[x-placement^="right"] .arrow::before {
+      border-right-color: $primary;
+    }
+
+    &.tooltip-bottom .arrow::before,
+    &.tooltip-auto[x-placement^="bottom"] .arrow::before {
+      border-bottom-color: $primary;
+    }
+
+    &.tooltip-left .arrow::before,
+    &.tooltip-auto[x-placement^="left"] .arrow::before {
+      border-left-color: $primary;
+    }
+  }
+
+  &--secondary {
+    .tooltip-inner {
+      background-color: $secondary;
+    }
+
+    &.tooltip-top .arrow::before {
+      border-top-color: $secondary;
+    }
+
+    &.tooltip-right .arrow::before {
+      border-right-color: $secondary;
+    }
+
+    &.tooltip-bottom .arrow::before {
+      border-bottom-color: $secondary;
+    }
+
+    &.tooltip-left .arrow::before {
+      border-left-color: $secondary;
+    }
+  }
+
+  &--success {
+    .tooltip-inner {
+      background-color: $success;
+    }
+
+    &.tooltip-top .arrow::before {
+      border-top-color: $success;
+    }
+
+    &.tooltip-right .arrow::before {
+      border-right-color: $success;
+    }
+
+    &.tooltip-bottom .arrow::before {
+      border-bottom-color: $success;
+    }
+
+    &.tooltip-left .arrow::before {
+      border-left-color: $success;
+    }
+  }
+
+  &--danger {
+    .tooltip-inner {
+      background-color: $danger;
+    }
+
+    &.tooltip-top .arrow::before {
+      border-top-color: $danger;
+    }
+
+    &.tooltip-right .arrow::before {
+      border-right-color: $danger;
+    }
+
+    &.tooltip-bottom .arrow::before {
+      border-bottom-color: $danger;
+    }
+
+    &.tooltip-left .arrow::before {
+      border-left-color: $danger;
+    }
+  }
+
+  &--warning {
+    .tooltip-inner {
+      background-color: $warning;
+      color: $gray-900;
+    }
+
+    &.tooltip-top .arrow::before {
+      border-top-color: $warning;
+    }
+
+    &.tooltip-right .arrow::before {
+      border-right-color: $warning;
+    }
+
+    &.tooltip-bottom .arrow::before {
+      border-bottom-color: $warning;
+    }
+
+    &.tooltip-left .arrow::before {
+      border-left-color: $warning;
+    }
+  }
+
+  &--info {
+    .tooltip-inner {
+      background-color: $info;
+    }
+
+    &.tooltip-top .arrow::before {
+      border-top-color: $info;
+    }
+
+    &.tooltip-right .arrow::before {
+      border-right-color: $info;
+    }
+
+    &.tooltip-bottom .arrow::before {
+      border-bottom-color: $info;
+    }
+
+    &.tooltip-left .arrow::before {
+      border-left-color: $info;
+    }
+  }
+
+  &--light {
+    .tooltip-inner {
+      background-color: $gray-200;
+      color: $gray-900;
+    }
+
+    &.tooltip-top .arrow::before {
+      border-top-color: $gray-200;
+    }
+
+    &.tooltip-right .arrow::before {
+      border-right-color: $gray-200;
+    }
+
+    &.tooltip-bottom .arrow::before {
+      border-bottom-color: $gray-200;
+    }
+
+    &.tooltip-left .arrow::before {
+      border-left-color: $gray-200;
+    }
+  }
+
+  // Variante con sola freccia in basso
+  &--bottom-arrow-only {
+
+    &.tooltip-top .arrow,
+    &.tooltip-auto[x-placement^="top"] .arrow,
+    &.tooltip-right .arrow,
+    &.tooltip-auto[x-placement^="right"] .arrow,
+    &.tooltip-left .arrow,
+    &.tooltip-auto[x-placement^="left"] .arrow {
+      display: none;
+    }
+  }
+}
+
+// Attributo data-tooltip inline
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+
+  &::before,
+  &::after {
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.15s ease;
+    z-index: map.get($z-index-levels, tooltip);
+  }
+
+  // Tooltip bubble
+  &::before {
+    content: attr(data-tooltip);
+    padding: 0.5rem 0.75rem;
+    width: max-content;
+    max-width: 200px;
+    color: white;
+    text-align: center;
+    font-size: $font-size-sm;
+    background-color: $gray-900;
+    border-radius: $border-radius;
+  }
+
+  // Tooltip arrow
+  &::after {
+    content: '';
+    border-style: solid;
+    border-width: 5px;
+  }
+
+  &:hover::before,
+  &:hover::after {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  // Tooltip direzioni
+  &[data-position="top"]::before {
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+  }
+
+  &[data-position="top"]::after {
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    border-color: $gray-900 transparent transparent transparent;
+  }
+
+  &[data-position="top"]:hover::before {
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  &[data-position="top"]:hover::after {
+    transform: translateX(-50%) translateY(-5px);
+  }
+
+  &[data-position="bottom"]::before {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+  }
+
+  &[data-position="bottom"]::after {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    border-color: transparent transparent $gray-900 transparent;
+  }
+
+  &[data-position="bottom"]:hover::before {
+    transform: translateX(-50%) translateY(10px);
+  }
+
+  &[data-position="bottom"]:hover::after {
+    transform: translateX(-50%) translateY(5px);
+  }
+
+  &[data-position="left"]::before {
+    top: 50%;
+    right: 100%;
+    transform: translateX(-5px) translateY(-50%);
+  }
+
+  &[data-position="left"]::after {
+    top: 50%;
+    right: 100%;
+    transform: translateX(0) translateY(-50%);
+    border-color: transparent transparent transparent $gray-900;
+  }
+
+  &[data-position="left"]:hover::before {
+    transform: translateX(-10px) translateY(-50%);
+  }
+
+  &[data-position="left"]:hover::after {
+    transform: translateX(-5px) translateY(-50%);
+  }
+
+  &[data-position="right"]::before {
+    top: 50%;
+    left: 100%;
+    transform: translateX(5px) translateY(-50%);
+  }
+
+  &[data-position="right"]::after {
+    top: 50%;
+    left: 100%;
+    transform: translateX(0) translateY(-50%);
+    border-color: transparent $gray-900 transparent transparent;
+  }
+
+  &[data-position="right"]:hover::before {
+    transform: translateX(10px) translateY(-50%);
+  }
+
+  &[data-position="right"]:hover::after {
+    transform: translateX(5px) translateY(-50%);
+  }
+}
+
+// -----------------------------
+// POPOVER
+// -----------------------------
+.popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: map.get($z-index-levels, popover);
+  display: block;
+  max-width: 276px;
+  font-family: $font-family-base;
+  font-style: normal;
+  font-weight: $font-weight-normal;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  word-break: normal;
+  word-spacing: normal;
+  white-space: normal;
+  line-break: auto;
+  font-size: $font-size-sm;
+  word-wrap: break-word;
+  background-color: white;
+  background-clip: padding-box;
+  border: 1px solid $gray-200;
+  border-radius: $border-radius;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  @include theme-transition(background-color, border-color);
+
+  // Freccia
+  .arrow {
+    position: absolute;
+    display: block;
+    width: 1rem;
+    height: 0.5rem;
+    margin: 0 0.3rem;
+
+    &::before,
+    &::after {
+      position: absolute;
+      display: block;
+      content: "";
+      border-color: transparent;
+      border-style: solid;
+    }
+  }
+
+  // Header popover
+  &-header {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0;
+    font-size: $font-size-base;
+    color: $gray-900;
+    background-color: $gray-100;
+    border-bottom: 1px solid $gray-200;
+    border-top-left-radius: calc(#{$border-radius} - 1px);
+    border-top-right-radius: calc(#{$border-radius} - 1px);
+    @include theme-transition(background-color, border-color, color);
+  }
+
+  // Body popover
+  &-body {
+    padding: 1rem;
+    color: $gray-800;
+  }
+
+  // Posizioni
+  // Top
+  &.popover-top,
+  &.popover-auto[x-placement^="top"] {
+    margin-bottom: 0.5rem;
+
+    >.arrow {
+      bottom: calc(-0.5rem - 1px);
+
+      &::before {
+        bottom: 0;
+        border-width: 0.5rem 0.5rem 0;
+        border-top-color: $gray-200;
+      }
+
+      &::after {
+        bottom: 1px;
+        border-width: 0.5rem 0.5rem 0;
+        border-top-color: white;
+      }
+    }
+  }
+
+  // Right
+  &.popover-right,
+  &.popover-auto[x-placement^="right"] {
+    margin-left: 0.5rem;
+
+    >.arrow {
+      left: calc(-0.5rem - 1px);
+      width: 0.5rem;
+      height: 1rem;
+      margin: 0.3rem 0;
+
+      &::before {
+        left: 0;
+        border-width: 0.5rem 0.5rem 0.5rem 0;
+        border-right-color: $gray-200;
+      }
+
+      &::after {
+        left: 1px;
+        border-width: 0.5rem 0.5rem 0.5rem 0;
+        border-right-color: white;
+      }
+    }
+  }
+
+  // Bottom
+  &.popover-bottom,
+  &.popover-auto[x-placement^="bottom"] {
+    margin-top: 0.5rem;
+
+    >.arrow {
+      top: calc(-0.5rem - 1px);
+
+      &::before {
+        top: 0;
+        border-width: 0 0.5rem 0.5rem 0.5rem;
+        border-bottom-color: $gray-200;
+      }
+
+      &::after {
+        top: 1px;
+        border-width: 0 0.5rem 0.5rem 0.5rem;
+        border-bottom-color: white;
+      }
+    }
+
+    .popover-header::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      display: block;
+      width: 1rem;
+      margin-left: -0.5rem;
+      content: "";
+      border-bottom: 1px solid $gray-100;
+    }
+  }
+
+  // Left
+  &.popover-left,
+  &.popover-auto[x-placement^="left"] {
+    margin-right: 0.5rem;
+
+    >.arrow {
+      right: calc(-0.5rem - 1px);
+      width: 0.5rem;
+      height: 1rem;
+      margin: 0.3rem 0;
+
+      &::before {
+        right: 0;
+        border-width: 0.5rem 0 0.5rem 0.5rem;
+        border-left-color: $gray-200;
+      }
+
+      &::after {
+        right: 1px;
+        border-width: 0.5rem 0 0.5rem 0.5rem;
+        border-left-color: white;
+      }
+    }
+  }
+
+  // Varianti colore
+  &--primary {
+    border-top: 3px solid $primary;
+
+    .popover-header {
+      color: $primary;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &--secondary {
+    border-top: 3px solid $secondary;
+
+    .popover-header {
+      color: $secondary;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &--success {
+    border-top: 3px solid $success;
+
+    .popover-header {
+      color: $success;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &--danger {
+    border-top: 3px solid $danger;
+
+    .popover-header {
+      color: $danger;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &--warning {
+    border-top: 3px solid $warning;
+
+    .popover-header {
+      color: color.adjust($warning, $lightness: 10%);
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  &--info {
+    border-top: 3px solid $info;
+
+    .popover-header {
+      color: $info;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  // Variante filled header
+  &--filled-header {
+    &.popover--primary .popover-header {
+      background-color: $primary;
+      color: white;
+    }
+
+    &.popover--secondary .popover-header {
+      background-color: $secondary;
+      color: white;
+    }
+
+    &.popover--success .popover-header {
+      background-color: $success;
+      color: white;
+    }
+
+    &.popover--danger .popover-header {
+      background-color: $danger;
+      color: white;
+    }
+
+    &.popover--warning .popover-header {
+      background-color: $warning;
+      color: $gray-900;
+    }
+
+    &.popover--info .popover-header {
+      background-color: $info;
+      color: white;
+    }
+  }
+
+  // Footer con azioni
+  &-footer {
+    padding: 0.75rem 1rem;
+    background-color: $gray-100;
+    border-top: 1px solid $gray-200;
+    border-bottom-right-radius: calc(#{$border-radius} - 1px);
+    border-bottom-left-radius: calc(#{$border-radius} - 1px);
+    text-align: right;
+    @include theme-transition(background-color, border-color);
+
+    .btn+.btn {
+      margin-left: 0.5rem;
+    }
+  }
+
+  // Variante con shadow accentuato
+  &--shadow {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  }
+
+  // Variante wide
+  &--wide {
+    max-width: 350px;
+  }
+
+  // Variante con icon header
+  &--icon-header {
+    .popover-header {
+      display: flex;
+      align-items: center;
+
+      .icon {
+        margin-right: 0.5rem;
+      }
+    }
+  }
+}
+
+// -----------------------------
+// TOOLTIP CON CUSTOM CSS
+// -----------------------------
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+
+  .custom-tooltip {
+    position: absolute;
+    background-color: $gray-900;
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: $border-radius;
+    font-size: $font-size-sm;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: map.get($z-index-levels, tooltip);
+    cursor: default;
+    pointer-events: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 200px;
+    width: max-content;
+
+    // Arrow
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    // Posizione top
+    &.tooltip-top {
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+
+      &::after {
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px 5px 0;
+        border-color: $gray-900 transparent transparent transparent;
+      }
+    }
+
+    // Posizione bottom
+    &.tooltip-bottom {
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+
+      &::after {
+        bottom: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 0 5px 5px;
+        border-color: transparent transparent $gray-900 transparent;
+      }
+    }
+
+    // Posizione left
+    &.tooltip-left {
+      right: 100%;
+      top: 50%;
+      transform: translateX(-10px) translateY(-50%);
+
+      &::after {
+        top: 50%;
+        left: 100%;
+        margin-top: -5px;
+        border-width: 5px 0 5px 5px;
+        border-color: transparent transparent transparent $gray-900;
+      }
+    }
+
+    // Posizione right
+    &.tooltip-right {
+      left: 100%;
+      top: 50%;
+      transform: translateX(10px) translateY(-50%);
+
+      &::after {
+        top: 50%;
+        right: 100%;
+        margin-top: -5px;
+        border-width: 5px 5px 5px 0;
+        border-color: transparent $gray-900 transparent transparent;
+      }
+    }
+  }
+
+  // Hover effect
+  &:hover {
+    .custom-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+
+      &.tooltip-top {
+        transform: translateX(-50%) translateY(-5px);
+      }
+
+      &.tooltip-bottom {
+        transform: translateX(-50%) translateY(5px);
+      }
+
+      &.tooltip-left {
+        transform: translateX(-5px) translateY(-50%);
+      }
+
+      &.tooltip-right {
+        transform: translateX(5px) translateY(-50%);
+      }
+    }
+  }
+}
+
+// -----------------------------
+// HINT (TOOLTIP ALTERNATIVO)
+// -----------------------------
+.hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: $gray-400;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: $font-weight-bold;
+    cursor: help;
+  }
+
+  &__content {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    background-color: white;
+    border: 1px solid $gray-200;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 0.75rem;
+    border-radius: $border-radius;
+    width: 200px;
+    font-size: $font-size-sm;
+    color: $gray-800;
+    z-index: map.get($z-index-levels, tooltip);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    pointer-events: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 6px 6px 0 6px;
+      border-color: white transparent transparent transparent;
+    }
+  }
+
+  &:hover &__content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  // Varianti colore
+  &--primary &__icon {
+    background-color: $primary;
+  }
+
+  &--secondary &__icon {
+    background-color: $secondary;
+  }
+
+  &--success &__icon {
+    background-color: $success;
+  }
+
+  &--danger &__icon {
+    background-color: $danger;
+  }
+
+  &--warning &__icon {
+    background-color: $warning;
+    color: $gray-900;
+  }
+}
+
+// -----------------------------
+// DROPDOWN TOOLTIP (CLICK TOGGLE)
+// -----------------------------
+.dropdown-tooltip {
+  position: relative;
+  display: inline-block;
+
+  &__toggle {
+    cursor: pointer;
+    color: $gray-600;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  &__content {
+    position: absolute;
+    z-index: map.get($z-index-levels, dropdown);
+    display: none;
+    padding: 0.75rem;
+    min-width: 200px;
+    background-color: white;
+    border: 1px solid $gray-200;
+    border-radius: $border-radius;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    font-size: $font-size-sm;
+    color: $gray-800;
+
+    // Top
+    &--top {
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-5px);
+      margin-bottom: 0.5rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -6px;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 6px 6px 0 6px;
+        border-color: white transparent transparent transparent;
+      }
+    }
+
+    // Bottom
+    &--bottom {
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(5px);
+      margin-top: 0.5rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        margin-left: -6px;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 6px 6px 6px;
+        border-color: transparent transparent white transparent;
+      }
+    }
+
+    // Left
+    &--left {
+      right: 100%;
+      top: 50%;
+      transform: translateY(-50%) translateX(-5px);
+      margin-right: 0.5rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        margin-top: -6px;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 6px 0 6px 6px;
+        border-color: transparent transparent transparent white;
+      }
+    }
+
+    // Right
+    &--right {
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%) translateX(5px);
+      margin-left: 0.5rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        margin-top: -6px;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 6px 6px 6px 0;
+        border-color: transparent white transparent transparent;
+      }
+    }
+
+    // Visibilità
+    &.show {
+      display: block;
+    }
+  }
+
+  // Chiusura
+  &__close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    color: $gray-500;
+    cursor: pointer;
+    font-size: 0.875rem;
+    padding: 0.25rem;
+    line-height: 1;
+    background: none;
+    border: none;
+
+    &:hover {
+      color: $gray-700;
+    }
+  }
+}

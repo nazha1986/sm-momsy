@@ -1,0 +1,391 @@
+// scss/components/_flatpickr.scss
+// Personalizzazione del plugin flatpickr per integrarlo con il sistema di design
+@use "sass:color";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// Spaziatura tra i campi data
+.datepicker-wrapper {
+  position: relative;
+  flex: 1;
+  // Aggiunge margine destro a tutti i wrapper tranne l'ultimo
+  &:not(:last-child) {
+    margin-right: 2rem; // Circa 12px di spazio
+  }
+  .datepicker-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $gray-500;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+// Aumenta il gap standard per i datepicker
+.date-range-container {
+  display: flex;
+  gap: 1rem !important; // Usa un valore maggiore come 1rem (16px)
+}
+
+// Stile di base del calendario
+.flatpickr-calendar {
+  background-color: white;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid $gray-200;
+  font-family: $font-family-base;
+  // Animazione
+  &.open, &.arrowTop, &.arrowBottom {
+    animation: fpFadeInDown 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+// Mesi e navigazione
+.flatpickr-months {
+  background-color: white;
+  border-top-left-radius: $border-radius-lg;
+  border-top-right-radius: $border-radius-lg;
+  padding: 0.5rem 0;
+  .flatpickr-month {
+    height: 36px;
+    color: $gray-900;
+  }
+  .flatpickr-prev-month, .flatpickr-next-month {
+    height: 36px;
+    padding: 5px;
+    color: $gray-600;
+    fill: $gray-600;
+    &:hover {
+      color: $primary;
+      fill: $primary;
+    }
+  }
+  .flatpickr-current-month {
+    .flatpickr-monthDropdown-months {
+      font-weight: $font-weight-medium;
+    }
+    .numInputWrapper {
+      span.arrowUp, span.arrowDown {
+        &:hover {
+          background-color: rgba($primary, 0.1);
+        }
+      }
+      // input.numInput {}
+    }
+  }
+}
+
+// Giorni settimana
+.flatpickr-weekdays {
+  background-color: white;
+  span.flatpickr-weekday {
+    color: $gray-600;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-sm;
+  }
+}
+
+// Giorni
+.flatpickr-day {
+  border-radius: $border-radius;
+  color: $gray-800;
+  &.today {
+    border-color: $primary;
+  }
+  &.selected, &.startRange, &.endRange {
+    background: $primary;
+    border-color: $primary;
+    &:hover {
+      background: color.adjust($primary, $lightness: -5%);
+      border-color: color.adjust($primary, $lightness: -5%);
+    }
+  }
+  &.inRange {
+    background: rgba($primary, 0.15);
+    border-color: rgba($primary, 0.15);
+  }
+  &:hover {
+    background: $gray-100;
+  }
+  &.flatpickr-disabled, &.prevMonthDay, &.nextMonthDay {
+    color: $gray-400;
+  }
+}
+
+// Time selector
+.flatpickr-time {
+  border-top: 1px solid $gray-200;
+  // .numInputWrapper,
+  // .flatpickr-am-pm {}
+  // span.arrowUp,
+  // span.arrowDown {}
+}
+
+// Tema Dark Mode per Flatpickr
+[data-theme="dark"] {
+  .flatpickr-calendar {
+    background-color: $gray-800;
+    border-color: $gray-700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+  .flatpickr-months, .flatpickr-weekdays {
+    background-color: $gray-800;
+  }
+  .flatpickr-current-month .flatpickr-monthDropdown-months {
+    background-color: $gray-800;
+    color: $gray-100;
+  }
+  .flatpickr-day {
+    color: $gray-100;
+    &:hover:not(.flatpickr-disabled) {
+      background-color: $gray-700;
+      border-color: $gray-700;
+    }
+    &.today {
+      border-color: $primary;
+      color: $primary;
+    }
+    &.selected, &.startRange, &.endRange {
+      background: $primary;
+      border-color: $primary;
+      color: white;
+    }
+    &.inRange {
+      background: rgba($primary, 0.2);
+      border-color: rgba($primary, 0.2);
+      color: $gray-100;
+    }
+    &.flatpickr-disabled, &.prevMonthDay, &.nextMonthDay {
+      color: $gray-600;
+    }
+  }
+  .flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month, .flatpickr-current-month, span.flatpickr-weekday {
+    color: $gray-100;
+    fill: $gray-100;
+  }
+  .flatpickr-time {
+    border-top-color: $gray-700;
+    .numInputWrapper, .flatpickr-am-pm {
+      background-color: $gray-800;
+      color: $gray-100;
+    }
+    input {
+      background-color: $gray-800;
+      color: $gray-100;
+    }
+  }
+}
+
+// Varianti di colore per il tema
+[data-theme="green"] {
+  .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
+    background: $success;
+    border-color: $success;
+  }
+  .flatpickr-day.today {
+    border-color: $success;
+  }
+  .flatpickr-day.inRange {
+    background: rgba($success, 0.15);
+    border-color: rgba($success, 0.15);
+  }
+}
+
+// Stili per datepicker con errori
+.datepicker-wrapper.has-error {
+  .form-control {
+    border-color: $danger;
+    &:focus {
+      border-color: $danger;
+      box-shadow: 0 0 0 0.2rem rgba($danger, 0.25);
+    }
+  }
+  .datepicker-icon {
+    color: $danger;
+  }
+}
+
+// Stili per datepicker disabilitati
+.datepicker-wrapper {
+  input:disabled {
+    background-color: $gray-100;
+    cursor: not-allowed;
+    opacity: 0.7;
+    & + .datepicker-icon {
+      opacity: 0.5;
+    }
+  }
+}
+
+// Responsive per mobile
+@media (max-width: 768px) {
+  .flatpickr-calendar {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .datepicker-wrapper {
+    &:not(:last-child) {
+      margin-right: 0;
+      margin-bottom: 1rem;
+    }
+  }
+  .date-range-container {
+    flex-direction: column;
+    gap: 0.5rem !important;
+    .datepicker-wrapper {
+      margin-right: 0;
+    }
+  }
+}
+
+// Stili per calendario inline
+.flatpickr-calendar.inline {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: block;
+  box-shadow: none;
+  border: 1px solid $gray-200;
+}
+
+// Stili per month dropdown
+.flatpickr-monthDropdown-months {
+  appearance: none;
+  background-color: white;
+  border: 1px solid $gray-300;
+  border-radius: $border-radius;
+  padding: 0.25rem 1.5rem 0.25rem 0.5rem;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  &:hover {
+    background-color: $gray-50;
+  }
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+  }
+}
+
+// Stili per year input
+.flatpickr-current-month .numInputWrapper {
+  input.cur-year {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid $gray-300;
+    border-radius: $border-radius;
+    font-weight: $font-weight-bold;
+    &:hover {
+      background-color: $gray-50;
+    }
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+  }
+  .arrowUp, .arrowDown {
+    &:hover {
+      background-color: rgba($primary, 0.1);
+    }
+    &:after {
+      border-bottom-color: $gray-700;
+    }
+  }
+}
+
+// Stili per time picker
+.flatpickr-time {
+  input {
+    &:hover {
+      background-color: $gray-50;
+    }
+    &:focus {
+      background-color: white;
+      outline: none;
+    }
+  }
+  .flatpickr-am-pm {
+    &:hover {
+      background-color: $gray-100;
+    }
+    &:focus {
+      background-color: $primary;
+      color: white;
+    }
+  }
+}
+
+// Stili per arrows
+.flatpickr-months .flatpickr-prev-month, .flatpickr-months .flatpickr-next-month {
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+  &:hover {
+    svg {
+      fill: $primary;
+    }
+  }
+}
+
+// Miglioramenti accessibilità
+.flatpickr-day {
+  &:focus {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+    z-index: 1;
+  }
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// Supporto per RTL (Right-to-Left)
+[dir="rtl"] {
+  .datepicker-icon {
+    left: 1rem;
+    right: auto;
+  }
+  .form-control {
+    padding-left: 2.5rem;
+    padding-right: 0.75rem;
+  }
+}
+
+// Stili per week numbers
+.flatpickr-calendar.hasWeeks {
+  .flatpickr-weekwrapper {
+    background-color: $gray-100;
+    border-right: 1px solid $gray-200;
+    .flatpickr-weeks {
+      box-shadow: none;
+    }
+    .flatpickr-weekday {
+      background-color: $gray-100;
+      color: $gray-600;
+    }
+  }
+  .flatpickr-day {
+    &.prevMonthDay, &.nextMonthDay {
+      color: $gray-400;
+    }
+  }
+}
+
+// Stili compatti per spazi ristretti
+.flatpickr-calendar.compact {
+  .flatpickr-day {
+    height: 32px;
+    line-height: 32px;
+    max-width: 32px;
+  }
+  .flatpickr-months {
+    padding: 0.25rem 0;
+  }
+  .flatpickr-current-month {
+    font-size: $font-size-sm;
+  }
+}

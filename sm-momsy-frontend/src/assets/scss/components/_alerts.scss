@@ -1,0 +1,552 @@
+// scss/components/_alerts.scss
+// Alert boxes e toast notifications
+@use "sass:color";
+@use "sass:map";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// -----------------------------
+// ALERT BOXES
+// -----------------------------
+.alert {
+  position: relative;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: $border-radius;
+  display: flex;
+  align-items: flex-start;
+  @include theme-transition(background-color, border-color, color);
+
+  // Icona predefinita
+  &__icon {
+    display: flex;
+    align-items: center;
+    margin-right: 0.75rem;
+    font-size: 1.25rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  // Contenuto dell'alert
+  &__content {
+    flex: 1;
+  }
+
+  // Titolo dell'alert
+  &__title {
+    font-weight: $font-weight-bold;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  // Corpo dell'alert
+  &__body {
+    margin-bottom: 0;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // Pulsante di chiusura
+  &__close {
+    background: transparent;
+    border: 0;
+    padding: 0.25rem;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    color: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0.6;
+    line-height: 1;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  // Alert dismissibile (con bottone close)
+  &--dismissible {
+    padding-right: 3rem;
+  }
+
+  // Alert con bordo outline
+  &--outline {
+    background-color: transparent;
+  }
+
+  // Alert con bordo a sinistra
+  &--border-left {
+    border-left-width: 4px;
+  }
+
+  // Alert con sfondo solido ma senza bordo
+  &--solid {
+    border: none;
+  }
+
+  // Alert con sfondo semi-trasparente
+  // &--light {
+  //  background-opacity: 0.15;
+  //  border: none;
+  // }
+
+  // Alert con shadow
+  &--shadow {
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  }
+
+  // Alert mini (compatto)
+  &--mini{
+    padding: 0.5rem 0.75rem;
+    font-size: $font-size-sm;
+    .alert__close {
+      top: 50%; // Allinea verticalmente al centro
+      transform: translateY(-50%); // Correggi la posizione per centrare perfettamente
+      right: 0.5rem; // Mantieni la distanza dal bordo destro o aggiusta se necessario
+      padding: 0.2rem; // Riduci leggermente il padding del pulsante se necessario
+      font-size: $font-size-base; // Riduci la dimensione se 1.25rem è troppo grande per 'mini'
+    }
+  }
+
+  &--sm {
+    padding: 0.3rem 0.35rem;
+    font-size: $font-size-xsm;
+    .alert__close {
+      top: 50%; 
+      transform: translateY(-50%); 
+      right: 0.25rem; 
+      padding: 0.1rem;
+      font-size: $font-size-xsm; 
+    }
+    
+    i-feather{
+      display: flex;
+      height: 18px;
+      width: 18px;
+    }
+
+  }
+  // Alert varianti di colore
+  &--primary {
+    background-color: rgba($primary, 0.1);
+    border-color: rgba($primary, 0.2);
+    color: color.adjust($primary, $lightness: 15%);
+
+    &.alert--solid {
+      background-color: $primary;
+      color: white;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $primary;
+      color: $primary;
+    }
+  }
+
+  &--secondary {
+    background-color: rgba($secondary, 0.1);
+    border-color: rgba($secondary, 0.2);
+    color: color.adjust($secondary, $lightness: 15%);
+
+    &.alert--solid {
+      background-color: $secondary;
+      color: white;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $secondary;
+      color: $secondary;
+    }
+  }
+
+  &--success {
+    background-color: rgba($success, 0.1);
+    border-color: rgba($success, 0.2);
+    color: color.adjust($success, $lightness: 15%);
+
+    &.alert--solid {
+      background-color: $success;
+      color: white;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $success;
+      color: $success;
+    }
+  }
+
+  &--danger {
+    background-color: rgba($danger, 0.1);
+    border-color: rgba($danger, 0.2);
+    color: color.adjust($danger, $lightness: 15%);
+
+    &.alert--solid {
+      background-color: $danger;
+      color: white;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $danger;
+      color: $danger;
+    }
+  }
+
+  &--warning {
+    background-color: rgba($warning, 0.1);
+    border-color: rgba($warning, 0.2);
+    color: color.adjust($warning, $lightness: 15%);
+
+    &.alert--solid {
+      background-color: $warning;
+      color: $gray-900;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $warning;
+      color: color.adjust($warning, $lightness: 10%);
+    }
+  }
+
+  &--info {
+    background-color: rgba($info, 0.1);
+    border-color: rgba($info, 0.2);
+    color: color.adjust($info, $lightness: 15%);
+
+    &.alert--solid {
+      background-color: $info;
+      color: white;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $info;
+      color: $info;
+    }
+  }
+
+  &--dark {
+    background-color: rgba($gray-800, 0.1);
+    border-color: rgba($gray-800, 0.2);
+    color: $gray-800;
+
+    &.alert--solid {
+      background-color: $gray-800;
+      color: white;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $gray-800;
+      color: $gray-800;
+    }
+  }
+
+  &--light {
+    background-color: $gray-100;
+    border-color: $gray-200;
+    color: $gray-800;
+
+    &.alert--solid {
+      background-color: $gray-100;
+      color: $gray-800;
+    }
+
+    &.alert--outline {
+      background-color: transparent;
+      border-color: $gray-200;
+      color: $gray-800;
+    }
+  }
+
+  // Animazioni per alert che appaiono/scompaiono
+  &.fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  &.fade-out {
+    animation: fadeOut 0.3s ease-in;
+  }
+}
+
+// -----------------------------
+// TOAST NOTIFICATIONS
+// -----------------------------
+.toast {
+  position: relative;
+  width: 350px;
+  max-width: 100%;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: white;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  @include theme-transition(background-color, box-shadow, border-color);
+
+  // Barra di progresso orizzontale (per auto-dismiss)
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background-color: rgba($gray-400, 0.5);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  &.toast--with-timer::after {
+    animation: toast-timer linear forwards;
+  }
+
+  // Icona del toast
+  &__icon {
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+    font-size: 1.25rem;
+
+    &--success {
+      color: $success;
+    }
+
+    &--warning {
+      color: $warning;
+    }
+
+    &--danger {
+      color: $danger;
+    }
+
+    &--info {
+      color: $info;
+    }
+  }
+
+  // Contenuto del toast
+  &__content {
+    flex: 1;
+  }
+
+  // Titolo del toast
+  &__title {
+    font-weight: $font-weight-bold;
+    margin-bottom: 0.25rem;
+    color: $gray-900;
+  }
+
+  // Contenuto del toast
+  &__body {
+    color: $gray-700;
+    font-size: $font-size-sm;
+    margin-bottom: 0;
+  }
+
+  // Pulsante di chiusura
+  &__close {
+    background: transparent;
+    border: 0;
+    padding: 0.25rem;
+    margin-left: 0.5rem;
+    color: $gray-500;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+    flex-shrink: 0;
+
+    &:hover {
+      color: $gray-700;
+    }
+  }
+
+  // Toast colori di accento
+  &--primary {
+    border-left: 4px solid $primary;
+  }
+
+  &--secondary {
+    border-left: 4px solid $secondary;
+  }
+
+  &--success {
+    border-left: 4px solid $success;
+  }
+
+  &--danger {
+    border-left: 4px solid $danger;
+  }
+
+  &--warning {
+    border-left: 4px solid $warning;
+  }
+
+  &--info {
+    border-left: 4px solid $info;
+  }
+
+  // Toast con sfondo colorato pieno
+  &--filled {
+    color: white;
+    border-left: none;
+
+    .toast__title,
+    .toast__body {
+      color: white;
+    }
+
+    .toast__close {
+      color: rgba(white, 0.8);
+
+      &:hover {
+        color: white;
+      }
+    }
+
+    &.toast--primary {
+      background-color: $primary;
+    }
+
+    &.toast--secondary {
+      background-color: $secondary;
+    }
+
+    &.toast--success {
+      background-color: $success;
+    }
+
+    &.toast--danger {
+      background-color: $danger;
+    }
+
+    &.toast--warning {
+      background-color: $warning;
+      color: $gray-900;
+
+      .toast__title,
+      .toast__body {
+        color: $gray-900;
+      }
+
+      .toast__close {
+        color: rgba($gray-900, 0.8);
+
+        &:hover {
+          color: $gray-900;
+        }
+      }
+    }
+
+    &.toast--info {
+      background-color: $info;
+    }
+  }
+
+  // Animazioni per il toast
+  &--slide-in {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  &--slide-out {
+    animation: fadeOut 0.3s ease-in;
+  }
+}
+
+// -----------------------------
+// TOAST CONTAINER
+// -----------------------------
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: $z-toast;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+  max-width: 400px;
+  transition: bottom 0.3s ease;
+
+  // I toast stessi devono catturare i clic
+
+  .toast {
+    pointer-events: auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .toast__progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(to right, transparent, currentColor);
+    opacity: 0.3;
+    animation: toast-progress linear;
+    transform-origin: left;
+  }
+
+  // Posizionamento
+  &--top-right {
+    top: 0;
+    right: 0;
+  }
+
+  &--top-left {
+    top: 0;
+    left: 0;
+    align-items: flex-start;
+  }
+
+  &--top-center {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+  }
+
+  &--bottom-right {
+    bottom: 0;
+    right: 0;
+  }
+
+  &--bottom-left {
+    bottom: 0;
+    left: 0;
+    align-items: flex-start;
+  }
+
+  &--bottom-center {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+  }
+}
+
+
+@media (max-width: 576px) {
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+    top: 1rem;
+    max-width: none;
+  }
+
+  .toast {
+    max-width: none;
+  }
+}

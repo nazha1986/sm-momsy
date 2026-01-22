@@ -1,0 +1,9 @@
+// src/app/components/shared/progress/progress-circular.component.scss
+
+@use '../../../../assets/scss/abstracts' as *;
+
+:host {
+  display: inline-block;
+}
+
+// Gli stili sono già presenti in _progress.scss globale

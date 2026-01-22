@@ -1,0 +1,79 @@
+// src/app/components/shared/select-creatable/select-creatable.component.scss
+@use 'sass:map';
+@use 'sass:color';
+@use '../../../../assets/scss/abstracts/variables'  as *;
+@use '../../../../assets/scss/abstracts/mixins'  as *;
+
+// ✅ Additional styles for creatable features
+.dropdown-select__create {
+  padding: 0.625rem 0.875rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: $primary;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  border-top: 1px solid $border-color;
+
+  &:hover {
+    background-color: rgba($primary, 0.08);
+  }
+
+  strong {
+    color: $primary;
+    font-weight: 600;
+  }
+}
+
+.dropdown-select__item--custom {
+  background-color: rgba($primary, 0.04);
+  border-left: 3px solid $primary;
+}
+
+.custom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  background-color: rgba($primary, 0.1);
+  color: $primary;
+  border-radius: $border-radius-sm;
+  font-size: 0.75rem;
+  font-weight: 600;
+  
+  i-feather {
+    @include flex-center;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.custom-badge-sm {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.25rem;
+  color: $primary;
+  
+  i-feather{
+    @include flex-center;
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.custom-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+  color: $primary;
+  font-size: 0.75rem;
+  font-weight: 600;
+  
+  i-feather{
+    @include flex-center;
+    width: 12px;
+    height: 12px;
+  }
+}

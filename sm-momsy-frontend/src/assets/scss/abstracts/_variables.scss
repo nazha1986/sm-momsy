@@ -1,0 +1,301 @@
+// scss/abstracts/_variables.scss
+// Sistema variabili centralizzato - UNICA FONTE DI VERITÀ
+@use "sass:color";
+@use "sass:map";
+
+// =====================================
+// BREAKPOINTS (UNICA DEFINIZIONE)
+// =====================================
+$breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+// =====================================
+// COLORI PRINCIPALI (UNICA DEFINIZIONE)
+// =====================================
+// Brand Colors
+$primary: #3b82f6;
+$primary-dark: #1d4ed8;
+$primary-light: #60a5fa;
+$secondary: #64748b;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+$info: #06b6d4;
+$light: #f8fafc;
+$dark: #0f172a;
+
+// Neutral Colors
+$white: #ffffff;
+$black: #000000;
+$light-color: #f8fafc;
+$dark-color: #1e293b;
+$border-color: #e2e8f0;
+$body-bg: #f1f5f9;
+
+// Grigi (scala completa)
+$gray-50: #f9fafb;
+$gray-75: #f6f7f9;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$gray-900: #111827;
+
+// Status Colors
+$status-sent-bg: #fef3c7;
+$status-sent-fg: #92400e;
+$status-confirmed-bg: #d1fae5;
+$status-confirmed-fg: #065f46;
+$status-invoiced-bg: #dbeafe;
+$status-invoiced-fg: #1e40af;
+$status-shipped-bg: #e0e7ff;
+$status-shipped-fg: #3730a3;
+$status-completed-bg: #f3e8ff;
+$status-completed-fg: #581c87;
+
+// Opacity levels
+$opacity-levels: (
+  '10': 0.1,
+  '25': 0.25,
+  '50': 0.5,
+  '75': 0.75,
+  '90': 0.9
+);
+
+// Theme variables
+$body-bg-light: $gray-50;
+$body-bg-dark: $gray-900;
+$text-color-light: $gray-900;
+$text-color-dark: $gray-100;
+
+// =====================================
+// TIPOGRAFIA (UNICA DEFINIZIONE)
+// =====================================
+$font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family-base: $font-family-primary;
+$font-family-mono: 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+$font-family-monospace: $font-family-mono;
+
+// Font sizes
+$font-size-xs: 0.75rem;    // 12px
+$font-size-xsm: 0.75rem;   // Alias
+$font-size-sm: 0.875rem;   // 14px
+$font-size-base: 1rem;     // 16px
+$font-size-lg: 1.125rem;   // 18px
+$font-size-xl: 1.25rem;    // 20px
+$font-size-2xl: 1.5rem;    // 24px
+$font-size-3xl: 1.875rem;  // 30px
+$font-size-4xl: 2.25rem;   // 36px
+
+// Font weights
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Line heights
+$line-height-sm: 1.25;
+$line-height-tight: 1.25;
+$line-height-base: 1.5;
+$line-height-normal: 1.5;
+$line-height-lg: 1.75;
+$line-height-relaxed: 1.75;
+
+// Headings
+$h1-font-size: $font-size-4xl;
+$h2-font-size: $font-size-3xl;
+$h3-font-size: $font-size-2xl;
+$h4-font-size: $font-size-xl;
+$h5-font-size: $font-size-lg;
+$h6-font-size: $font-size-base;
+
+// =====================================
+// SPAZIATURA (UNICA DEFINIZIONE)
+// =====================================
+$spacing-unit: 0.25rem; // 4px base
+
+$spacers: (
+  0: 0,
+  1: $spacing-unit,        // 4px
+  2: $spacing-unit * 2,    // 8px
+  3: $spacing-unit * 4,    // 16px
+  4: $spacing-unit * 6,    // 24px
+  5: $spacing-unit * 8,    // 32px
+  6: $spacing-unit * 12,   // 48px
+  7: $spacing-unit * 16,   // 64px
+  8: $spacing-unit * 24    // 96px
+);
+
+// Spacing shortcuts
+$spacing-0: 0;
+$spacing-1: 0.25rem;
+$spacing-2: 0.5rem;
+$spacing-3: 0.75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.25rem;
+$spacing-6: 1.5rem;
+$spacing-8: 2rem;
+$spacing-10: 2.5rem;
+$spacing-12: 3rem;
+$spacing-16: 4rem;
+$spacing-20: 5rem;
+
+// =====================================
+// BORDI (UNICA DEFINIZIONE)
+// =====================================
+$border-radius-none: 0;
+$border-radius-sm: 0.125rem;  // 2px
+$border-radius: 0.375rem;     // 6px
+$border-radius-md: 0.5rem;    // 8px
+$border-radius-lg: 0.75rem;   // 12px
+$border-radius-xl: 1rem;      // 16px
+$border-radius-2xl: 1rem;     // 16px (alias)
+$border-radius-full: 9999px;
+
+$border-width: 1px;
+$border-width-md: 2px;
+$border-width-lg: 3px;
+
+// =====================================
+// OMBRE (UNICA DEFINIZIONE)
+// =====================================
+$box-shadow-levels: (
+  sm: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+  base: "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)",
+  md: "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+  lg: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+  xl: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
+);
+
+// Shadow shortcuts
+$shadow-sm: map.get($box-shadow-levels, sm);
+$shadow: map.get($box-shadow-levels, base);
+$shadow-md: map.get($box-shadow-levels, md);
+$shadow-lg: map.get($box-shadow-levels, lg);
+$shadow-xl: map.get($box-shadow-levels, xl);
+
+// =====================================
+// LAYOUT & CONTAINER
+// =====================================
+$container-padding-x: map.get($spacers, 4);
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 68px;
+$header-height: 4rem;
+$footer-height: 56px;
+$content-max-width: auto;
+
+// Container Max Widths
+$container-sm: 640px;
+$container-md: 768px;
+$container-lg: 1024px;
+$container-xl: 1280px;
+
+// =====================================
+// Z-INDEX (UNICA DEFINIZIONE)
+// =====================================
+$z-index-levels: (
+  base: 1,
+  sticky: 1020,
+  fixed: 1030,
+  mobile-header: 1030,
+  mobile-bottom-nav: 1040,
+  mobile-fab: 1050,
+  dropdown: 1050,
+  dropdown-active: 1055,
+  dropdown-menu-show: 1060,
+  sidebar-overlay: 1060,
+  sidebar: 1070,
+  tooltip: 1070,
+  drawer: 1080,
+  modal-backdrop: 1090,
+  modal: 1095,
+  bottom-sheet: 1100,
+  popover: 1060,
+  toast: 1110,
+  mobile-fullscreen-sidebar: 1120,
+  pwa-prompt: 1130,
+  pwa-install: 1140
+);
+
+// Z-index shortcuts
+$z-dropdown: map.get($z-index-levels, dropdown);
+$z-dropdown-active: map.get($z-index-levels, dropdown-active);
+$z-dropdown-menu-show: map.get($z-index-levels, dropdown-menu-show);
+$z-sticky: map.get($z-index-levels, sticky);
+$z-fixed: map.get($z-index-levels, fixed);
+$z-modal-backdrop: map.get($z-index-levels, modal-backdrop);
+$z-modal: map.get($z-index-levels, modal);
+$z-popover: map.get($z-index-levels, popover);
+$z-tooltip: map.get($z-index-levels, tooltip);
+$z-toast: map.get($z-index-levels, toast);
+$z-mobile-header: map.get($z-index-levels, mobile-header);
+$z-mobile-bottom-nav: map.get($z-index-levels, mobile-bottom-nav);
+$z-mobile-fab: map.get($z-index-levels, mobile-fab);
+$z-sidebar-overlay: map.get($z-index-levels, sidebar-overlay);
+$z-sidebar: map.get($z-index-levels, sidebar);
+$z-mobile-fullscreen-sidebar: map.get($z-index-levels, mobile-fullscreen-sidebar);
+
+// =====================================
+// COMPONENTI
+// =====================================
+
+// Buttons
+$btn-padding-y: 0.5rem;
+$btn-padding-x: 1rem;
+$btn-border-radius: $border-radius;
+$btn-font-weight: $font-weight-medium;
+$btn-padding-y-sm: 0.375rem;
+$btn-padding-x-sm: 0.75rem;
+$btn-padding-y-xsm: 0.325rem;
+$btn-padding-x-xsm: 0.5rem;
+$btn-padding-y-lg: 0.625rem;
+$btn-padding-x-lg: 1.25rem;
+
+// Forms
+$input-padding-y: 0.5rem;
+$input-padding-x: 0.75rem;
+$input-border-radius: $border-radius;
+$input-border-width: $border-width;
+$input-height: 2.5rem;
+$input-font-size: $font-size-base;
+
+// Cards
+$card-border-radius: $border-radius-lg;
+$card-border-width: 1px;
+$card-bg: $white;
+$card-cap-padding-y: 0.75rem;
+$card-cap-padding-x: 1rem;
+$card-padding: 1.5rem;
+$card-shadow: map.get($box-shadow-levels, base);
+
+// Transitions
+$transition-base: all 0.2s ease-in-out;
+$transition-fade: opacity 0.15s linear;
+$transition-collapse: height 0.35s ease;
+$transition-fast: 0.15s ease-in-out;
+$transition-normal: 0.3s ease-in-out;
+$transition-slow: 0.5s ease-in-out;
+
+// Dark mode overlay
+$dark-overlay-light: rgba(255, 255, 255, 0.05);
+$dark-overlay-medium: rgba(255, 255, 255, 0.08);
+$dark-overlay-strong: rgba(255, 255, 255, 0.12);
+
+// Breakpoints
+$breakpoint-xs: 480px;
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;

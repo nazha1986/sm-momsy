@@ -1,0 +1,10 @@
+// src/app/components/shared/pagination/simple-pager.component.scss
+
+@use '../../../../assets/scss/abstracts' as *;
+
+:host {
+  display: block;
+}
+
+// Gli stili principali sono già definiti in _pagination.scss globale
+// Eventuali override specifici per il componente Angular

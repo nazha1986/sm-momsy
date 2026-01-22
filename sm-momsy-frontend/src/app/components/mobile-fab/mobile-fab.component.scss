@@ -1,0 +1,273 @@
+// src/app/components/shared/mobile-fab/mobile-fab.component.scss
+@use 'sass:color';
+@use '../../../assets/scss/abstracts/variables' as *;
+@use '../../../assets/scss/abstracts/mixins' as *;
+
+.mobile-fab-container {
+  position: fixed;
+  bottom: 100px; // Above bottom navigation
+  right: 1rem;
+  z-index: 1040;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Safe area for devices with home indicator
+  bottom: calc(100px + env(safe-area-inset-bottom, 0));
+
+  &.hidden {
+    transform: scale(0) rotate(180deg);
+    opacity: 0;
+  }
+
+  // Hide on desktop
+  @include desktop-up {
+    display: none;
+  }
+}
+
+.fab-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba($black, 0.3);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.fab-actions {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+
+  &.expanded {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.fab-action {
+  display: flex;
+  align-items: center;
+  background: $white;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 4px 12px rgba($black, 0.15);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(0.9);
+  opacity: 0;
+  min-width: 140px;
+  white-space: nowrap;
+
+  .fab-actions.expanded & {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba($black, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  i-feather {
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  // Color variants
+  &--primary {
+    color: $primary;
+    
+    i-feather {
+      color: $primary;
+    }
+
+    &:hover {
+      background: rgba($primary, 0.05);
+    }
+  }
+
+  &--success {
+    color: $success;
+    
+    i-feather {
+      color: $success;
+    }
+
+    &:hover {
+      background: rgba($success, 0.05);
+    }
+  }
+
+  &--info {
+    color: $info;
+    
+    i-feather {
+      color: $info;
+    }
+
+    &:hover {
+      background: rgba($info, 0.05);
+    }
+  }
+
+  &--warning {
+    color: $warning;
+    
+    i-feather {
+      color: $warning;
+    }
+
+    &:hover {
+      background: rgba($warning, 0.05);
+    }
+  }
+
+  &--danger {
+    color: $danger;
+    
+    i-feather {
+      color: $danger;
+    }
+
+    &:hover {
+      background: rgba($danger, 0.05);
+    }
+  }
+}
+
+.fab-action-label {
+  font-size: 0.875rem;
+  font-weight: $font-weight-medium;
+  color: inherit;
+}
+
+.main-fab {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, $primary, color.adjust($primary, $lightness: -10%));
+  border: none;
+  border-radius: 50%;
+  @include flex-center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba($primary, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba($primary, 0.5);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &.expanded {
+    transform: rotate(45deg);
+    background: linear-gradient(135deg, $danger, color.adjust($danger, $lightness: -10%));
+    box-shadow: 0 6px 16px rgba($danger, 0.4);
+  }
+}
+
+.fab-icon {
+  position: relative;
+  z-index: 2;
+  color: $white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.rotated {
+    transform: rotate(-45deg);
+  }
+
+  i-feather {
+    transition: all 0.2s ease;
+  }
+}
+
+.fab-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba($white, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+
+  &.animate {
+    width: 120px;
+    height: 120px;
+    opacity: 0;
+  }
+}
+
+// Animation stagger for fab actions
+@for $i from 1 through 6 {
+  .fab-actions.expanded .fab-action:nth-child(#{$i}) {
+    transition-delay: #{($i - 1) * 50}ms;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .fab-action {
+    background: $dark-color;
+    color: $gray-300;
+    box-shadow: 0 4px 12px rgba($black, 0.3);
+
+    &:hover {
+      background: color.adjust($dark-color, $lightness: 5%);
+    }
+  }
+
+  .fab-backdrop {
+    background: rgba($black, 0.5);
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .mobile-fab-container,
+  .fab-actions,
+  .fab-action,
+  .main-fab,
+  .fab-icon,
+  .fab-ripple {
+    transition: none;
+  }
+
+  .main-fab.expanded {
+    transform: none;
+  }
+
+  .fab-icon.rotated {
+    transform: none;
+  }
+}

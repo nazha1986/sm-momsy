@@ -1,0 +1,112 @@
+// src/app/components/pages/audit/audit.component.scss
+@use 'sass:color';
+@use '../../../../assets/scss/abstracts' as *;
+
+// Reuse the same card grid structure from users
+.user-cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(1, 1fr);
+  
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// Audit-specific detail content
+.audit-detail-content {
+  .audit-detail-header {
+    border-bottom: 1px solid $border-color;
+    padding-bottom: 1rem;
+  }
+}
+
+// Empty state for cards view (reuse existing)
+.empty-state-scroll {
+  text-align: center;
+  padding: 3rem 1rem;
+  
+  &__icon {
+    color: $gray-400;
+    margin-bottom: 1.5rem;
+  }
+  
+  &__title {
+    font-size: 1.25rem;
+    font-weight: $font-weight-medium;
+    margin-bottom: 0.5rem;
+    color: $gray-700;
+  }
+  
+  &__message {
+    color: $gray-500;
+    margin-bottom: 1.5rem;
+  }
+}
+
+// Load more section
+.load-more-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid $gray-200;
+}
+
+// Metric cards styling (already exists in global styles, but ensuring consistency)
+.metric-card {
+  &__icon {
+    &--primary {
+      background-color: rgba($primary, 0.1);
+      color: $primary;
+    }
+    
+    &--info {
+      background-color: rgba($info, 0.1);
+      color: $info;
+    }
+    
+    &--success {
+      background-color: rgba($success, 0.1);
+      color: $success;
+    }
+    
+    &--danger {
+      background-color: rgba($danger, 0.1);
+      color: $danger;
+    }
+  }
+}
+
+// Code blocks in drawer
+code {
+  display: block;
+  padding: 0.5rem;
+  background-color: $gray-100;
+  border-radius: $border-radius;
+  font-family: $font-family-mono;
+}
+
+// Rotating icon animation (if not already in global)
+.rotating {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

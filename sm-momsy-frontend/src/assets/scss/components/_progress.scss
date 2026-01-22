@@ -1,0 +1,494 @@
+// scss/components/_progress.scss
+// Barre di progresso e indicatori
+@use "sass:color";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// -----------------------------
+// PROGRESS BAR BASE
+// -----------------------------
+.progress {
+  display: flex;
+  height: 0.75rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  background-color: $gray-200;
+  border-radius: $border-radius;
+  @include theme-transition(background-color);
+
+  // Progress mini (class modifier)
+  &-mini {
+    height: 6px;
+    border-radius: 3px;
+    background-color: $gray-200;
+    overflow: hidden;
+    .progress-bar {
+      height: 100%;
+      background-color: $primary;
+      &.bg-info { background-color: $info; }
+      &.bg-success { background-color: $success; }
+      &.bg-warning { background-color: $warning; }
+      &.bg-danger { background-color: $danger; }
+    }
+  }
+
+  // Progress bar
+  &-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    white-space: nowrap;
+    background-color: $primary;
+    transition: width 0.6s ease;
+  }
+
+  // Progress bar striped
+  &-bar-striped {
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+    background-size: 1rem 1rem;
+  }
+
+  // Progress bar animated
+  &-bar-animated {
+    animation: progress-bar-stripes 1s linear infinite;
+  }
+
+  // Varianti colore
+  &-bar-primary { background-color: $primary; }
+  &-bar-secondary { background-color: $secondary; }
+  &-bar-success { background-color: $success; }
+  &-bar-danger { background-color: $danger; }
+  &-bar-warning { background-color: $warning; }
+  &-bar-info { background-color: $info; }
+
+  // Variazioni di dimensione
+  &-sm { height: 0.5rem; }
+  &-lg { height: 1rem; }
+  &-xl { height: 1.5rem; }
+}
+
+// -----------------------------
+// PROGRESS BAR CON LABEL
+// -----------------------------
+.progress-labeled {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+
+  // Label superiore
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  &__label {
+    font-weight: $font-weight-medium;
+    color: $gray-800;
+    font-size: $font-size-sm;
+  }
+  &__value {
+    color: $gray-700;
+    font-size: $font-size-sm;
+  }
+
+  // Progress con testo
+  &__text {
+    height: 1.5rem;
+    .progress-bar {
+      font-size: 0.75rem;
+      font-weight: $font-weight-bold;
+      line-height: 1.5rem;
+    }
+  }
+
+  // Progress stacked (multipli)
+  &__stacked {
+    .progress {
+      margin-bottom: 0.5rem;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// -----------------------------
+// PROGRESS CIRCOLARE
+// -----------------------------
+.progress-circle {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+
+  // Svg container
+  &__svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+  }
+
+  // Circle background
+  &__bg {
+    fill: none;
+    stroke: $gray-200;
+    stroke-width: 4;
+  }
+
+  // Circle progress
+  &__path {
+    fill: none;
+    stroke: $primary;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease-in-out;
+  }
+
+  // Text in center
+  &__text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    &-value {
+      font-size: 1.5rem;
+      font-weight: $font-weight-bold;
+      color: $gray-900;
+    }
+    &-label {
+      font-size: 0.875rem;
+      color: $gray-600;
+    }
+  }
+
+  // Varianti colore
+  &--primary .progress-circle__path { stroke: $primary; }
+  &--secondary .progress-circle__path { stroke: $secondary; }
+  &--success .progress-circle__path { stroke: $success; }
+  &--danger .progress-circle__path { stroke: $danger; }
+  &--warning .progress-circle__path { stroke: $warning; }
+  &--info .progress-circle__path { stroke: $info; }
+
+  // Variazioni di dimensione
+  &--sm {
+    width: 60px;
+    height: 60px;
+    .progress-circle__text-value { font-size: 1rem; }
+    .progress-circle__text-label { font-size: 0.75rem; }
+  }
+  &--lg {
+    width: 150px;
+    height: 150px;
+    .progress-circle__text-value { font-size: 2rem; }
+    .progress-circle__text-label { font-size: 1rem; }
+  }
+}
+
+// -----------------------------
+// PROGRESS MULTI STEPS
+// -----------------------------
+.progress-steps {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+
+  // Step item
+  &__item {
+    flex: 1;
+    margin-right: 4px;
+    height: 0.5rem;
+    background-color: $gray-200;
+    border-radius: $border-radius-sm;
+    transition: background-color 0.3s;
+    &:last-child {
+      margin-right: 0;
+    }
+
+    // Completed step
+    &--completed {
+      background-color: $primary;
+    }
+
+    // Current step
+    &--current {
+      background-color: $primary;
+      position: relative;
+      overflow: hidden;
+      // Pulse effect for current step
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.3);
+        transform: translateX(-100%);
+        animation: progress-step-shine 1.5s infinite;
+      }
+    }
+  }
+
+  // Varianti colore
+  &--primary &__item {
+    &--completed, &--current { background-color: $primary; }
+  }
+  &--secondary &__item {
+    &--completed, &--current { background-color: $secondary; }
+  }
+  &--success &__item {
+    &--completed, &--current { background-color: $success; }
+  }
+  &--danger &__item {
+    &--completed, &--current { background-color: $danger; }
+  }
+  &--warning &__item {
+    &--completed, &--current { background-color: $warning; }
+  }
+
+  // Variazioni di dimensione
+  &--lg &__item { height: 0.75rem; }
+  &--sm &__item { height: 0.35rem; }
+}
+
+// -----------------------------
+// PROGRESS INFINITO
+// -----------------------------
+.progress-infinite {
+  height: 0.25rem;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: $gray-200;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    background-color: $primary;
+    animation: progress-infinite 1.5s ease-in-out infinite;
+  }
+
+  // Varianti colore
+  &--primary::after { background-color: $primary; }
+  &--secondary::after { background-color: $secondary; }
+  &--success::after { background-color: $success; }
+  &--danger::after { background-color: $danger; }
+  &--warning::after { background-color: $warning; }
+
+  // Dimensioni
+  &--sm { height: 0.125rem; }
+  &--lg { height: 0.375rem; }
+}
+
+// -----------------------------
+// CONTATORI NUMERICI
+// -----------------------------
+.progress-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  &__value {
+    font-size: 2.5rem;
+    font-weight: $font-weight-bold;
+    color: $primary;
+    line-height: 1.2;
+  }
+  &__label {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    text-align: center;
+  }
+
+  // Layout orizzontale
+  &--horizontal {
+    flex-direction: row;
+    align-items: baseline;
+    .progress-counter__value {
+      margin-right: 0.5rem;
+    }
+  }
+
+  // Varianti colore
+  &--primary &__value { color: $primary; }
+  &--secondary &__value { color: $secondary; }
+  &--success &__value { color: $success; }
+  &--danger &__value { color: $danger; }
+  &--warning &__value { color: $warning; }
+
+  // Dimensioni
+  &--sm &__value { font-size: 1.75rem; }
+  &--lg &__value { font-size: 3.5rem; }
+}
+
+// -----------------------------
+// SEMAFORO STATI
+// -----------------------------
+.status-lights {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    // Indicatore luminoso
+    &-light {
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background-color: $gray-300;
+      margin-bottom: 0.25rem;
+      // Stati attivi
+      &.active {
+        box-shadow: 0 0 0 4px rgba($success, 0.15);
+      }
+      &.warning {
+        background-color: $warning;
+        box-shadow: 0 0 0 4px rgba($warning, 0.15);
+      }
+      &.danger {
+        background-color: $danger;
+        box-shadow: 0 0 0 4px rgba($danger, 0.15);
+      }
+      &.success {
+        background-color: $success;
+        box-shadow: 0 0 0 4px rgba($success, 0.15);
+      }
+      // Effetto pulsante
+      &.pulsing {
+        animation: status-light-pulse 2s infinite;
+      }
+    }
+
+    // Label
+    &-label {
+      font-size: 0.75rem;
+      color: $gray-600;
+    }
+  }
+
+  // Dimensioni
+  &--lg .status-lights__item-light { width: 1.5rem; height: 1.5rem; }
+  &--sm .status-lights__item-light { width: 0.75rem; height: 0.75rem; }
+}
+
+// -----------------------------
+// PROGRESS GROUP (METRICA CON PIÙ VALORI)
+// -----------------------------
+.progress-group {
+  margin-bottom: 1.5rem;
+  // Header
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  &__title {
+    font-weight: $font-weight-medium;
+    color: $gray-800;
+    margin: 0;
+  }
+  &__stats {
+    font-size: $font-size-sm;
+    color: $gray-600;
+    .current {
+      font-weight: $font-weight-bold;
+      color: $gray-800;
+    }
+  }
+
+  // Body
+  &__body {
+    .progress {
+      margin-bottom: 0.5rem;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // Footer con legenda
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    .legend-item {
+      display: flex;
+      align-items: center;
+      font-size: $font-size-sm;
+      color: $gray-700;
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 0.8rem;
+        height: 0.8rem;
+        margin-right: 0.25rem;
+        border-radius: 2px;
+      }
+      &--primary::before { background-color: $primary; }
+      &--secondary::before { background-color: $secondary; }
+      &--success::before { background-color: $success; }
+      &--danger::before { background-color: $danger; }
+      &--warning::before { background-color: $warning; }
+      &--info::before { background-color: $info; }
+    }
+  }
+}
+
+// -----------------------------
+// PROGRESS CON STATISTICHE
+// -----------------------------
+.progress-stats {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  &__chart {
+    flex: 1;
+  }
+  &__info {
+    margin-left: 1.5rem;
+    min-width: 100px;
+    &-value {
+      font-size: 1.5rem;
+      font-weight: $font-weight-bold;
+      color: $gray-900;
+      line-height: 1.2;
+    }
+    &-label {
+      font-size: $font-size-sm;
+      color: $gray-600;
+    }
+    &-change {
+      margin-top: 0.25rem;
+      font-size: $font-size-sm;
+      display: flex;
+      align-items: center;
+      &--up {
+        color: $success;
+      }
+      &--down {
+        color: $danger;
+      }
+      .icon {
+        margin-right: 0.25rem;
+      }
+    }
+  }
+}

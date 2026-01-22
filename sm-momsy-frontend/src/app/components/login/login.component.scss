@@ -1,0 +1,314 @@
+// src/app/components/login/login.component.scss - CLEANED
+@use 'sass:map';
+@use '../../../assets/scss/abstracts/variables' as *;
+@use '../../../assets/scss/abstracts/mixins' as *;
+
+// ==================== LOGIN PAGE ====================
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $primary 0%, $primary-dark 50%, $info 100%);
+  @include flex-center;
+  position: relative;
+  padding: $spacing-4;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="50" height="50" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><circle cx="30" cy="30" r="1"/></g></svg>');
+    animation: float 20s ease-in-out infinite;
+  }
+
+  @include mobile-only {
+    padding: 0;
+    margin: 0;
+    background: none;
+  }
+}
+
+// ==================== LOGIN CONTAINER ====================
+.login-container {
+  background: rgba($white, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: $border-radius-xl;
+  box-shadow: $shadow-xl;
+  border: 1px solid rgba($white, 0.2);
+  padding: $spacing-10 $spacing-8;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.6s ease-out;
+
+  @include mobile-only {
+    padding: $spacing-8 $spacing-6;
+    margin: 0;
+  }
+}
+
+// ==================== LOGIN HEADER ====================
+.login-header {
+  text-align: center;
+  margin-bottom: $spacing-8;
+
+  .login-logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, $primary, $primary-dark);
+    border-radius: $border-radius-xl;
+    margin: 0 auto $spacing-4;
+    @include flex-center;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $white;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba($white, 0.1), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+  }
+
+  .login-title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $dark-color;
+    margin-bottom: $spacing-2;
+  }
+
+  .login-subtitle {
+    color: $secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+// ==================== LOGIN FORM ====================
+.login-form {
+  // Input container con icone
+  .input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .input-icon {
+      position: absolute;
+      left: $spacing-4;
+      top: 45%;
+      transform: translateY(-45%);
+      color: $secondary;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    // Padding left solo se c'è l'icona prima
+    .input-icon + .form-control {
+      padding-left: $spacing-10;
+    }
+  }
+
+  // Password field specifico
+  .password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .form-control {
+      padding-right: $spacing-10;
+      width: 100%;
+    }
+  }
+
+  // Password toggle button
+  .toggle-password {
+    position: absolute;
+    right: $spacing-4;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $spacing-1;
+    color: $secondary;
+    display: flex;
+    align-items: center;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $primary;
+    }
+
+    i-feather {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  // Login button
+  .btn-login {
+    width: 100%;
+    padding: $spacing-4;
+    background: linear-gradient(135deg, $primary, $primary-dark);
+    border: none;
+    border-radius: $border-radius-lg;
+    color: $white;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-base;
+    transition: all $transition-fast;
+    position: relative;
+    overflow: hidden;
+
+    &:hover:not(:disabled) {
+      box-shadow: $shadow-lg;
+      transform: translateY(-2px);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    // Contenitore per spinner + testo
+    .btn-content {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: $spacing-2;
+    }
+  }
+}
+
+// ==================== LOGIN PROGRESS ====================
+.login-progress {
+  .circle-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba($primary, 0.1);
+    border-radius: 50%;
+    @include flex-center;
+    
+    &.metric__icon--primary {
+      background: rgba($primary, 0.1);
+      color: $primary;
+    }
+
+    &.metric__icon--success {
+      background: rgba($success, 0.1);
+      color: $success;
+    }
+
+    .rotating {
+      animation: rotate 1s linear infinite;
+    }
+  }
+
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-2;
+
+    &__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: $secondary;
+
+      &--active {
+        background-color: $primary;
+      }
+
+      &.pulsing {
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+    }
+
+    &__label {
+      font-size: $font-size-sm;
+      color: $secondary;
+    }
+  }
+}
+
+// ==================== LOGIN FOOTER ====================
+.login-footer {
+  margin-top: $spacing-6;
+  padding-top: $spacing-6;
+  border-top: 1px solid $border-color;
+  text-align: center;
+
+  .forgot-password {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: $secondary;
+    font-size: $font-size-sm;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $primary;
+      text-decoration: underline;
+    }
+  }
+}
+
+// ==================== ANIMATIONS ====================
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}

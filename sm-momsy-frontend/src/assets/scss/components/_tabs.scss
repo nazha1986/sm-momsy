@@ -1,0 +1,964 @@
+// scss/components/_tabs.scss
+// Tabs, accordions e navigazione a pannelli
+@use "sass:color";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// -----------------------------
+// TABS BASE
+// -----------------------------
+.tabs {
+  display: flex;
+  flex-direction: column;
+
+  // Navigazione tabs
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+    border-bottom: 1px solid $gray-200;
+    @include theme-transition(border-color);
+    
+    @include mobile-only {
+        font-size: 0.94rem;
+      }
+  }
+
+  // Item tab
+  &__item {
+    margin-bottom: -1px;
+  }
+
+  // Link tab
+  &__link {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    font-weight: $font-weight-medium;
+    color: $gray-700;
+    border: 1px solid transparent;
+    border-top-left-radius: $border-radius;
+    border-top-right-radius: $border-radius;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    @include theme-transition(color, background-color, border-color);
+
+    &:hover,
+    &:focus {
+      color: $primary;
+      border-color: transparent;
+      text-decoration: none;
+      outline: 0;
+    }
+
+    &.disabled {
+      color: $gray-400;
+      pointer-events: none;
+      background-color: transparent;
+      border-color: transparent;
+    }
+
+    &.active {
+      color: $primary;
+      background-color: white;
+      border-color: $gray-200;
+      border-bottom-color: transparent;
+    }
+  }
+
+  // Contenuto tab
+  &__content {
+    flex: 1 1 auto;
+    padding: 1.25rem 0;
+  }
+
+  // Pannello contenuto
+  &__pane {
+    display: none;
+
+    &.active {
+      display: block;
+    }
+
+    &.fade {
+      opacity: 0;
+      transition: opacity 0.15s linear;
+
+      &.show {
+        opacity: 1;
+      }
+    }
+  }
+
+  // Tab con icona
+  &__link {
+    .icon {
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+  }
+
+  // Tab con badge
+  &__link {
+    .badge {
+      margin-left: 0.5rem;
+    }
+  }
+
+  // Responsive - diventa dropdown su mobile
+  @include respond-down(sm) {
+    &.tabs--responsive {
+      .tabs__nav {
+        display: none;
+      }
+
+      .tabs__dropdown {
+        display: block;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+  // Dropdown per tab responsive
+  &__dropdown {
+    display: none;
+    position: relative;
+    width: 100%;
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      color: $gray-700;
+      background-color: white;
+      border: 1px solid $gray-300;
+      border-radius: $border-radius;
+      text-align: left;
+      font-weight: $font-weight-medium;
+
+      &::after {
+        content: "";
+        display: inline-block;
+        border-top: 0.3em solid;
+        border-right: 0.3em solid transparent;
+        border-bottom: 0;
+        border-left: 0.3em solid transparent;
+        vertical-align: middle;
+      }
+    }
+
+    .dropdown-menu {
+      width: 100%;
+      margin-top: 0.25rem;
+      padding: 0.5rem 0;
+      background-color: white;
+      border: 1px solid $gray-200;
+      border-radius: $border-radius;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+
+    .dropdown-item {
+      padding: 0.5rem 1rem;
+      color: $gray-700;
+      font-weight: $font-weight-normal;
+
+      &.active {
+        color: white;
+        background-color: $primary;
+      }
+
+      &:hover {
+        background-color: $gray-100;
+
+        &.active {
+          background-color: color.adjust($primary, $lightness: 5%);
+        }
+      }
+    }
+  }
+}
+
+// -----------------------------
+// VARIANTI TABS
+// -----------------------------
+
+// Tabs con stile pills
+.tabs--pills {
+  .tabs__nav {
+    border-bottom: 0;
+  }
+
+  .tabs__link {
+    margin-right: 0.25rem;
+    border-radius: $border-radius-full;
+    padding: 0.5rem 1rem;
+
+    &.active {
+      color: white;
+      background-color: $primary;
+      border-color: $primary;
+    }
+  }
+}
+
+// Tabs con bordo completo
+.tabs--boxed {
+  .tabs__nav {
+    border-bottom: 0;
+    gap: 0.5rem;
+  }
+
+  .tabs__link {
+    border-radius: $border-radius;
+
+    &.active {
+      border-color: $gray-200;
+      border-bottom-color: $gray-200;
+    }
+  }
+
+  .tabs__content {
+    border: 1px solid $gray-200;
+    border-radius: $border-radius;
+    padding: 1.25rem;
+    margin-top: 0.5rem;
+  }
+}
+
+// Tabs verticali
+.tabs--vertical {
+  flex-direction: row;
+
+  .tabs__nav {
+    flex-direction: column;
+    border-bottom: 0;
+    border-right: 1px solid $gray-200;
+    width: 200px;
+    padding-right: 0.25rem;
+  }
+
+  .tabs__item {
+    margin-bottom: 0.25rem;
+    margin-right: -1px;
+  }
+
+  .tabs__link {
+    border-radius: $border-radius 0 0 $border-radius;
+    padding: 0.75rem 1rem;
+
+    &.active {
+      border-right-color: transparent;
+    }
+  }
+
+  .tabs__content {
+    flex: 1;
+    padding: 0 1.25rem;
+  }
+
+  // Responsive
+  @include respond-down(md) {
+    flex-direction: column;
+
+    .tabs__nav {
+      flex-direction: row;
+      width: auto;
+      border-right: 0;
+      border-bottom: 1px solid $gray-200;
+      padding-right: 0;
+    }
+
+    .tabs__item {
+      margin-bottom: -1px;
+      margin-right: 0;
+    }
+
+    .tabs__link {
+      border-radius: $border-radius $border-radius 0 0;
+
+      &.active {
+        border-right-color: $gray-200;
+        border-bottom-color: transparent;
+      }
+    }
+
+    .tabs__content {
+      padding: 1rem 1rem;
+    }
+  }
+}
+
+// Tabs con bordo inferiore semplice
+.tabs--line {
+  .tabs__nav {
+    border-bottom: 1px solid $gray-200;
+    gap: 0.8rem;
+  }
+
+  .tabs__link {
+    padding: 0.45rem 0.25rem;
+    margin-bottom: -1px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    @include respond-down(sm) {
+      padding: 0.65rem 0.05rem;
+    }
+    &.active {
+      border-bottom-color: $primary;
+      background-color: transparent;
+    }
+  }
+}
+
+// Tabs con bordi laterali
+.tabs--separated {
+  .tabs__nav {
+    gap: 0;
+    border-bottom: 1px solid $gray-200;
+  }
+
+  .tabs__item:not(:last-child) {
+    border-right: 1px solid $gray-200;
+  }
+
+  .tabs__link {
+    border-radius: 0;
+    padding: 0.75rem 1.5rem;
+
+    &.active {
+      border-color: transparent;
+      border-bottom: 2px solid $primary;
+      margin-bottom: -1px;
+    }
+  }
+}
+
+// Tabs centrate
+.tabs--center {
+  .tabs__nav {
+    justify-content: center;
+  }
+}
+
+// Tabs giustificate
+.tabs--justified {
+  .tabs__nav {
+    width: 100%;
+  }
+
+  .tabs__item {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+// Tab con bordo colorato
+.tabs--primary {
+  .tabs__link.active {
+    color: $primary;
+    border-bottom-color: $primary;
+  }
+
+  &.tabs--pills .tabs__link.active {
+    color: white;
+    background-color: $primary;
+    border-color: $primary;
+  }
+}
+
+.tabs--secondary {
+  .tabs__link.active {
+    color: $secondary;
+    border-bottom-color: $secondary;
+  }
+
+  &.tabs--pills .tabs__link.active {
+    color: white;
+    background-color: $secondary;
+    border-color: $secondary;
+  }
+}
+
+.tabs--success {
+  .tabs__link.active {
+    color: $success;
+    border-bottom-color: $success;
+  }
+
+  &.tabs--pills .tabs__link.active {
+    color: white;
+    background-color: $success;
+    border-color: $success;
+  }
+}
+
+.tabs--danger {
+  .tabs__link.active {
+    color: $danger;
+    border-bottom-color: $danger;
+  }
+
+  &.tabs--pills .tabs__link.active {
+    color: white;
+    background-color: $danger;
+    border-color: $danger;
+  }
+}
+
+.tabs--warning {
+  .tabs__link.active {
+    color: $warning;
+    border-bottom-color: $warning;
+  }
+
+  &.tabs--pills .tabs__link.active {
+    color: $gray-900;
+    background-color: $warning;
+    border-color: $warning;
+  }
+}
+
+.tabs--info {
+  .tabs__link.active {
+    color: $info;
+    border-bottom-color: $info;
+  }
+
+  &.tabs--pills .tabs__link.active {
+    color: white;
+    background-color: $info;
+    border-color: $info;
+  }
+}
+
+// Tabs con dimensioni
+.tabs--sm {
+  .tabs__link {
+    padding: 0.5rem 0.75rem;
+    font-size: $font-size-sm;
+  }
+}
+
+.tabs--lg {
+  .tabs__link {
+    padding: 1rem 1.5rem;
+    font-size: $font-size-lg;
+  }
+}
+
+// Contenitore per tabs embedded in una card
+.card-tabs {
+  .card-header {
+    padding: 0;
+
+    .tabs__nav {
+      border-bottom: 0;
+    }
+
+    .tabs__link {
+      border-radius: 0;
+      padding: 1rem 1.25rem;
+
+      &.active {
+        border-color: transparent;
+        border-bottom: 2px solid $primary;
+      }
+    }
+  }
+
+  .card-body {
+    padding-top: 1.5rem;
+  }
+}
+
+// -----------------------------
+// ACCORDION
+// -----------------------------
+.accordion {
+  display: flex;
+  flex-direction: column;
+
+  &__item {
+    margin-bottom: 0.5rem;
+    border: 1px solid $gray-200;
+    border-radius: $border-radius;
+    overflow: hidden;
+    @include theme-transition(border-color);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__header {
+    margin-bottom: 0;
+    position: relative;
+    cursor: pointer;
+  }
+
+  &__button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    color: $gray-900;
+    text-align: left;
+    background-color: white;
+    border: 0;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-base;
+    @include theme-transition(color, background-color);
+
+    &:focus {
+      outline: 0;
+      box-shadow: inset 0 -1px 0 $gray-200;
+      z-index: 1;
+    }
+
+    &::after {
+      content: '';
+      width: 1rem;
+      height: 1rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%236b7280' d='M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 1rem;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    &[aria-expanded="true"] {
+      background-color: $gray-50;
+
+      &::after {
+        transform: rotate(45deg);
+      }
+    }
+
+    .icon {
+      margin-right: 0.75rem;
+    }
+  }
+
+  &__collapse {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s ease;
+
+    &.show {
+      height: auto;
+    }
+  }
+
+  &__body {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid $gray-200;
+    background-color: white;
+    color: $gray-700;
+    @include theme-transition(border-color, background-color, color);
+  }
+
+  // Accordion con sfondo del body
+  &--filled {
+    .accordion__body {
+      background-color: $gray-50;
+    }
+  }
+
+  // Accordion minimalista solo con bordi inferiori
+  &--borderless {
+    .accordion__item {
+      border: 0;
+      border-bottom: 1px solid $gray-200;
+      border-radius: 0;
+    }
+
+    .accordion__body {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+
+  // Accordion con icona chevron
+  &--chevron {
+    .accordion__button::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%236b7280' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      transform: rotate(0deg);
+    }
+
+    .accordion__button[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  // Accordion con colori personalizzati
+  &--primary {
+    .accordion__button[aria-expanded="true"] {
+      background-color: rgba($primary, 0.05);
+      color: $primary;
+    }
+  }
+
+  &--success {
+    .accordion__button[aria-expanded="true"] {
+      background-color: rgba($success, 0.05);
+      color: $success;
+    }
+  }
+
+  &--danger {
+    .accordion__button[aria-expanded="true"] {
+      background-color: rgba($danger, 0.05);
+      color: $danger;
+    }
+  }
+
+  // Accordion con icona a destra
+  &--icon-right {
+    .accordion__button {
+      padding-right: 2.5rem;
+
+      &::after {
+        position: absolute;
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      &[aria-expanded="true"]::after {
+        transform: translateY(-50%) rotate(45deg);
+      }
+    }
+
+    &.accordion--chevron .accordion__button[aria-expanded="true"]::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
+  }
+
+  // Dimensioni accordion
+  &--sm {
+    .accordion__button {
+      padding: 0.5rem 1rem;
+      font-size: $font-size-sm;
+    }
+
+    .accordion__body {
+      padding: 0.75rem 1rem;
+      font-size: $font-size-sm;
+    }
+  }
+
+  &--lg {
+    .accordion__button {
+      padding: 1.25rem 1.5rem;
+      font-size: $font-size-lg;
+    }
+
+    .accordion__body {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+}
+
+// -----------------------------
+// COLLAPSE
+// -----------------------------
+.collapse {
+  &:not(.show) {
+    display: none;
+  }
+
+  &.show {
+    display: block;
+  }
+}
+
+.collapsing {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+
+// -----------------------------
+// WIZARD (STEPS)
+// -----------------------------
+.wizard {
+  width: 100%;
+  margin-bottom: 2rem;
+
+  &-steps {
+    display: flex;
+    position: relative;
+    margin-bottom: 2rem;
+
+    // Linea di connessione step
+    &::before {
+      content: '';
+      position: absolute;
+      top: 1.25rem;
+      left: 3rem;
+      right: 3rem;
+      height: 2px;
+      background-color: $gray-300;
+      z-index: 0;
+    }
+  }
+
+  &-step {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    &__indicator {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: white;
+      border: 2px solid $gray-300;
+      margin-bottom: 0.5rem;
+      font-weight: $font-weight-bold;
+      color: $gray-600;
+      transition: all 0.3s ease;
+      z-index: 1;
+
+      .icon {
+        display: none;
+      }
+    }
+
+    &__title {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $gray-700;
+      margin-bottom: 0.25rem;
+    }
+
+    &__subtitle {
+      font-size: 0.75rem;
+      color: $gray-600;
+      display: none;
+
+      @include respond-to(md) {
+        display: block;
+      }
+    }
+
+    // Stati degli step
+    &--complete {
+      .wizard-step__indicator {
+        background-color: $success;
+        border-color: $success;
+        color: white;
+
+        .number {
+          display: none;
+        }
+
+        .icon {
+          display: block;
+        }
+      }
+    }
+
+    &--active {
+      .wizard-step__indicator {
+        border-color: $primary;
+        background-color: $primary;
+        color: white;
+        box-shadow: 0 0 0 3px rgba($primary, 0.2);
+      }
+
+      .wizard-step__title {
+        color: $primary;
+        font-weight: $font-weight-bold;
+      }
+    }
+
+    &--error {
+      .wizard-step__indicator {
+        border-color: $danger;
+        background-color: $danger;
+        color: white;
+      }
+
+      .wizard-step__title {
+        color: $danger;
+      }
+    }
+
+    &--disabled {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    // Hover effect
+    &:not(.wizard-step--disabled):hover {
+      .wizard-step__indicator {
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  // Contenuto wizard
+  &-content {
+
+    // Pane del wizard
+    &__pane {
+      display: none;
+
+      &.active {
+        display: block;
+        animation: fadeIn 0.3s ease-in-out;
+      }
+    }
+  }
+
+  // Footer del wizard
+  &-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid $gray-200;
+    @include theme-transition(border-color);
+
+    @include respond-down(sm) {
+      flex-direction: column-reverse;
+      gap: 1rem;
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+
+  // Wizard orizzontale con icone timeline
+  &--timeline {
+    .wizard-steps::before {
+      top: 3.25rem;
+    }
+
+    .wizard-step {
+      padding-top: 2.5rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 2.5rem;
+        width: 1px;
+        background-color: $gray-300;
+      }
+
+      &--complete::before {
+        background-color: $success;
+      }
+
+      &--active::before {
+        background-color: $primary;
+      }
+    }
+  }
+
+  // Wizard verticale
+  &--vertical {
+    display: flex;
+
+    @include respond-down(md) {
+      flex-direction: column;
+    }
+
+    .wizard-steps {
+      flex-direction: column;
+      margin-right: 2rem;
+      margin-bottom: 0;
+      min-width: 200px;
+
+      @include respond-down(md) {
+        flex-direction: row;
+        margin-right: 0;
+        margin-bottom: 2rem;
+      }
+
+      &::before {
+        top: 0;
+        bottom: 0;
+        left: 1.25rem;
+        right: auto;
+        width: 2px;
+        height: auto;
+
+        @include respond-down(md) {
+          top: 1.25rem;
+          left: 3rem;
+          right: 3rem;
+          height: 2px;
+          width: auto;
+        }
+      }
+    }
+
+    .wizard-step {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      margin-bottom: 2rem;
+
+      @include respond-down(md) {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 0;
+      }
+
+      &__indicator {
+        margin-right: 1rem;
+        margin-bottom: 0;
+        flex-shrink: 0;
+
+        @include respond-down(md) {
+          margin-right: 0;
+          margin-bottom: 0.5rem;
+        }
+      }
+    }
+
+    .wizard-content {
+      flex: 1;
+    }
+  }
+}
+
+
+
+/* Riduzioni dimensioni per wizard content */
+.wizard-content .table th,
+.wizard-content .table td {
+  padding: 0.5rem;
+}
+
+.wizard-content .form-control {
+  padding: 0.375rem 0.75rem;
+}
+
+.wizard-content .card__body {
+  padding: 1rem;
+}
+
+.wizard-content .progress {
+  height: 0.5rem;
+}

@@ -1,0 +1,701 @@
+// scss/components/_tables.scss
+// Stili per tabelle moderne e responsive
+@use "sass:color";
+@use "sass:map";
+@use '../abstracts' as *;
+@use '../base/animations';
+// -----------------------------
+// TABELLA BASE
+// -----------------------------
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: $gray-800;
+  background-color: transparent;
+  border-collapse: collapse;
+  @include theme-transition(color);
+
+  // Header tabella
+  thead {
+    th {
+      padding: 0.75rem;
+      vertical-align: bottom;
+      border-bottom: 2px solid $gray-200;
+      font-weight: $font-weight-bold;
+      text-transform: none;
+      background-color: transparent;
+      color: $gray-700;
+      white-space: nowrap;
+      @include theme-transition(border-color, color);
+    }
+  }
+
+  // Celle tabella
+  td {
+    padding: 0.75rem;
+    vertical-align: middle;
+    border-top: 1px solid $gray-200;
+    @include theme-transition(border-color);
+  }
+
+  // Hover su righe
+  tbody tr {
+    @include theme-transition(background-color);
+
+    &:hover {
+      background-color: rgba($gray-200, 0.5);
+    }
+
+    &.expanded-content td {
+      padding: 2rem;
+    }
+  }
+
+  // Footer tabella
+  tfoot {
+    td {
+      border-top: 2px solid $gray-200;
+      font-weight: $font-weight-bold;
+      color: $gray-700;
+    }
+  }
+
+  // Tabella piccola
+  &--sm {
+
+    th,
+    td {
+      padding: 0.5rem;
+      font-size: $font-size-sm;
+    }
+  }
+
+  // Tabella grande
+  &--lg {
+
+    th,
+    td {
+      padding: 1rem;
+    }
+  }
+
+  // Tabella con bordo
+  &--bordered {
+    border: 1px solid $gray-200;
+
+    th,
+    td {
+      border: 1px solid $gray-200;
+    }
+  }
+
+  // Tabella con bordi solo orizzontali (stile moderno)
+  &--horizontal {
+
+    th,
+    td {
+      border-left: 0;
+      border-right: 0;
+    }
+  }
+
+  // Tabella senza bordi
+  &--borderless {
+
+    th,
+    td {
+      border: 0;
+    }
+  }
+
+  // Tabella con righe alternate
+  &--striped {
+    tbody tr:nth-of-type(odd) {
+      background-color: rgba($gray-200, 0.3);
+    }
+  }
+
+  // Tabella compatta (padding ridotto)
+  &--compact {
+
+    th,
+    td {
+      padding: 0.3rem;
+    }
+  }
+
+  // Tabella con shadow
+  &--shadow {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border-radius: $border-radius;
+  }
+
+  // Tabella con header sticky
+  &--sticky-header {
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background-color: white;
+
+      // Fix per bordi
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        border-bottom: 2px solid $gray-200;
+      }
+    }
+  }
+
+  // Stati righe
+  .table-active {
+    background-color: rgba($gray-200, 0.75);
+
+    &:hover {
+      background-color: rgba($gray-200, 0.9);
+    }
+  }
+
+  .table-primary {
+    background-color: rgba($primary, 0.1);
+    color: color.adjust($primary, $lightness: 10%);
+
+    &:hover {
+      background-color: rgba($primary, 0.2);
+    }
+  }
+
+  .table-secondary {
+    background-color: rgba($secondary, 0.1);
+    color: color.adjust($secondary, $lightness: 10%);
+
+    &:hover {
+      background-color: rgba($secondary, 0.2);
+    }
+  }
+
+  .table-success {
+    background-color: rgba($success, 0.1);
+    color: color.adjust($success, $lightness: 10%);
+
+    &:hover {
+      background-color: rgba($success, 0.2);
+    }
+  }
+
+  .table-danger {
+    background-color: rgba($danger, 0.1);
+    color: color.adjust($danger, $lightness: 10%);
+
+    &:hover {
+      background-color: rgba($danger, 0.2);
+    }
+  }
+
+  .table-warning {
+    background-color: rgba($warning, 0.1);
+    color: color.adjust($warning, $lightness: 15%);
+
+    &:hover {
+      background-color: rgba($warning, 0.2);
+    }
+  }
+
+  .table-info {
+    background-color: rgba($info, 0.1);
+    color: color.adjust($info, $lightness: 10%);
+
+    &:hover {
+      background-color: rgba($info, 0.2);
+    }
+  }
+
+  // Allineamento testo nelle celle
+  .text-left {
+    text-align: left;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+}
+
+// -----------------------------
+// TABELLA RESPONSIVE
+// -----------------------------
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  // Scrollbar custom
+  @include custom-scrollbar();
+
+  // Breakpoints responsive
+  @each $breakpoint in map.keys($breakpoints) {
+    $infix: '-#{$breakpoint}';
+
+    &#{$infix} {
+      @include respond-down($breakpoint) {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+  }
+}
+
+// -----------------------------
+// TABELLA CARDS (PER MOBILE)
+// -----------------------------
+// Trasforma tabella in cards su mobile
+.table-cards {
+  @include respond-down(md) {
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      display: block;
+      border: 1px solid $gray-200;
+      border-radius: $border-radius;
+      margin-bottom: 1rem;
+      background-color: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+      &:hover {
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: right;
+      border-top: 0;
+      border-bottom: 1px solid $gray-200;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &::before {
+        content: attr(data-label);
+        font-weight: $font-weight-bold;
+        margin-right: 1rem;
+        text-align: left;
+        color: $gray-700;
+      }
+    }
+  }
+}
+
+// -----------------------------
+// DATA TABLE (ORDINAMENTO, FILTRI)
+// -----------------------------
+.data-table {
+  position: relative;
+
+  // Header con ordinamento
+  .sortable {
+    cursor: pointer;
+    position: relative;
+    padding-right: 1.5rem;
+    user-select: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.5rem;
+      height: 0.75rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath fill='%236b7280' d='M4 0l4 4H0zM4 12l4-4H0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.5;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+
+    // Sort ascendente - freccia SU colorata
+    &.sorted-asc::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath fill='%233b82f6' d='M4 0l4 4H0z'/%3E%3Cpath fill='%236b7280' d='M4 12l4-4H0z'/%3E%3C/svg%3E");
+      opacity: 1;
+    }
+
+    // Sort discendente - freccia GIÙ colorata
+    &.sorted-desc::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath fill='%236b7280' d='M4 0l4 4H0z'/%3E%3Cpath fill='%233b82f6' d='M4 12l4-4H0z'/%3E%3C/svg%3E");
+      opacity: 1;
+    }
+  }
+  // Riga selezionata
+  .selected-row {
+    background-color: rgba($primary, 0.08);
+
+    &:hover {
+      background-color: rgba($primary, 0.12);
+    }
+  }
+
+  // Checkbox di selezione
+  .select-checkbox {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    position: relative;
+    border: 1px solid $gray-400;
+    border-radius: 3px;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+
+    &.checked {
+      background-color: $primary;
+      border-color: $primary;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 6px;
+        width: 4px;
+        height: 8px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+
+    &:hover:not(.checked) {
+      border-color: $primary;
+    }
+  }
+
+  // Filtri tabella
+  &-filters {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+
+      label {
+        margin-right: 0.5rem;
+        margin-bottom: 0;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: $gray-700;
+      }
+    }
+
+    .filter-separator {
+      height: 1.5rem;
+      width: 1px;
+      background-color: $gray-300;
+    }
+  }
+
+  // Search input
+  &-search {
+    position: relative;
+
+    .search-input {
+      padding-left: 2.5rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $gray-500;
+    }
+  }
+
+  // Toolbar tabella
+  &-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    &__left,
+    &__right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  // Table info
+  &-info {
+    font-size: $font-size-sm;
+    margin: 1rem 0;
+    color: $gray-600;
+  }
+
+  // Loading overlay
+  &-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(white, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  // Empty state
+  &-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: $gray-500;
+    background-color: rgba($gray-100, 0.5);
+    border-radius: $border-radius;
+
+    &__icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: $gray-400;
+    }
+
+    &__title {
+      font-size: 1.25rem;
+      font-weight: $font-weight-medium;
+      margin-bottom: 0.5rem;
+      color: $gray-700;
+    }
+
+    &__text {
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+
+// -----------------------------
+// TABLE UTILITY
+// -----------------------------
+// Wrapper per tabelle con caption e utility
+.table-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+
+  // Caption tabella
+  .table-caption {
+    caption-side: top;
+    padding: 0.75rem 0;
+    color: $gray-700;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-base;
+    text-align: left;
+  }
+
+  // Footer con paginazione e info
+  .table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+
+    @include respond-down(sm) {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+}
+
+// -----------------------------
+// CELLE SPECIALI
+// -----------------------------
+// Celle con status indicator
+.cell-status {
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+  }
+
+  &--active::before,
+  &--online::before,
+  &--running::before {
+    background-color: $success;
+  }
+
+  &--inactive::before,
+  &--offline::before,
+  &--stopped::before {
+    background-color: $danger;
+  }
+
+  &--pending::before,
+  &--processing::before {
+    background-color: $warning;
+  }
+
+  &--disabled::before {
+    background-color: $gray-500;
+  }
+}
+
+// Celle con progress bar
+.cell-progress {
+  width: 100%;
+
+  .progress {
+    height: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  &--labeled {
+    display: flex;
+    flex-direction: column;
+
+    .progress-value {
+      font-size: $font-size-sm;
+      text-align: right;
+      margin-bottom: 0.25rem;
+      color: $gray-600;
+    }
+  }
+}
+
+// Celle con avatar e testo
+.cell-user {
+  display: flex;
+  align-items: center;
+
+  .user-avatar {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    margin-right: 0.45rem;
+    flex-shrink: 0;
+    background: rgba($white, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: $border-radius-lg;
+    border: 1px solid rgba($white, 0.15);
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    
+  }
+
+  .logo {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    margin-right: 0.65rem;
+    flex-shrink: 0;
+    background: rgba($primary, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: $border-radius-lg;
+    border: 1px solid rgba($success, 0.15);
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    
+  }
+
+  .user-info {
+    &__name {
+      font-weight: $font-weight-medium;
+      color: $gray-900;
+      display: block;
+    }
+
+    &__meta {
+      font-size: $font-size-sm;
+      color: $gray-600;
+      display: block;
+    }
+  }
+}
+
+// Celle con azioni
+.cell-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  white-space: nowrap;
+
+  .btn {
+    padding: 0.25rem;
+    width: 28px;
+    height: 28px;
+    border-radius: $border-radius;
+
+    .icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .dropdown-toggle {
+    padding: 0;
+    background: none;
+    border: none;
+    color: $gray-600;
+    cursor: pointer;
+
+    &:hover {
+      color: $gray-900;
+    }
+  }
+}
+
+
+// -----------------------------
+// TABELLA TICKET
+// -----------------------------
+.table.table--hover {
+  tbody tr {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba($gray-100, 0.5);
+    }
+
+    &:active {
+      background-color: rgba($primary, 0.1);
+    }
+  }
+}

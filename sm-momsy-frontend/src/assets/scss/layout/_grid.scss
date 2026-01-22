@@ -1,0 +1,1037 @@
+// scss/layout/_grid.scss
+// Sistema griglia flessibile per layout responsive
+@use "sass:map";
+@use "sass:math";
+@use '../abstracts' as *;
+
+// -----------------------------
+// CONTAINER
+// -----------------------------
+.container {
+  width: 100%;
+  padding-right: $container-padding-x;
+  padding-left: $container-padding-x;
+  margin-right: auto;
+  margin-left: auto;
+
+  // Container responsive per diversi breakpoint
+  @include respond-to(sm) {
+    max-width: 540px;
+  }
+
+  @include respond-to(md) {
+    max-width: 720px;
+  }
+
+  @include respond-to(lg) {
+    max-width: 960px;
+  }
+
+  @include respond-to(xl) {
+    max-width: 1140px;
+  }
+
+  @include respond-to(xxl) {
+    max-width: 1320px;
+  }
+}
+
+// Container fluid (larghezza piena)
+.container-fluid {
+  width: 100%;
+  padding-right: $container-padding-x;
+  padding-left: $container-padding-x;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+// Container con larghezza massima per ogni breakpoint
+.container-sm {
+  @extend .container-fluid;
+
+  @include respond-to(sm) {
+    max-width: 540px;
+  }
+}
+
+.container-md {
+  @extend .container-fluid;
+
+  @include respond-to(md) {
+    max-width: 720px;
+  }
+}
+
+.container-lg {
+  @extend .container-fluid;
+
+  @include respond-to(lg) {
+    max-width: 960px;
+  }
+}
+
+.container-xl {
+  @extend .container-fluid;
+
+  @include respond-to(xl) {
+    max-width: 1140px;
+  }
+}
+
+.container-xxl {
+  @extend .container-fluid;
+
+  @include respond-to(xxl) {
+    max-width: 1320px;
+  }
+}
+
+// -----------------------------
+// ROW & COLUMNS
+// -----------------------------
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -0.75rem;
+  margin-left: -0.75rem;
+
+  // Aggiungiamo gap su schermi piccoli
+  @include respond-down(sm) {
+    row-gap: 1.5rem; // Aggiungiamo spazio verticale tra le righe su mobile
+  }
+
+  // Row senza gutter
+  &-no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+
+    >.col,
+    >[class*="col-"] {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+
+  // Row con gutters più piccoli
+  &-sm-gutters {
+    margin-right: -0.375rem;
+    margin-left: -0.375rem;
+
+    >.col,
+    >[class*="col-"] {
+      padding-right: 0.375rem;
+      padding-left: 0.375rem;
+    }
+  }
+
+  // Row con gutters più grandi
+  &-lg-gutters {
+    margin-right: -1.5rem;
+    margin-left: -1.5rem;
+
+    >.col,
+    >[class*="col-"] {
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+    }
+  }
+
+  // Aggiunge gap anche per lg-gutters su mobile
+  &-lg-gutters {
+    @include respond-down(sm) {
+      row-gap: 2rem; // Gap maggiore per gutters più grandi
+    }
+  }
+}
+
+// Base colonna
+.col {
+  flex-basis: 0;
+  flex-grow: 1;
+  max-width: 100%;
+  position: relative;
+  width: 100%;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+// Colonne auto (larghezza basata su contenuto)
+.col-auto {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+  position: relative;
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+// Generazione colonne per tutte le dimensioni
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    flex: 0 0 math.percentage(math.div($i, 12));
+    max-width: math.percentage(math.div($i, 12));
+    position: relative;
+    width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+}
+
+// Responsive column classes
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    .col-#{$breakpoint} {
+      flex-basis: 0;
+      flex-grow: 1;
+      max-width: 100%;
+    }
+
+    .col-#{$breakpoint}-auto {
+      flex: 0 0 auto;
+      width: auto;
+      max-width: 100%;
+    }
+
+    @for $i from 1 through 12 {
+      .col-#{$breakpoint}-#{$i} {
+        flex: 0 0 math.percentage(math.div($i, 12));
+        max-width: math.percentage(math.div($i, 12));
+      }
+    }
+  }
+}
+
+// -----------------------------
+// OFFSET
+// -----------------------------
+@for $i from 0 through 11 {
+  .offset-#{$i} {
+    margin-left: if($i > 0, math.percentage(math.div($i, 12)), 0);
+  }
+}
+
+// Responsive offset
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    @for $i from 0 through 11 {
+      .offset-#{$breakpoint}-#{$i} {
+        margin-left: if($i > 0, math.percentage(math.div($i, 12)), 0);
+      }
+    }
+  }
+}
+
+// -----------------------------
+// ORDER CLASSES
+// -----------------------------
+.order-first {
+  order: -1;
+}
+
+.order-last {
+  order: 13;
+}
+
+@for $i from 0 through 12 {
+  .order-#{$i} {
+    order: $i;
+  }
+}
+
+// Responsive order
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    .order-#{$breakpoint}-first {
+      order: -1;
+    }
+
+    .order-#{$breakpoint}-last {
+      order: 13;
+    }
+
+    @for $i from 0 through 12 {
+      .order-#{$breakpoint}-#{$i} {
+        order: $i;
+      }
+    }
+  }
+}
+
+// -----------------------------
+// FLEX UTILITIES
+// -----------------------------
+// Direction
+.flex-row {
+  flex-direction: row !important;
+}
+
+.flex-column {
+  flex-direction: column !important;
+}
+
+.flex-row-reverse {
+  flex-direction: row-reverse !important;
+}
+
+.flex-column-reverse {
+  flex-direction: column-reverse !important;
+}
+
+// Justify content
+.justify-content-start {
+  justify-content: flex-start !important;
+}
+
+.justify-content-end {
+  justify-content: flex-end !important;
+}
+
+.justify-content-center {
+  justify-content: center !important;
+}
+
+.justify-content-between {
+  justify-content: space-between !important;
+}
+
+.justify-content-around {
+  justify-content: space-around !important;
+}
+
+.justify-content-evenly {
+  justify-content: space-evenly !important;
+}
+
+// Align items
+.align-items-start {
+  align-items: flex-start !important;
+}
+
+.align-items-end {
+  align-items: flex-end !important;
+}
+
+.align-items-center {
+  align-items: center !important;
+}
+
+.align-items-baseline {
+  align-items: baseline !important;
+}
+
+.align-items-stretch {
+  align-items: stretch !important;
+}
+
+// Align self
+.align-self-auto {
+  align-self: auto !important;
+}
+
+.align-self-start {
+  align-self: flex-start !important;
+}
+
+.align-self-end {
+  align-self: flex-end !important;
+}
+
+.align-self-center {
+  align-self: center !important;
+}
+
+.align-self-baseline {
+  align-self: baseline !important;
+}
+
+.align-self-stretch {
+  align-self: stretch !important;
+}
+
+// Wrap
+.flex-wrap {
+  flex-wrap: wrap !important;
+}
+
+.flex-nowrap {
+  flex-wrap: nowrap !important;
+}
+
+.flex-wrap-reverse {
+  flex-wrap: wrap-reverse !important;
+}
+
+// Flex utilities
+.flex-fill {
+  flex: 1 1 auto !important;
+}
+
+.flex-grow-0 {
+  flex-grow: 0 !important;
+}
+
+.flex-grow-1 {
+  flex-grow: 1 !important;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0 !important;
+}
+
+.flex-shrink-1 {
+  flex-shrink: 1 !important;
+}
+
+// Responsive flex utilities
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    .flex-#{$breakpoint}-row {
+      flex-direction: row !important;
+    }
+
+    .flex-#{$breakpoint}-column {
+      flex-direction: column !important;
+    }
+
+    .flex-#{$breakpoint}-row-reverse {
+      flex-direction: row-reverse !important;
+    }
+
+    .flex-#{$breakpoint}-column-reverse {
+      flex-direction: column-reverse !important;
+    }
+
+    .flex-#{$breakpoint}-wrap {
+      flex-wrap: wrap !important;
+    }
+
+    .flex-#{$breakpoint}-nowrap {
+      flex-wrap: nowrap !important;
+    }
+
+    .flex-#{$breakpoint}-wrap-reverse {
+      flex-wrap: wrap-reverse !important;
+    }
+
+    .flex-#{$breakpoint}-fill {
+      flex: 1 1 auto !important;
+    }
+
+    .flex-#{$breakpoint}-grow-0 {
+      flex-grow: 0 !important;
+    }
+
+    .flex-#{$breakpoint}-grow-1 {
+      flex-grow: 1 !important;
+    }
+
+    .flex-#{$breakpoint}-shrink-0 {
+      flex-shrink: 0 !important;
+    }
+
+    .flex-#{$breakpoint}-shrink-1 {
+      flex-shrink: 1 !important;
+    }
+
+    .justify-content-#{$breakpoint}-start {
+      justify-content: flex-start !important;
+    }
+
+    .justify-content-#{$breakpoint}-end {
+      justify-content: flex-end !important;
+    }
+
+    .justify-content-#{$breakpoint}-center {
+      justify-content: center !important;
+    }
+
+    .justify-content-#{$breakpoint}-between {
+      justify-content: space-between !important;
+    }
+
+    .justify-content-#{$breakpoint}-around {
+      justify-content: space-around !important;
+    }
+
+    .justify-content-#{$breakpoint}-evenly {
+      justify-content: space-evenly !important;
+    }
+
+    .align-items-#{$breakpoint}-start {
+      align-items: flex-start !important;
+    }
+
+    .align-items-#{$breakpoint}-end {
+      align-items: flex-end !important;
+    }
+
+    .align-items-#{$breakpoint}-center {
+      align-items: center !important;
+    }
+
+    .align-items-#{$breakpoint}-baseline {
+      align-items: baseline !important;
+    }
+
+    .align-items-#{$breakpoint}-stretch {
+      align-items: stretch !important;
+    }
+
+    .align-self-#{$breakpoint}-auto {
+      align-self: auto !important;
+    }
+
+    .align-self-#{$breakpoint}-start {
+      align-self: flex-start !important;
+    }
+
+    .align-self-#{$breakpoint}-end {
+      align-self: flex-end !important;
+    }
+
+    .align-self-#{$breakpoint}-center {
+      align-self: center !important;
+    }
+
+    .align-self-#{$breakpoint}-baseline {
+      align-self: baseline !important;
+    }
+
+    .align-self-#{$breakpoint}-stretch {
+      align-self: stretch !important;
+    }
+  }
+}
+
+// -----------------------------
+// CSS GRID MODERN
+// -----------------------------
+.grid {
+  display: grid;
+  gap: 1.5rem;
+
+  // Gap varianti
+  &.gap-0 {
+    gap: 0;
+  }
+
+  &.gap-1 {
+    gap: 0.25rem;
+  }
+
+  &.gap-2 {
+    gap: 0.5rem;
+  }
+
+  &.gap-3 {
+    gap: 1rem;
+  }
+
+  &.gap-4 {
+    gap: 1.5rem;
+  }
+
+  &.gap-5 {
+    gap: 3rem;
+  }
+
+  // Colonne grid
+  &.grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  &.grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &.grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &.grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &.grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  &.grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  &.grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  // Griglia automatica (responsive)
+  &.grid-cols-auto-sm {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  &.grid-cols-auto-md {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  &.grid-cols-auto-lg {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  }
+
+  // Responsive grid
+  @each $breakpoint in map.keys($breakpoints) {
+    @include respond-to($breakpoint) {
+      &.grid-cols-#{$breakpoint}-1 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+
+      &.grid-cols-#{$breakpoint}-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      &.grid-cols-#{$breakpoint}-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      &.grid-cols-#{$breakpoint}-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      &.grid-cols-#{$breakpoint}-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      &.grid-cols-#{$breakpoint}-6 {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      &.grid-cols-#{$breakpoint}-12 {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+
+      &.gap-#{$breakpoint}-0 {
+        gap: 0;
+      }
+
+      &.gap-#{$breakpoint}-1 {
+        gap: 0.25rem;
+      }
+
+      &.gap-#{$breakpoint}-2 {
+        gap: 0.5rem;
+      }
+
+      &.gap-#{$breakpoint}-3 {
+        gap: 1rem;
+      }
+
+      &.gap-#{$breakpoint}-4 {
+        gap: 1.5rem;
+      }
+
+      &.gap-#{$breakpoint}-5 {
+        gap: 3rem;
+      }
+    }
+  }
+}
+
+// Colonna span per grid
+.col-span-1 {
+  grid-column: span 1 / span 1;
+}
+
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.col-span-3 {
+  grid-column: span 3 / span 3;
+}
+
+.col-span-4 {
+  grid-column: span 4 / span 4;
+}
+
+.col-span-5 {
+  grid-column: span 5 / span 5;
+}
+
+.col-span-6 {
+  grid-column: span 6 / span 6;
+}
+
+.col-span-7 {
+  grid-column: span 7 / span 7;
+}
+
+.col-span-8 {
+  grid-column: span 8 / span 8;
+}
+
+.col-span-9 {
+  grid-column: span 9 / span 9;
+}
+
+.col-span-10 {
+  grid-column: span 10 / span 10;
+}
+
+.col-span-11 {
+  grid-column: span 11 / span 11;
+}
+
+.col-span-12 {
+  grid-column: span 12 / span 12;
+}
+
+.col-span-full {
+  grid-column: 1 / -1;
+}
+
+// Responsive column spans
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    @for $i from 1 through 12 {
+      .col-#{$breakpoint}-span-#{$i} {
+        grid-column: span #{$i} / span #{$i};
+      }
+    }
+
+    .col-#{$breakpoint}-span-full {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// Righe grid (row span)
+.row-span-1 {
+  grid-row: span 1 / span 1;
+}
+
+.row-span-2 {
+  grid-row: span 2 / span 2;
+}
+
+.row-span-3 {
+  grid-row: span 3 / span 3;
+}
+
+.row-span-4 {
+  grid-row: span 4 / span 4;
+}
+
+.row-span-5 {
+  grid-row: span 5 / span 5;
+}
+
+.row-span-6 {
+  grid-row: span 6 / span 6;
+}
+
+.row-span-full {
+  grid-row: 1 / -1;
+}
+
+// Responsive row spans
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    @for $i from 1 through 6 {
+      .row-#{$breakpoint}-span-#{$i} {
+        grid-row: span #{$i} / span #{$i};
+      }
+    }
+
+    .row-#{$breakpoint}-span-full {
+      grid-row: 1 / -1;
+    }
+  }
+}
+
+// -----------------------------
+// RESPONSIVENESS HELPERS
+// -----------------------------
+// Visibility responsive
+@each $breakpoint in map.keys($breakpoints) {
+  .hidden-#{$breakpoint}-up {
+    @include respond-to($breakpoint) {
+      display: none !important;
+    }
+  }
+
+  .hidden-#{$breakpoint}-down {
+    @include respond-down($breakpoint) {
+      display: none !important;
+    }
+  }
+
+  .visible-#{$breakpoint}-up {
+    display: none !important;
+
+    @include respond-to($breakpoint) {
+      display: block !important;
+    }
+  }
+
+  .visible-#{$breakpoint}-down {
+    display: none !important;
+
+    @include respond-down($breakpoint) {
+      display: block !important;
+    }
+  }
+
+  // Inline variants
+  .visible-inline-#{$breakpoint}-up {
+    display: none !important;
+
+    @include respond-to($breakpoint) {
+      display: inline !important;
+    }
+  }
+
+  .visible-inline-block-#{$breakpoint}-up {
+    display: none !important;
+
+    @include respond-to($breakpoint) {
+      display: inline-block !important;
+    }
+  }
+
+  .visible-flex-#{$breakpoint}-up {
+    display: none !important;
+
+    @include respond-to($breakpoint) {
+      display: flex !important;
+    }
+  }
+}
+
+// -----------------------------
+// SPACING HELPERS
+// -----------------------------
+// Margine
+.m-auto {
+  margin: auto !important;
+}
+
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.my-auto {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+.ml-auto {
+  margin-left: auto !important;
+}
+
+.mr-auto {
+  margin-right: auto !important;
+}
+
+.mt-auto {
+  margin-top: auto !important;
+}
+
+.mb-auto {
+  margin-bottom: auto !important;
+}
+
+// Responsive spacing auto
+@each $breakpoint in map.keys($breakpoints) {
+  @include respond-to($breakpoint) {
+    .m-#{$breakpoint}-auto {
+      margin: auto !important;
+    }
+
+    .mx-#{$breakpoint}-auto {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .my-#{$breakpoint}-auto {
+      margin-top: auto !important;
+      margin-bottom: auto !important;
+    }
+
+    .ml-#{$breakpoint}-auto {
+      margin-left: auto !important;
+    }
+
+    .mr-#{$breakpoint}-auto {
+      margin-right: auto !important;
+    }
+
+    .mt-#{$breakpoint}-auto {
+      margin-top: auto !important;
+    }
+
+    .mb-#{$breakpoint}-auto {
+      margin-bottom: auto !important;
+    }
+  }
+}
+
+// -----------------------------
+// LAYOUT WRAPPERS
+// -----------------------------
+// Wrapper per content
+.wrapper {
+  width: 100%;
+  max-width: $content-max-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $container-padding-x;
+  padding-right: $container-padding-x;
+
+  // Dimensioni
+  &--narrow {
+    max-width: 960px;
+  }
+
+  &--wide {
+    max-width: 1600px;
+  }
+
+  &--full {
+    max-width: none;
+  }
+}
+
+// Layout con sidebar
+.layout-with-sidebar {
+  display: flex;
+
+  // Sidebar content
+  &__sidebar {
+    flex: 0 0 280px;
+
+    &--narrow {
+      flex: 0 0 220px;
+    }
+
+    &--wide {
+      flex: 0 0 320px;
+    }
+
+    @include respond-down(lg) {
+      display: none;
+
+      &.is-visible {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: map.get($z-index-levels, fixed);
+        background-color: white;
+        width: 280px;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        overflow-y: auto;
+      }
+    }
+  }
+
+  // Main content
+  &__content {
+    flex: 1;
+    min-width: 0; // Prevent overflow issues
+  }
+}
+
+// Layout con due sidebar
+.layout-with-two-sidebars {
+  display: flex;
+
+  // Left sidebar
+  &__sidebar-left {
+    flex: 0 0 280px;
+    order: 1;
+
+    @include respond-down(xl) {
+      display: none;
+
+      &.is-visible {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: map.get($z-index-levels, fixed);
+        background-color: white;
+        width: 280px;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        overflow-y: auto;
+      }
+    }
+  }
+
+  // Main content
+  &__content {
+    flex: 1;
+    min-width: 0;
+    order: 2;
+  }
+
+  // Right sidebar
+  &__sidebar-right {
+    flex: 0 0 240px;
+    order: 3;
+
+    @include respond-down(lg) {
+      display: none;
+
+      &.is-visible {
+        display: block;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: map.get($z-index-levels, fixed);
+        background-color: white;
+        width: 240px;
+        box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+        overflow-y: auto;
+      }
+    }
+  }
+}
+
+// -----------------------------
+// MASONRY LAYOUT
+// -----------------------------
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-gap: 1.5rem;
+  grid-auto-flow: dense;
+
+  @supports (grid-template-rows: masonry) {
+    grid-template-rows: masonry;
+  }
+
+  // Fallback per browser senza supporto masonry
+  @supports not (grid-template-rows: masonry) {
+    &.fallback {
+      display: flex;
+      flex-wrap: wrap;
+      margin: -0.75rem;
+
+      >* {
+        flex: 0 0 calc(33.333% - 1.5rem);
+        margin: 0.75rem;
+
+        @include respond-down(lg) {
+          flex: 0 0 calc(50% - 1.5rem);
+        }
+
+        @include respond-down(md) {
+          flex: 0 0 calc(100% - 1.5rem);
+        }
+      }
+    }
+  }
+}

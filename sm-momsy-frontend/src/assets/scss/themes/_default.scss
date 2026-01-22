@@ -1,0 +1,36 @@
+// themes/_default.scss - Tema Unico Semplificato
+@use "sass:color";
+@use '../abstracts' as *;
+
+:root {
+  // Colori primari del nuovo progetto
+  --primary: #{$primary};
+  --primary-light: #{color.adjust($primary, $lightness: 30%)};
+  --primary-dark: #{color.adjust($primary, $lightness: -15%)};
+  --secondary: #{$secondary};
+  --success: #{$success};
+  --warning: #{$warning};
+  --danger: #{$danger};
+  --info: #{$info};
+
+  // Sfondi
+  --body-bg: #{$gray-50};
+  --body-color: #{$gray-900};
+  
+  // Cards e componenti
+  --card-bg: white;
+  --card-border: #{$gray-200};
+  --sidebar-bg: linear-gradient(180deg, #{$primary} 0%, #{color.adjust($primary, $lightness: -10%)} 100%);
+  
+  // Form elements
+  --input-bg: white;
+  --input-border: #{$gray-300};
+  --input-color: #{$gray-900};
+  
+  // Transizione globale
+  .transition-theme {
+    transition: background-color 0.3s ease-in-out, 
+                border-color 0.3s ease-in-out, 
+                color 0.3s ease-in-out;
+  }
+}

@@ -1,0 +1,541 @@
+// src/app/components/main-layout/main-layout.component.scss - Mobile Native PWA
+@use 'sass:map';
+@use 'sass:color';
+@use '../../../assets/scss/abstracts/variables' as *;
+@use '../../../assets/scss/abstracts/mixins' as *;
+
+// Global mobile body classes
+:global(body.mobile-layout) {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  
+  &.pwa-standalone {
+    // Disable scrolling bounce on iOS
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    
+    #app-root {
+      overflow: auto;
+      height: 100vh;
+    }
+  }
+}
+
+// Mobile Status Bar (PWA Standalone)
+.mobile-status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: linear-gradient(135deg, $primary, color.adjust($primary, $lightness: -10%));
+  z-index: $z-mobile-header + 10;
+  
+  // Safe area for notched devices
+  padding-top: env(safe-area-inset-top, 0);
+  height: calc(28px + env(safe-area-inset-top, 0));
+  
+  .status-bar-content {
+    height: 28px;
+    padding: 0 1rem;
+    @include flex-between;
+    align-items: center;
+    margin-top: env(safe-area-inset-top, 0);
+    font-size: 0.8rem;
+    font-weight: $font-weight-medium;
+    color: $white;
+  }
+  
+  .status-bar-time {
+    font-weight: $font-weight-bold;
+    color: $white;
+    font-size: 0.8rem;
+    text-shadow: 0 1px 2px rgba($black, 0.2);
+  }
+  
+  .status-bar-indicators {
+    @include flex-start;
+    gap: $spacing-2;
+  }
+  
+  .network-indicator,
+  .update-indicator {
+    @include flex-center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transition: all $transition-fast;
+    background: rgba($white, 0.15);
+    
+    &.online {
+      color: $white;
+    }
+    
+    &.offline {
+      color: rgba($white, 0.6);
+    }
+    
+    i-feather {
+      width: 12px;
+      height: 12px;
+    }
+  }
+  
+  .update-indicator {
+    background: rgba($warning, 0.8);
+    color: $white;
+    animation: pulse-layout 2s infinite;
+  }
+}
+
+// Mobile Header - Completamente rinnovato
+.mobile-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: rgba($white, 0.95);
+  border-bottom: 1px solid rgba($gray-200, 0.8);
+  backdrop-filter: blur(20px);
+  z-index: $z-mobile-header;
+  transform: translateY(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &.visible {
+    transform: translateY(0);
+  }
+  
+  &.pwa-offset {
+    top: calc(28px + env(safe-area-inset-top, 0));
+  }
+  
+  // Glassmorphism effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($white, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: -1;
+  }
+  
+  .mobile-header-content {
+    height: 64px;
+    padding: 0 1rem;
+    @include flex-between;
+    align-items: center;
+  }
+  
+  .mobile-menu-btn {
+    background: none;
+    border: none;
+    padding: 0.75rem;
+    margin-left: -0.75rem;
+    color: $gray-700;
+    cursor: pointer;
+    border-radius: $border-radius-lg;
+    transition: all $transition-fast;
+    
+    &:hover {
+      background: rgba($gray-100, 0.8);
+    }
+    
+    &:active {
+      transform: scale(0.95);
+      background: rgba($primary, 0.1);
+      color: $primary;
+    }
+  }
+  
+  .mobile-brand {
+    @include flex-center;
+    gap: 0.75rem;
+    flex: 1;
+    justify-content: start;
+    margin: 0 1rem;
+    
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: $border-radius-lg;
+      overflow: hidden;
+      flex-shrink: 0;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+    
+    .brand-text-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      
+      .brand-text {
+        font-weight: $font-weight-bold;
+        color: $gray-900;
+        font-size: 1rem;
+        line-height: 1.2;
+      }
+      
+      .brand-subtitle {
+        font-size: 0.7rem;
+        color: $gray-600;
+        font-weight: $font-weight-medium;
+        line-height: 1;
+        margin-top: 1px;
+      }
+    }
+  }
+  
+  .mobile-header-actions {
+    @include flex-center;
+    gap: 0.5rem;
+  }
+  
+  .header-action-btn {
+    position: relative;
+    background: none;
+    border: none;
+    padding: 0.75rem;
+    color: $gray-600;
+    cursor: pointer;
+    border-radius: $border-radius-lg;
+    transition: all $transition-fast;
+    
+    &:hover {
+      background: rgba($gray-100, 0.8);
+      color: $gray-900;
+    }
+    
+    &:active {
+      transform: scale(0.95);
+      background: rgba($primary, 0.1);
+      color: $primary;
+    }
+    
+    .notification-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: $danger;
+      color: $white;
+      font-size: 0.6rem;
+      font-weight: $font-weight-bold;
+      padding: 0.15rem 0.35rem;
+      border-radius: $border-radius-full;
+      min-width: 18px;
+      height: 18px;
+      @include flex-center;
+      line-height: 1;
+      border: 2px solid $white;
+      box-shadow: 0 2px 4px rgba($black, 0.1);
+      animation: pulse-layout 2s infinite;
+    }
+  }
+}
+
+// Main Layout Container
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  background: $body-bg;
+  position: relative;
+  
+  &.mobile-mode {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  &.sidebar-collapsed:not(.mobile-mode) {
+    .main-content {
+      margin-left: $sidebar-collapsed-width;
+      width: calc(100% - #{$sidebar-collapsed-width});
+    }
+  }
+  
+  &.pwa-standalone {
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+.main-content {
+  margin-left: $sidebar-width;
+  width: calc(100% - #{$sidebar-width});
+  transition: all $transition-normal;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  
+  &.mobile-mode {
+    margin-left: 0;
+    width: 100%;
+    min-height: calc(100vh - 64px); // Account for bottom nav
+    padding-bottom: 64px; // Bottom nav height
+  }
+  
+  &.mobile-sidebar-open {
+    overflow: hidden;
+  }
+  
+  &.has-mobile-header {
+    padding-top: 64px;
+  }
+  
+  &.has-status-bar {
+    padding-top: calc(28px + env(safe-area-inset-top, 0));
+    
+    &.has-mobile-header {
+      padding-top: calc(92px + env(safe-area-inset-top, 0)); // Status bar + header
+    }
+  }
+  
+  // PWA Standalone adjustments
+  &.pwa-standalone {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+// Page Content
+.page-content {
+  flex: 1;
+  position: relative;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  @include custom-scrollbar;
+  
+  .mobile-mode & {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+.content-wrapper {
+  min-height: 100%;
+  position: relative;
+  
+  &.mobile-padding {
+    padding: 1rem;
+  }
+  
+  // Desktop padding
+  @include desktop-up {
+    padding: 1.5rem;
+  }
+}
+
+// Alert and Modal Containers
+.alert-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: map.get($z-index-levels, toast);
+  
+  .mobile-mode & {
+    top: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+  }
+}
+
+.modal-container-wrapper {
+  position: relative;
+  z-index: map.get($z-index-levels, modal);
+}
+
+// Pull to Refresh
+.pull-to-refresh-indicator {
+  position: fixed;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: $white;
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 4px 20px rgba($black, 0.15);
+  @include flex-center;
+  gap: 0.75rem;
+  z-index: map.get($z-index-levels, fixed);
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba($gray-200, 0.8);
+  
+  &.active {
+    transform: translateX(-50%) translateY(80px);
+  }
+  
+  .refresh-spinner {
+    animation: spin 1s linear infinite;
+    color: $primary;
+  }
+  
+  .refresh-text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $gray-700;
+  }
+  
+  // Hide on desktop
+  @include desktop-up {
+    display: none;
+  }
+}
+
+// Animations
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-layout {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Responsive adjustments
+@include mobile-only {
+  .main-layout {
+    &.mobile-mode {
+      .main-content {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0));
+      }
+    }
+    &.notification-panel-open {
+    .main-content {
+      overflow: hidden;
+    }
+  }
+  }
+}
+
+// Tablet adjustments
+@include respond-down(lg) {
+  .main-content:not(.mobile-mode) {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .mobile-status-bar {
+    background: linear-gradient(135deg, $primary, color.adjust($primary, $lightness: -20%));
+  }
+  
+  .mobile-header {
+    background: rgba($dark-color, 0.95);
+    border-bottom-color: rgba($white, 0.1);
+    
+    &::before {
+      background: rgba($dark-color, 0.9);
+    }
+    
+    .mobile-brand {
+      .brand-text {
+        color: $white;
+      }
+      
+      .brand-subtitle {
+        color: $gray-300;
+      }
+    }
+    
+    .mobile-menu-btn,
+    .header-action-btn {
+      color: $gray-300;
+      
+      &:hover {
+        color: $white;
+        background: rgba($white, 0.1);
+      }
+    }
+  }
+  
+  .pull-to-refresh-indicator {
+    background: $dark-color;
+    color: $white;
+    border-color: rgba($white, 0.1);
+    
+    .refresh-text {
+      color: $gray-300;
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .mobile-header,
+  .mobile-status-bar,
+  .pull-to-refresh-indicator {
+    transition: none;
+  }
+  
+  .refresh-spinner {
+    animation: none;
+  }
+  
+  .notification-badge {
+    animation: none;
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  .mobile-header {
+    border-bottom-width: 2px;
+  }
+  
+  .mobile-menu-btn,
+  .header-action-btn {
+    border: 1px solid;
+  }
+}
+
+.notification-trigger {
+  position: relative;
+  
+  .notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: $danger;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 0.15rem 0.4rem;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    animation: pulse-layout 2s infinite;
+  }
+}

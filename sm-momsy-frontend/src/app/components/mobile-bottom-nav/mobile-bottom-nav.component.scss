@@ -1,0 +1,259 @@
+// src/app/components/shared/mobile-bottom-nav/mobile-bottom-nav.component.scss
+@use '../../../assets/scss/abstracts/variables' as *;
+@use '../../../assets/scss/abstracts/mixins' as *;
+
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: $white;
+  border-top: 1px solid rgba($gray-200, 0.8);
+  backdrop-filter: blur(20px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Safe area for devices with home indicator
+  padding-bottom: env(safe-area-inset-bottom, 0);
+
+  &.hidden {
+    transform: translateY(100%);
+  }
+
+  // Hide on desktop
+  @include desktop-up {
+    display: none;
+  }
+
+  // Glassmorphism effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($white, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: -1;
+  }
+
+  .bottom-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0.5rem 0;
+    position: relative;
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    min-width: 60px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    color: $gray-500;
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &.active {
+      color: $primary;
+
+      .nav-item-icon {
+        transform: translateY(-2px);
+
+        &::before {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .nav-item-label {
+        font-weight: $font-weight-semibold;
+        opacity: 1;
+      }
+    }
+
+    // Ripple effect on tap
+    &::after {
+      content: '';
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba($primary, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    &:active::after {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .nav-item-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Active background circle
+    &::before {
+      content: '';
+      position: absolute;
+      top: 3%;
+      left: 0%;
+      width: 33px;
+      height: 33px;
+      background: rgba($primary, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+
+    i-feather {
+      position: relative;
+      z-index: 1;
+      transition: all 0.2s ease;
+    }
+  }
+
+  .nav-notification {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    background: $danger;
+    border-radius: 50%;
+    border: 1px solid $white;
+    animation: pulse-mobile 2s infinite;
+  }
+
+  .nav-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: $danger;
+    color: $white;
+    font-size: 0.6rem;
+    font-weight: $font-weight-bold;
+    padding: 0.1rem 0.3rem;
+    border-radius: $border-radius-full;
+    min-width: 14px;
+    height: 14px;
+    @include flex-center;
+    line-height: 1;
+    border: 1px solid $white;
+    transform: scale(1);
+    transition: transform 0.2s ease;
+
+    .bottom-nav-item.active & {
+      transform: scale(1.1);
+    }
+  }
+
+  .nav-item-label {
+    font-size: 0.65rem;
+    font-weight: $font-weight-medium;
+    text-align: center;
+    line-height: 1.2;
+    opacity: 0.8;
+    transition: all 0.2s ease;
+    max-width: 50px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    .bottom-nav-item.active & {
+      opacity: 1;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}
+
+// Animations
+@keyframes pulse-mobile {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// iOS specific styles
+@supports (-webkit-touch-callout: none) {
+  .mobile-bottom-nav {
+    // Additional padding for iOS home indicator
+    padding-bottom: calc(env(safe-area-inset-bottom, 0) + 0.25rem);
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .mobile-bottom-nav {
+    background: $dark-color;
+    border-top-color: rgba($white, 0.1);
+
+    &::before {
+      background: rgba($dark-color, 0.9);
+    }
+
+    .bottom-nav-item {
+      color: $gray-400;
+
+      &.active {
+        color: $primary-light;
+
+        .nav-item-icon::before {
+          background: rgba($primary-light, 0.15);
+        }
+      }
+    }
+
+    .nav-badge {
+      border-color: $dark-color;
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bottom-nav,
+  .bottom-nav-item,
+  .nav-item-icon,
+  .nav-item-label {
+    transition: none;
+  }
+
+  .nav-notification {
+    animation: none;
+  }
+}

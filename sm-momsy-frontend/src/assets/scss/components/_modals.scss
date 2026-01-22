@@ -1,0 +1,1142 @@
+// scss/components/_modals.scss
+// Modal window e dialog
+@use "sass:map";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// -----------------------------
+// MODAL BASE
+// -----------------------------
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: map.get($z-index-levels, modal);
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+
+  &-open {
+    overflow: hidden;
+
+    .modal {
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
+
+  &.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+  }
+
+  &.show .modal-dialog {
+    transform: none;
+  }
+
+  // Backdrop (sfondo overlay scuro)
+  &-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: map.get($z-index-levels, modal-backdrop);
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba($gray-900, 0.5);
+
+    &.fade {
+      opacity: 0;
+    }
+
+    &.show {
+      opacity: 1;
+    }
+  }
+
+  // Modal dialog
+  &-dialog {
+    position: relative;
+    width: auto;
+    margin: 1.75rem auto;
+    pointer-events: none;
+    max-width: 500px;
+
+    // Dialog con scrolling
+    .modal.is-scrollable & {
+      display: flex;
+      max-height: calc(100% - 3.5rem);
+    }
+
+    // Dialog centered
+    &-centered {
+      display: flex;
+      align-items: center;
+      min-height: calc(100% - 3.5rem);
+
+      &::before {
+        display: block;
+        height: calc(100vh - 3.5rem);
+        height: min-content;
+        content: "";
+      }
+    }
+
+    // Dimensioni
+    &-sm {
+      max-width: 300px;
+    }
+
+    &-lg {
+      max-width: 800px;
+    }
+
+    &-xl {
+      max-width: 1140px;
+    }
+
+    // Fullscreen
+    &-fullscreen {
+      width: 100vw;
+      max-width: none;
+      height: 100%;
+      margin: 0;
+
+      .modal-content {
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .modal-header {
+        border-radius: 0;
+      }
+
+      .modal-body {
+        overflow-y: auto;
+      }
+    }
+
+    // Responsive fullscreen
+    &-fullscreen-sm-down {
+      @include respond-down(sm) {
+        width: 100vw;
+        max-width: none;
+        height: 100%;
+        margin: 0;
+
+        .modal-content {
+          height: 100%;
+          border: 0;
+          border-radius: 0;
+        }
+      }
+    }
+
+    &-fullscreen-md-down {
+      @include respond-down(md) {
+        width: 100vw;
+        max-width: none;
+        height: 100%;
+        margin: 0;
+
+        .modal-content {
+          height: 100%;
+          border: 0;
+          border-radius: 0;
+        }
+      }
+    }
+
+    // Scrollable content
+    &-scrollable {
+      display: flex;
+      max-height: calc(100% - 3.5rem);
+
+      .modal-content {
+        max-height: calc(100vh - 3.5rem);
+        overflow: hidden;
+      }
+
+      .modal-body {
+        overflow-y: auto;
+      }
+    }
+  }
+
+  // Modal content
+  &-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: white;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: $border-radius-lg;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    @include theme-transition(background-color, border-color);
+  }
+
+  // Modal header
+  &-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid $gray-200;
+    border-top-left-radius: calc(#{$border-radius-lg} - 1px);
+    border-top-right-radius: calc(#{$border-radius-lg} - 1px);
+    @include theme-transition(border-color);
+  }
+
+  // Modal titolo
+  &-title {
+    margin-bottom: 0;
+    line-height: 1.5;
+    font-weight: $font-weight-bold;
+    color: $gray-900;
+  }
+
+  // Pulsante chiusura
+  &-close {
+    padding: 0.5rem;
+    margin: -0.5rem -0.5rem -0.5rem auto;
+    background-color: transparent;
+    border: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $gray-600;
+    cursor: pointer;
+    opacity: 0.7;
+    border-radius: $border-radius;
+    @include theme-transition(color, opacity, background-color);
+
+    &:hover {
+      opacity: 1;
+      color: $gray-900;
+      background-color: $gray-100;
+    }
+
+    &:focus {
+      outline: 0;
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+  }
+
+  // Modal body
+  &-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1.5rem;
+    color: $gray-800;
+  }
+
+  // Modal footer
+  &-footer {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid $gray-200;
+    border-bottom-right-radius: calc(#{$border-radius-lg} - 1px);
+    border-bottom-left-radius: calc(#{$border-radius-lg} - 1px);
+    @include theme-transition(border-color);
+
+    >* {
+      margin: 0.25rem;
+    }
+
+    // Footer centrato
+    &--center {
+      justify-content: center;
+    }
+
+    // Footer diviso (bottoni a sinistra e destra)
+    &--split {
+      justify-content: space-between;
+
+      .left-buttons,
+      .right-buttons {
+        display: flex;
+        flex-wrap: wrap;
+
+        >* {
+          margin: 0.25rem;
+        }
+      }
+    }
+  }
+}
+
+// -----------------------------
+// VARIANTI MODAL
+// -----------------------------
+
+// Modal con border-radius smooth
+.modal--rounded {
+  .modal-content {
+    border-radius: $border-radius-xl;
+  }
+
+  .modal-header {
+    border-top-left-radius: calc(#{$border-radius-xl} - 1px);
+    border-top-right-radius: calc(#{$border-radius-xl} - 1px);
+  }
+
+  .modal-footer {
+    border-bottom-right-radius: calc(#{$border-radius-xl} - 1px);
+    border-bottom-left-radius: calc(#{$border-radius-xl} - 1px);
+  }
+}
+
+// Modal con shadow accentuato
+.modal--shadow {
+  .modal-content {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+  }
+}
+
+// Modal con sfondo blur
+.modal--blur {
+  .modal-backdrop {
+    backdrop-filter: blur(5px);
+    background-color: rgba($gray-900, 0.4);
+  }
+}
+
+// Modal senza padding nel body (per contenuto custom)
+.modal--flush {
+  .modal-body {
+    padding: 0;
+  }
+}
+
+// Modal con bordo colorato in alto
+.modal--primary {
+  .modal-content {
+    border-top: 4px solid $primary;
+  }
+}
+
+.modal--success {
+  .modal-content {
+    border-top: 4px solid $success;
+  }
+}
+
+.modal--danger {
+  .modal-content {
+    border-top: 4px solid $danger;
+  }
+}
+
+.modal--warning {
+  .modal-content {
+    border-top: 4px solid $warning;
+  }
+}
+
+.modal--info {
+  .modal-content {
+    border-top: 4px solid $info;
+  }
+}
+
+// Modal con intestazione colorata
+.modal--header-primary {
+  .modal-header {
+    background-color: $primary;
+    color: white;
+    border-bottom: none;
+
+    .modal-title {
+      color: white;
+    }
+
+    .modal-close {
+      color: rgba(white, 0.8);
+
+      &:hover {
+        color: white;
+        background-color: rgba(white, 0.1);
+      }
+    }
+  }
+}
+
+.modal--header-success {
+  .modal-header {
+    background-color: $success;
+    color: white;
+    border-bottom: none;
+
+    .modal-title {
+      color: white;
+    }
+
+    .modal-close {
+      color: rgba(white, 0.8);
+
+      &:hover {
+        color: white;
+        background-color: rgba(white, 0.1);
+      }
+    }
+  }
+}
+
+.modal--header-danger {
+  .modal-header {
+    background-color: $danger;
+    color: white;
+    border-bottom: none;
+
+    .modal-title {
+      color: white;
+    }
+
+    .modal-close {
+      color: rgba(white, 0.8);
+
+      &:hover {
+        color: white;
+        background-color: rgba(white, 0.1);
+      }
+    }
+  }
+}
+
+.modal--header-warning {
+  .modal-header {
+    background-color: $warning;
+    color: $gray-900;
+    border-bottom: none;
+
+    .modal-title {
+      color: $gray-900;
+    }
+
+    .modal-close {
+      color: rgba($gray-900, 0.8);
+
+      &:hover {
+        color: $gray-900;
+        background-color: rgba($gray-900, 0.1);
+      }
+    }
+  }
+}
+
+.modal--header-info {
+  .modal-header {
+    background-color: $info;
+    color: white;
+    border-bottom: none;
+
+    .modal-title {
+      color: white;
+    }
+
+    .modal-close {
+      color: rgba(white, 0.8);
+
+      &:hover {
+        color: white;
+        background-color: rgba(white, 0.1);
+      }
+    }
+  }
+}
+
+// Modal con animazioni speciali
+.modal--slide-up {
+  &.fade .modal-dialog {
+    transform: translateY(100%);
+  }
+
+  &.show .modal-dialog {
+    transform: translateY(0);
+  }
+}
+
+.modal--zoom {
+  &.fade .modal-dialog {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  &.show .modal-dialog {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .modal-dialog {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+}
+
+.modal--slide-right {
+  &.fade .modal-dialog {
+    transform: translateX(100%);
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  &.show .modal-dialog {
+    transform: translateX(0);
+  }
+}
+
+.modal--slide-left {
+  &.fade .modal-dialog {
+    transform: translateX(-100%);
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  &.show .modal-dialog {
+    transform: translateX(0);
+  }
+}
+
+// -----------------------------
+// DIALOG DI CONFERMA (SPECIFICI)
+// -----------------------------
+.modal--confirm {
+  .modal-body {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    text-align: center;
+
+    .confirm-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+
+      &.icon-warning {
+        color: $warning;
+      }
+
+      &.icon-danger {
+        color: $danger;
+      }
+
+      &.icon-success {
+        color: $success;
+      }
+
+      &.icon-info {
+        color: $info;
+      }
+
+      i-feather {
+        width: 50px;
+        height: 50px;
+    }
+    }
+
+    .confirm-title {
+      font-size: 1.5rem;
+      font-weight: $font-weight-bold;
+      margin-bottom: 1rem;
+      color: $gray-900;
+    }
+
+    .confirm-text {
+      font-size: 1rem;
+      color: $gray-700;
+      margin-bottom: 0;
+    }
+  }
+
+  .modal-footer {
+    justify-content: center;
+    padding-top: 0;
+    border-top: none;
+  }
+}
+
+// Dialog alert
+.modal--alert {
+  .modal-content {
+    border-top: 7px solid;
+
+    &.alert-success {
+      border-top-color: $success;
+    }
+
+    &.alert-danger {
+      border-top-color: $danger;
+    }
+
+    &.alert-warning {
+      border-top-color: $warning;
+    }
+
+    &.alert-info {
+      border-top-color: $info;
+    }
+  }
+
+  .modal-header {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .modal-body {
+    padding-top: 0;
+  }
+
+  .alert-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+
+    &.icon-success {
+      color: $success;
+    }
+
+    &.icon-danger {
+      color: $danger;
+    }
+
+    &.icon-warning {
+      color: $warning;
+    }
+
+    &.icon-info {
+      color: $info;
+    }
+  }
+}
+
+// -----------------------------
+// SIDE PANEL/DRAWER
+// -----------------------------
+.drawer {
+  position: fixed;
+  top: 0;
+  width: 350px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: white;
+  box-shadow: 0 0 1.5rem rgba(0, 0, 0, 0.2);
+  z-index: map.get($z-index-levels, modal);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  @include theme-transition(background-color);
+
+  // Right drawer
+  &--right {
+    right: 0;
+    transform: translateX(100%);
+
+    &.show {
+      transform: translateX(0);
+    }
+  }
+
+  // Left drawer
+  &--left {
+    left: 0;
+    transform: translateX(-100%);
+
+    &.show {
+      transform: translateX(0);
+    }
+  }
+
+  // Header
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid $gray-200;
+    @include theme-transition(border-color);
+
+    &-title {
+      font-size: 1.25rem;
+      font-weight: $font-weight-bold;
+      margin: 0;
+      color: $gray-900;
+    }
+
+    &-close {
+      padding: 0.5rem;
+      margin: -0.5rem;
+      background-color: transparent;
+      border: 0;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: $gray-600;
+      cursor: pointer;
+      border-radius: $border-radius;
+
+      &:hover {
+        color: $gray-900;
+        background-color: $gray-100;
+      }
+    }
+  }
+
+  // Body
+  &__body {
+    padding: 1.5rem;
+
+    &--flush {
+      padding: 0;
+    }
+  }
+
+  // Footer
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid $gray-200;
+    @include theme-transition(border-color);
+
+    >* {
+      margin-left: 0.5rem;
+    }
+  }
+
+  // Dimensioni
+  &--sm {
+    width: 280px;
+  }
+
+  &--lg {
+    width: 480px;
+  }
+
+  &--xl {
+    width: 600px;
+  }
+
+  &--xxl {
+    width: 800px;
+  }
+
+  &--xxxl {
+    width: 60%;
+  }
+
+  &--full {
+    width: 100%;
+  }
+
+  // Backdrop
+  &-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: map.get($z-index-levels, modal-backdrop);
+    background-color: rgba($gray-900, 0.5);
+    opacity: 0;
+    transition: opacity 0.15s linear;
+
+    &.show {
+      opacity: 1;
+    }
+  }
+
+  // Responsive - fullscreen on mobile
+  @include respond-down(sm) {
+    width: 100%;
+  }
+}
+
+// -----------------------------
+// BOTTOM SHEET (MOBILE STYLE)
+// -----------------------------
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: map.get($z-index-levels, modal);
+  background-color: white;
+  border-radius: $border-radius-xl $border-radius-xl 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 -0.5rem 2rem rgba(0, 0, 0, 0.1);
+  @include theme-transition(background-color);
+
+  &.show {
+    transform: translateY(0);
+  }
+
+  // Pull indicator
+  &__pull-indicator {
+    width: 36px;
+    height: 5px;
+    border-radius: 2.5px;
+    background-color: $gray-300;
+    margin: 0.75rem auto;
+  }
+
+  // Header
+  &__header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid $gray-200;
+    @include theme-transition(border-color);
+
+    &-title {
+      font-size: 1.25rem;
+      font-weight: $font-weight-bold;
+      margin: 0;
+      color: $gray-900;
+    }
+  }
+
+  // Body
+  &__body {
+    padding: 1.5rem;
+    max-height: 70vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    @include custom-scrollbar();
+
+    &--flush {
+      padding: 0;
+    }
+  }
+
+  // Footer
+  &__footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid $gray-200;
+    @include theme-transition(border-color);
+  }
+
+  // Backdrop
+  &-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: map.get($z-index-levels, modal-backdrop);
+    background-color: rgba($gray-900, 0.5);
+    opacity: 0;
+    transition: opacity 0.15s linear;
+
+    &.show {
+      opacity: 1;
+    }
+  }
+}
+
+// -----------------------------
+// LIGHTBOX (GALLERIA IMMAGINI)
+// -----------------------------
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: map.get($z-index-levels, modal) + 10;
+  background-color: rgba($gray-900, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // Content
+  &__content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+  }
+
+  // Image
+  &__img {
+    max-width: 100%;
+    max-height: 80vh;
+    display: block;
+    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.2);
+  }
+
+  // Pulsanti navigazione
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3rem;
+    height: 3rem;
+    background-color: rgba(white, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: rgba(white, 0.2);
+    }
+
+    // Prev
+    &--prev {
+      left: -5rem;
+    }
+
+    // Next
+    &--next {
+      right: -5rem;
+    }
+  }
+
+  // Close button
+  &__close {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(white, 0.1);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: rgba(white, 0.2);
+    }
+  }
+
+  // Caption
+  &__caption {
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    max-width: 80%;
+    margin: 0 auto;
+  }
+
+  // Responsive
+  @include respond-down(md) {
+    &__nav {
+      width: 2.5rem;
+      height: 2.5rem;
+
+      &--prev {
+        left: 1rem;
+      }
+
+      &--next {
+        right: 1rem;
+      }
+    }
+
+    &__content {
+      max-width: 100%;
+    }
+  }
+}
+
+// -----------------------------
+// POPOVER
+// -----------------------------
+.popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: map.get($z-index-levels, popover);
+  display: block;
+  max-width: 276px;
+  font-size: $font-size-sm;
+  background-color: white;
+  background-clip: padding-box;
+  border: 1px solid $gray-200;
+  border-radius: $border-radius;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  @include theme-transition(background-color, border-color);
+
+  .arrow {
+    position: absolute;
+    display: block;
+    width: 1rem;
+    height: 0.5rem;
+    margin: 0 0.3rem;
+
+    &::before,
+    &::after {
+      position: absolute;
+      display: block;
+      content: "";
+      border-color: transparent;
+      border-style: solid;
+    }
+  }
+
+  &-header {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $gray-900;
+    background-color: $gray-100;
+    border-bottom: 1px solid $gray-200;
+    border-top-left-radius: calc(#{$border-radius} - 1px);
+    border-top-right-radius: calc(#{$border-radius} - 1px);
+    @include theme-transition(background-color, border-color, color);
+  }
+
+  &-body {
+    padding: 1rem;
+    color: $gray-800;
+  }
+
+  // Placement top
+  &-top {
+    margin-bottom: 0.5rem;
+
+    >.arrow {
+      bottom: calc((0.5rem + 1px) * -1);
+
+      &::before,
+      &::after {
+        border-width: 0.5rem 0.5rem 0;
+      }
+
+      &::before {
+        bottom: 0;
+        border-top-color: $gray-200;
+      }
+
+      &::after {
+        bottom: 1px;
+        border-top-color: white;
+      }
+    }
+  }
+
+  // Placement right
+  &-right {
+    margin-left: 0.5rem;
+
+    >.arrow {
+      left: calc((0.5rem + 1px) * -1);
+      width: 0.5rem;
+      height: 1rem;
+      margin: 0.3rem 0;
+
+      &::before,
+      &::after {
+        border-width: 0.5rem 0.5rem 0.5rem 0;
+      }
+
+      &::before {
+        left: 0;
+        border-right-color: $gray-200;
+      }
+
+      &::after {
+        left: 1px;
+        border-right-color: white;
+      }
+    }
+  }
+
+  // Placement bottom
+  &-bottom {
+    margin-top: 0.5rem;
+
+    >.arrow {
+      top: calc((0.5rem + 1px) * -1);
+
+      &::before,
+      &::after {
+        border-width: 0 0.5rem 0.5rem 0.5rem;
+      }
+
+      &::before {
+        top: 0;
+        border-bottom-color: $gray-200;
+      }
+
+      &::after {
+        top: 1px;
+        border-bottom-color: white;
+      }
+    }
+  }
+
+  // Placement left
+  &-left {
+    margin-right: 0.5rem;
+
+    >.arrow {
+      right: calc((0.5rem + 1px) * -1);
+      width: 0.5rem;
+      height: 1rem;
+      margin: 0.3rem 0;
+
+      &::before,
+      &::after {
+        border-width: 0.5rem 0 0.5rem 0.5rem;
+      }
+
+      &::before {
+        right: 0;
+        border-left-color: $gray-200;
+      }
+
+      &::after {
+        right: 1px;
+        border-left-color: white;
+      }
+    }
+  }
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+}
+
+@media screen and (max-width: 768px) {
+  .drawer {
+    width: 100%;
+  }
+}
+

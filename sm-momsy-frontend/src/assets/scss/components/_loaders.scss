@@ -1,0 +1,701 @@
+// scss/components/_loaders.scss
+// Spinner, skeleton e loaders vari
+@use "sass:color";
+@use "sass:map";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// -----------------------------
+// SPINNER CIRCOLARE
+// -----------------------------
+.spinner {
+  @include flex-center;
+  display: inline-block;
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+
+  // La track (traccia esterna)
+  &::before {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba($primary, 0.12);
+  }
+
+  // L'indicatore di progresso
+  &::after {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: $primary;
+    animation: rotate 0.8s linear infinite; // Modificato per usare l'animazione standard
+  }
+
+  // Dimensioni spinner
+  &--sm {
+    width: 1.25rem;
+    height: 1.25rem;
+    &::before, &::after {
+      border-width: 1.5px;
+    }
+  }
+  &--lg {
+    width: 3.5rem;
+    height: 3.5rem;
+    &::before, &::after {
+      border-width: 3px;
+    }
+  }
+  &--xl {
+    width: 5rem;
+    height: 5rem;
+    &::before, &::after {
+      border-width: 4px;
+    }
+  }
+
+  // Varianti colore
+  &--primary {
+    &::before {
+      border-color: rgba($primary, 0.12);
+    }
+    &::after {
+      border-top-color: $primary;
+    }
+  }
+  &--secondary {
+    &::before {
+      border-color: rgba($secondary, 0.12);
+    }
+    &::after {
+      border-top-color: $secondary;
+    }
+  }
+  &--success {
+    &::before {
+      border-color: rgba($success, 0.12);
+    }
+    &::after {
+      border-top-color: $success;
+    }
+  }
+  &--danger {
+    &::before {
+      border-color: rgba($danger, 0.12);
+    }
+    &::after {
+      border-top-color: $danger;
+    }
+  }
+  &--warning {
+    &::before {
+      border-color: rgba($warning, 0.12);
+    }
+    &::after {
+      border-top-color: $warning;
+    }
+  }
+  &--light {
+    &::before {
+      border-color: rgba($gray-200, 0.5);
+    }
+    &::after {
+      border-top-color: white;
+    }
+  }
+  &--dark {
+    &::before {
+      border-color: rgba($gray-800, 0.12);
+    }
+    &::after {
+      border-top-color: $gray-800;
+    }
+  }
+}
+
+.btn .spinner {
+  display: block;
+}
+
+// -----------------------------
+// SPINNER CON DOTS (PUNTINI)
+// -----------------------------
+.dots-loader {
+  display: inline-flex;
+  align-items: center;
+  span {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 0.15rem;
+    background-color: $primary;
+    border-radius: 50%;
+    animation: loaderBounce 1.4s infinite ease-in-out both; // Modificato per usare l'animazione standard
+    &:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+    &:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+  }
+
+  // Dimensioni
+  &--sm {
+    span {
+      width: 0.35rem;
+      height: 0.35rem;
+      margin: 0 0.1rem;
+    }
+  }
+  &--lg {
+    span {
+      width: 0.75rem;
+      height: 0.75rem;
+      margin: 0 0.25rem;
+    }
+  }
+
+  // Varianti colore
+  &--primary span { background-color: $primary; }
+  &--secondary span { background-color: $secondary; }
+  &--success span { background-color: $success; }
+  &--danger span { background-color: $danger; }
+  &--warning span { background-color: $warning; }
+  &--light span { background-color: white; }
+  &--dark span { background-color: $gray-800; }
+}
+
+// -----------------------------
+// PROGRESS BAR
+// -----------------------------
+.progress {
+  display: flex;
+  height: 0.75rem;
+  overflow: hidden;
+  background-color: $gray-200;
+  border-radius: $border-radius;
+  // Barra
+  &-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    white-space: nowrap;
+    background-color: $primary;
+    transition: width 0.6s ease;
+  }
+
+  // Varianti colore
+  &-bar-primary { background-color: $primary; }
+  &-bar-secondary { background-color: $secondary; }
+  &-bar-success { background-color: $success; }
+  &-bar-danger { background-color: $danger; }
+  &-bar-warning { background-color: $warning; }
+  &-bar-info { background-color: $info; }
+
+  // Progress con strisce
+  &-bar-striped {
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+    background-size: 1rem 1rem;
+  }
+
+  // Progress con strisce animate
+  &-bar-animated {
+    animation: progress-bar-stripes 1s linear infinite;
+  }
+
+  // Dimensioni
+  &--sm { height: 0.5rem; }
+  &--lg { height: 1rem; }
+  &--xl { height: 1.5rem; }
+
+  // Progress con label
+  &--labeled {
+    height: 1.5rem;
+    .progress-bar {
+      font-size: 0.75rem;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  // Progress con colori multipli
+  &--multi {
+    .progress-bar {
+      transition: width 0.1s ease;
+    }
+  }
+
+  // Progress con bordo
+  &--bordered {
+    border: 1px solid $gray-300;
+  }
+}
+
+// -----------------------------
+// PROGRESS INFINITO
+// -----------------------------
+.progress-infinite {
+  display: block;
+  width: 100%;
+  height: 0.25rem;
+  background-color: $gray-200;
+  overflow: hidden;
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    background-color: $primary;
+    animation: progress-infinite 1.5s ease-in-out infinite;
+  }
+
+  // Varianti colore
+  &--primary::after { background-color: $primary; }
+  &--secondary::after { background-color: $secondary; }
+  &--success::after { background-color: $success; }
+  &--danger::after { background-color: $danger; }
+  &--warning::after { background-color: $warning; }
+
+  // Dimensioni
+  &--sm { height: 0.125rem; }
+  &--lg { height: 0.5rem; }
+}
+
+// -----------------------------
+// SKELETON LOADER
+// -----------------------------
+.skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background-color: $gray-200;
+  border-radius: $border-radius;
+  // Effetto shine
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0));
+    animation: shimmer 2s infinite;
+  }
+
+  // Varianti shape
+  &-text {
+    height: 1em;
+    margin-bottom: 0.5rem;
+    &:last-child {
+      margin-bottom: 0;
+      width: 80%;
+    }
+  }
+  &-circle {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    &--sm {
+      width: 2rem;
+      height: 2rem;
+    }
+    &--lg {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+  &-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    &--sm { width: 32px; height: 32px; }
+    &--lg { width: 56px; height: 56px; }
+  }
+  &-button {
+    height: 2.5rem;
+    width: 8rem;
+    border-radius: $border-radius;
+  }
+  &-image {
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; // 16:9 aspect ratio
+    border-radius: $border-radius;
+  }
+  &-card {
+    width: 100%;
+    height: 20rem;
+    border-radius: $border-radius-lg;
+  }
+  &-input {
+    height: $input-height;
+    border-radius: $input-border-radius;
+  }
+
+  // Varianti colore
+  &--light { background-color: rgba(255, 255, 255, 0.1); }
+  &--dark { background-color: $gray-300; }
+}
+
+// -----------------------------
+// COMPONENTI LOADER SPECIFICI
+// -----------------------------
+// Loader di pagina fullscreen
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(white, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: map.get($z-index-levels, modal) + 10;
+  &__spinner {
+    margin-bottom: 1rem;
+  }
+  &__text {
+    font-weight: $font-weight-medium;
+    color: $gray-800;
+  }
+}
+
+// Button loader (spinner inline nel bottone)
+.btn-loader {
+  position: relative;
+  &.loading {
+    color: transparent !important;
+    pointer-events: none;
+    // Spinner nel bottone
+    &::after {
+      content: '';
+      position: absolute;
+      left: calc(50% - 0.5rem);
+      top: calc(50% - 0.5rem);
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-top-color: white;
+      animation: rotate 0.8s linear infinite; // Modificato per usare l'animazione standard
+    }
+
+    // Variante dark per bottoni light
+    &.btn--light::after,
+    &.btn--outline::after {
+      border-color: rgba($gray-700, 0.2);
+      border-top-color: $gray-700;
+    }
+  }
+}
+
+// Card loader
+.card-loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(white, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: $card-border-radius;
+}
+
+// Table loader
+.table-loader {
+  position: relative;
+  min-height: 200px;
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(white, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  &__message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .spinner {
+      margin-bottom: 1rem;
+    }
+    .text {
+      font-weight: $font-weight-medium;
+      color: $gray-700;
+    }
+  }
+}
+
+// Pulsating dot (per stati attivi)
+.pulse-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: $success;
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: $success;
+    animation: pulseDot 1.5s infinite; // Modificato per usare animazione rinominata
+    z-index: -1;
+  }
+
+  // Varianti colore
+  &--primary {
+    background-color: $primary;
+    &::after {
+      background-color: $primary;
+    }
+  }
+  &--secondary {
+    background-color: $secondary;
+    &::after {
+      background-color: $secondary;
+    }
+  }
+  &--success {
+    background-color: $success;
+    &::after {
+      background-color: $success;
+    }
+  }
+  &--danger {
+    background-color: $danger;
+    &::after {
+      background-color: $danger;
+    }
+  }
+  &--warning {
+    background-color: $warning;
+    &::after {
+      background-color: $warning;
+    }
+  }
+
+  // Dimensioni
+  &--sm { width: 0.35rem; height: 0.35rem; }
+  &--lg { width: 0.75rem; height: 0.75rem; }
+}
+
+// Loaders circolari con percentuale
+.circular-progress {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  &__circle {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    &-bg {
+      stroke: $gray-200;
+    }
+    &-fill {
+      stroke: $primary;
+      stroke-dasharray: 283; // 2 * PI * (45 - stroke-width/2)
+      stroke-dashoffset: 283;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+  }
+  &__percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.25rem;
+    font-weight: $font-weight-bold;
+    color: $gray-800;
+  }
+
+  // Dimensioni
+  &--sm {
+    width: 3rem;
+    height: 3rem;
+    .circular-progress__circle {
+      stroke-width: 6;
+    }
+    .circular-progress__percentage {
+      font-size: 0.875rem;
+    }
+  }
+  &--lg {
+    width: 7rem;
+    height: 7rem;
+    .circular-progress__circle {
+      stroke-width: 10;
+    }
+    .circular-progress__percentage {
+      font-size: 1.5rem;
+    }
+  }
+
+  // Varianti colore
+  &--primary .circular-progress__circle-fill { stroke: $primary; }
+  &--secondary .circular-progress__circle-fill { stroke: $secondary; }
+  &--success .circular-progress__circle-fill { stroke: $success; }
+  &--danger .circular-progress__circle-fill { stroke: $danger; }
+  &--warning .circular-progress__circle-fill { stroke: $warning; }
+}
+
+// Wave loader
+.wave-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 2rem;
+  span {
+    display: inline-block;
+    width: 0.25rem;
+    height: 100%;
+    margin: 0 0.2rem;
+    background-color: $primary;
+    border-radius: $border-radius;
+    animation: wave 1.2s infinite ease-in-out;
+    &:nth-child(2) { animation-delay: -1.1s; }
+    &:nth-child(3) { animation-delay: -1.0s; }
+    &:nth-child(4) { animation-delay: -0.9s; }
+    &:nth-child(5) { animation-delay: -0.8s; }
+  }
+
+  // Dimensioni
+  &--sm {
+    height: 1.25rem;
+    span {
+      width: 0.15rem;
+      margin: 0 0.15rem;
+    }
+  }
+  &--lg {
+    height: 3rem;
+    span {
+      width: 0.375rem;
+      margin: 0 0.25rem;
+    }
+  }
+
+  // Varianti colore
+  &--primary span { background-color: $primary; }
+  &--secondary span { background-color: $secondary; }
+  &--success span { background-color: $success; }
+  &--danger span { background-color: $danger; }
+  &--warning span { background-color: $warning; }
+}
+
+// Loader per caricamento immagine
+.image-loader {
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+  background-color: $gray-200;
+  overflow: hidden;
+  &__icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: $gray-500;
+    font-size: 2.5rem;
+    // Pulsing animation
+    animation: pulse-opacity 1.5s infinite;
+  }
+  img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    &.loaded {
+      opacity: 1;
+    }
+  }
+}
+
+// Ripple effect
+.ripple-loader {
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid $primary;
+    border-radius: 50%;
+    animation: rippleLoader 1.5s ease-out infinite; // Modificato per usare animazione rinominata
+    opacity: 0;
+    &:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+  }
+
+  // Dimensioni
+  &--sm {
+    width: 2.5rem;
+    height: 2.5rem;
+    span {
+      border-width: 2px;
+    }
+  }
+  &--lg {
+    width: 6rem;
+    height: 6rem;
+    span {
+      border-width: 4px;
+    }
+  }
+
+  // Varianti colore
+  &--primary span { border-color: $primary; }
+  &--secondary span { border-color: $secondary; }
+  &--success span { border-color: $success; }
+  &--danger span { border-color: $danger; }
+  &--warning span { border-color: $warning; }
+}
+
+/* Spinner animation */
+.rotating {
+  animation: rotate 1.5s linear infinite;
+}

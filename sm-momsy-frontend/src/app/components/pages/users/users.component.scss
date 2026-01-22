@@ -1,0 +1,122 @@
+// // users.component.scss
+@use 'sass:color';
+@use '../../../../assets/scss/abstracts' as *;
+// users.component.scss - AGGIUNTE
+.user-cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  
+  // Responsive breakpoints
+  grid-template-columns: repeat(1, 1fr);
+  
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.user-avatar-card {
+  width: 100px;
+  height: 100px;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  background: rgba($white, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba($white, 0.15);
+  box-shadow: 0 4px 6px rgba($black, 0.1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+// =============================================
+// PERMISSIONS
+// =============================================
+.permissions-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.permission-icon {
+  width: 48px;
+  height: 48px;
+  @include flex-center;
+  background: rgba($primary, 0.1);
+  border-radius: $border-radius-lg;
+  color: $primary;
+}
+
+.permission-item {
+  display: flex;
+  align-items: center;
+  font-size: $font-size-sm;
+}
+
+.permission-summary {
+  padding: 1rem;
+  background: $gray-50;
+  border-radius: $border-radius;
+  border: 1px solid $gray-200;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    font-size: $font-size-sm;
+    margin-bottom: 0.5rem;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    font-size: $font-size-xs;
+  }
+}
+
+.permission-icon-sm {
+  width: 32px;
+  height: 32px;
+  @include flex-center;
+  background: rgba($primary, 0.1);
+  border-radius: $border-radius;
+  color: $primary;
+  flex-shrink: 0;
+}
+
+// =============================================
+// INFINITE SCROLL LOADING INDICATOR
+// =============================================
+.infinite-scroll-loading {
+  @include flex-center;
+  padding: 2rem;
+  
+  .spinner {
+    margin-right: 0.75rem;
+  }
+}
+
+.load-more-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid $gray-200;
+}

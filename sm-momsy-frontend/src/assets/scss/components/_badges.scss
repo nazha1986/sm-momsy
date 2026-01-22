@@ -1,0 +1,547 @@
+// scss/components/_badges.scss
+// Badge e tag per etichettare elementi
+@use "sass:color";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// --------------------------------
+// BADGE BASE
+// --------------------------------
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3em 0.6em;
+  font-size: 75%;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: $border-radius;
+  @include theme-transition(color, background-color, border-color);
+
+  // Badge con stile pill (arrotondato)
+  &--pill {
+    border-radius: $border-radius-full;
+    padding-right: 0.7em;
+    padding-left: 0.7em;
+  }
+
+  // Badge outline
+  &--outline {
+    background-color: transparent !important;
+    border: 1px solid currentColor;
+  }
+
+  // Badge con dot
+  &--dot {
+    position: relative;
+    padding-left: 1.5em;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.5em;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: currentColor;
+      transform: translateY(-50%);
+    }
+  }
+
+  // Badge link
+  &:where(a) {
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      text-decoration: none;
+      opacity: 0.85;
+    }
+  }
+
+  // Badge con icona
+  .icon,
+  .feather {
+    @include flex-center;
+    margin-right: 0.3em;
+    margin-left: -0.1em;
+    font-size: 1.1em;
+    vertical-align: -0.125em;
+
+    // Icona a destra
+    &--right {
+      margin-left: 0.3em;
+      margin-right: -0.1em;
+    }
+  }
+
+  // Dimensioni badge
+  &--xxs {
+    font-size: 50%;
+    padding: 0.15em 0.40em;
+  }
+
+  &--xs {
+    font-size: 65%;
+    padding: 0.2em 0.5em;
+  }
+
+  &--sm {
+    font-size: 70%;
+    padding: 0.25em 0.55em;
+
+    i-feather {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &--lg {
+    font-size: 85%;
+    padding: 0.35em 0.7em;
+  }
+
+  // Badge colori
+  &--primary {
+    background-color: $primary;
+    color: white;
+
+    &.badge--outline {
+      color: $primary;
+    }
+
+    &.badge--light {
+      background-color: rgba($primary, 0.15);
+      color: color.adjust($primary, $lightness: 5%);
+    }
+  }
+
+  &--secondary {
+    background-color: $secondary;
+    color: white;
+
+    &.badge--outline {
+      color: $secondary;
+    }
+
+    &.badge--light {
+      background-color: rgba($secondary, 0.15);
+      color: color.adjust($secondary, $lightness: 5%);
+    }
+  }
+
+  &--success {
+    background-color: $success;
+    color: white;
+
+    &.badge--outline {
+      color: $success;
+    }
+
+    &.badge--light {
+      background-color: rgba($success, 0.15);
+      color: color.adjust($success, $lightness: 5%);
+    }
+  }
+
+  &--danger {
+    background-color: $danger;
+    color: white;
+
+    &.badge--outline {
+      color: $danger;
+    }
+
+    &.badge--light {
+      background-color: rgba($danger, 0.15);
+      color: color.adjust($danger, $lightness: 5%);
+    }
+  }
+
+  &--warning {
+    background-color: $warning;
+    color: $gray-900;
+
+    &.badge--outline {
+      color: $warning;
+    }
+
+    &.badge--light {
+      background-color: rgba($warning, 0.15);
+      color: color.adjust($warning, $lightness: 20%);
+    }
+  }
+
+  &--info {
+    background-color: $info;
+    color: white;
+
+    &.badge--outline {
+      color: $info;
+    }
+
+    &.badge--light {
+      background-color: rgba($info, 0.15);
+      color: color.adjust($info, $lightness: 5%);
+    }
+  }
+
+  &--dark {
+    background-color: $gray-800;
+    color: white;
+
+    &.badge--outline {
+      color: $gray-800;
+    }
+
+    &.badge--light {
+      background-color: rgba($gray-800, 0.15);
+      color: $gray-800;
+    }
+  }
+
+  &--light {
+    background-color: $gray-200;
+    color: $gray-800;
+
+    &.badge--outline {
+      color: $gray-700;
+      border-color: $gray-300;
+    }
+
+    &.badge--light {
+      background-color: rgba($gray-200, 0.5);
+      color: $gray-800;
+    }
+  }
+
+  // Badge per notifiche (numeriche)
+  &--notification {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(40%, -40%);
+    font-size: 0.65rem;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding: 0 0.35rem;
+
+    // Animazione ping opzionale
+    &.badge--ping {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        background-color: inherit;
+        z-index: -1;
+      }
+    }
+  }
+}
+
+// --------------------------------
+// TAG STILE
+// --------------------------------
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  font-size: $font-size-sm;
+  line-height: 1.4;
+  background-color: $gray-100;
+  color: $gray-700;
+  border-radius: $border-radius;
+  max-width: 100%;
+  @include theme-transition(color, background-color, border-color);
+
+  // Tag con bordo
+  &--bordered {
+    border: 1px solid $gray-300;
+  }
+
+  // Tag arrotondato
+  &--rounded {
+    border-radius: $border-radius-full;
+  }
+
+  // Tag con icona
+  &__icon {
+    margin-right: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  // Chiusura tag (X)
+  &__close {
+    margin-left: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.6;
+    transition: opacity 0.2s, background-color 0.2s;
+
+    &:hover {
+      opacity: 1;
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  // Tag link
+  &--link {
+    cursor: pointer;
+
+    &:hover {
+      background-color: color.adjust($gray-100, $lightness: 5%);
+    }
+  }
+
+  // Tag dimensioni
+  &--sm {
+    padding: 0.15rem 0.35rem;
+    font-size: 0.7rem;
+
+    i-feather {
+      width: 15px;
+      height: 15px;
+      display: flex;
+    }
+  }
+
+  &--lg {
+    padding: 0.35rem 0.65rem;
+    font-size: $font-size-base;
+  }
+
+  // Tag colori
+  &--primary {
+    background-color: rgba($primary, 0.1);
+    color: color.adjust($primary, $lightness: 10%);
+
+    &.tag--bordered {
+      border-color: rgba($primary, 0.3);
+    }
+  }
+
+  &--secondary {
+    background-color: rgba($secondary, 0.1);
+    color: color.adjust($secondary, $lightness: 10%);
+
+    &.tag--bordered {
+      border-color: rgba($secondary, 0.3);
+    }
+  }
+
+  &--success {
+    background-color: rgba($success, 0.1);
+    color: color.adjust($success, $lightness: 10%);
+
+    &.tag--bordered {
+      border-color: rgba($success, 0.3);
+    }
+  }
+
+  &--danger {
+    background-color: rgba($danger, 0.1);
+    color: color.adjust($danger, $lightness: 10%);
+
+    &.tag--bordered {
+      border-color: rgba($danger, 0.3);
+    }
+  }
+
+  &--warning {
+    background-color: rgba($warning, 0.1);
+    color: color.adjust($warning, $lightness: 20%);
+
+    &.tag--bordered {
+      border-color: rgba($warning, 0.3);
+    }
+  }
+
+  &--info {
+    background-color: rgba($info, 0.1);
+    color: color.adjust($info, $lightness: 10%);
+
+    &.tag--bordered {
+      border-color: rgba($info, 0.3);
+    }
+  }
+
+  // Tag contenitore (per gruppi di tag)
+  &-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+// --------------------------------
+// BADGE DI STATO
+// --------------------------------
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  font-size: $font-size-sm;
+  line-height: 1;
+  border-radius: $border-radius-full;
+  font-weight: $font-weight-medium;
+
+  // Dot indicatore di stato
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    background-color: currentColor;
+    box-shadow: 0 0 0 2px currentColor / 0.2;
+  }
+
+  // Stato badge per risorse
+  &--active,
+  &--online,
+  &--running {
+    background-color: rgba($success, 0.1);
+    color: $success;
+  }
+
+  &--inactive,
+  &--offline,
+  &--stopped,
+  &--error {
+    background-color: rgba($danger, 0.1);
+    color: $danger;
+  }
+
+  &--pending,
+  &--loading {
+    background-color: rgba($warning, 0.1);
+    color: color.adjust($warning, $lightness: 10%);
+
+    &::before {
+      animation: pulseDot 2s infinite;
+    }
+  }
+
+  &--pending-active {
+    background-color: rgba($success, 0.1);
+    color: color.adjust($success, $lightness: 10%);
+
+    &::before {
+      animation: pulseDot 2s infinite;
+    }
+  }
+
+  &--warning {
+    background-color: rgba($warning, 0.1);
+    color: color.adjust($warning, $lightness: 10%);
+  }
+
+  &--paused,
+  &--suspended {
+    background-color: rgba($secondary, 0.1);
+    color: $secondary;
+  }
+
+  &--completed,
+  &--done {
+    background-color: rgba($info, 0.1);
+    color: $info;
+  }
+
+  &--draft {
+    background-color: rgba($gray-500, 0.1);
+    color: $gray-600;
+  }
+
+  // Dimensioni
+  &--sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+
+    i-feather {
+      width: 18px;
+      height: 18px;
+    }
+
+    &::before {
+      width: 0.4rem;
+      height: 0.4rem;
+      margin-right: 0.3rem;
+    }
+
+  }
+
+  &--lg {
+    padding: 0.4rem 0.75rem;
+    font-size: $font-size-base;
+
+    &::before {
+      width: 0.6rem;
+      height: 0.6rem;
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+// --------------------------------
+// GRUPPI DI BADGE
+// --------------------------------
+.badge-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  &--compact {
+    gap: 0.2rem;
+  }
+}
+
+// --------------------------------
+// AVATAR CON BADGE
+// --------------------------------
+.avatar-with-badge {
+  position: relative;
+  display: inline-block;
+
+  .badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transform: translate(25%, 25%);
+  }
+
+  .status-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0.65rem;
+    height: 0.65rem;
+    padding: 0;
+    border: 2px solid white;
+
+    &::before {
+      display: none;
+    }
+  }
+}

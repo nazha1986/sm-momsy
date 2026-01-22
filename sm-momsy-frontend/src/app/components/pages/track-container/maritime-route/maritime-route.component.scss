@@ -1,0 +1,211 @@
+@use 'sass:map';
+@use 'sass:color';
+@use '../../../../../assets/scss/abstracts' as *;
+
+.route-wrapper {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+
+.route-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.route-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.route-label {
+  font-family: $font-family-primary;
+  letter-spacing: 0.02em;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 2px rgba($black, 0.1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ship-label {
+  text-shadow: 0 1px 3px rgba($primary, 0.3);
+}
+
+.route-sublabel {
+  font-family: $font-family-primary;
+  opacity: 0.95;
+  paint-order: stroke fill;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.info-bar {
+  @include flex-between;
+  gap: $spacing-3;
+  flex-wrap: wrap;
+  padding: $spacing-3 $spacing-4;
+  background: linear-gradient(135deg, rgba($gray-50, 0.8) 0%, rgba($gray-100, 0.6) 100%);
+  border-radius: $border-radius-lg;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba($border-color, 0.5);
+}
+
+.info-item {
+  @include flex-center;
+  gap: $spacing-2;
+  font-size: $font-size-sm;
+  color: $gray-600;
+  font-weight: $font-weight-medium;
+}
+
+.status-indicator {
+  width: 11px;
+  height: 11px;
+  border-radius: $border-radius-full;
+  background: $gray-300;
+  flex-shrink: 0;
+  transition: $transition-base;
+
+  &.active {
+    background: $success;
+    animation: pulse-dot 2s ease-in-out infinite;
+    box-shadow: 0 0 0 3px rgba($success, 0.2),
+                0 0 12px rgba($success, 0.4);
+  }
+
+  &.delayed {
+    background: $warning;
+    box-shadow: 0 0 0 3px rgba($warning, 0.2),
+                0 0 12px rgba($warning, 0.4);
+  }
+}
+
+.info-text {
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+.info-time {
+  color: $gray-400;
+  font-size: $font-size-xs;
+}
+
+.info-delay {
+  color: $danger;
+  font-weight: $font-weight-bold;
+}
+
+// MOBILE: Layout compatto su singola riga con scroll invisibile
+@include mobile-only {
+  .route-wrapper {
+    padding: 0;
+  }
+
+  .info-bar {
+    padding: $spacing-2 $spacing-3;
+    gap: $spacing-2;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .info-item {
+    font-size: $font-size-xs;
+    gap: $spacing-1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .info-text {
+    font-size: inherit;
+  }
+
+  .info-time {
+    font-size: 0.75rem;
+  }
+
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+// Mobile molto piccolo: Layout verticale compatto
+@media (max-width: 380px) {
+  .info-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0rem;
+    padding: $spacing-2 $spacing-3;
+    overflow-x: visible;
+  }
+
+  .info-item {
+    width: 100%;
+    justify-content: space-between;
+    padding: $spacing-1 0;
+    border-bottom: 1px solid rgba($border-color, 0.3);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+// Tablet
+@media (min-width: #{$breakpoint-sm}) and (max-width: #{$breakpoint-lg - 1px}) {
+  .route-wrapper {
+    padding: $spacing-4 $spacing-3;
+  }
+}
+
+// Desktop
+@include desktop-up {
+  .info-bar {
+    padding: $spacing-4 $spacing-5;
+  }
+}
+
+// Dark Mode
+@media (prefers-color-scheme: dark) {
+  .info-bar {
+    background: linear-gradient(135deg, rgba($gray-800, 0.8) 0%, rgba($gray-900, 0.6) 100%);
+    border-color: rgba($gray-700, 0.5);
+  }
+  
+  .info-item {
+    color: $gray-300;
+  }
+  
+  .info-time {
+    color: $gray-400;
+  }
+}
+
+// Safe Area per notch iPhone/Android
+@supports (padding: max(0px)) {
+  .route-wrapper {
+    padding-left: max($spacing-3, env(safe-area-inset-left));
+    padding-right: max($spacing-3, env(safe-area-inset-right));
+  }
+}
+
+// Ottimizzazione touch per PWA
+@media (hover: none) and (pointer: coarse) {
+  .info-item {
+    padding: $spacing-1 0;
+    @include touch-target;
+    @include flex-center;
+  }
+}

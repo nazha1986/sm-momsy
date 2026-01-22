@@ -1,0 +1,25 @@
+// src/app/components/shared/pagination/load-more.component.scss
+
+@use '../../../../assets/scss/abstracts' as *;
+
+:host {
+  display: block;
+}
+
+// Gli stili principali sono già definiti in _pagination.scss globale
+.load-more {
+  // Override o estensioni se necessarie
+  
+  &__button {
+    // Assicurati che il loader sia nascosto di default
+    .loader {
+      display: none;
+    }
+    
+    &.loading {
+      .loader {
+        display: inline-block;
+      }
+    }
+  }
+}

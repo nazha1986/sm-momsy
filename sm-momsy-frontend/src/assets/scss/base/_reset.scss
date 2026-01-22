@@ -1,0 +1,271 @@
+// scss/base/_reset.scss
+// Reset CSS moderno e normalizzazione
+@use "sass:color";
+@use "sass:map";
+@use '../abstracts' as *;
+
+// Box sizing universale
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Rimuove il margine in tutti i browser
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, section, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+}
+
+// HTML5 display-role reset per i browser più vecchi
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+// HTML di base
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+// Body di base
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-base;
+  color: $gray-900;
+  background-color: $body-bg-light;
+  text-align: left;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @include theme-transition(color, background-color);
+}
+
+// Impostazioni line-height per body
+body {
+  line-height: 1.5;
+}
+
+// Rimuove lo stile lista predefinito
+ol, ul {
+  list-style: none;
+}
+
+// Rimuove le virgolette da quotes
+blockquote, q {
+  quotes: none;
+  &:before,
+  &:after {
+    content: '';
+    content: none;
+  }
+}
+
+// Tabelle
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// Links
+a {
+  color: $primary;
+  text-decoration: none;
+  background-color: transparent;
+  @include theme-transition(color);
+  &:hover {
+    color: color.adjust($primary, $lightness: 15%);
+    text-decoration: underline;
+  }
+  &:focus {
+    outline: none;
+  }
+  &:not([href]):not([class]),
+  &:not([href]):not([class]):hover {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+// Immagini
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-style: none;
+}
+
+// SVG
+svg {
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+// Form controls
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+  margin: 0;
+}
+button,
+input {
+  overflow: visible;
+}
+button,
+select {
+  text-transform: none;
+}
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  -webkit-appearance: button;
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+// Rimuovi bordi interni in Firefox
+button::-moz-focus-inner,
+[type="button"]::-moz-focus-inner,
+[type="reset"]::-moz-focus-inner,
+[type="submit"]::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+// Ripristina stili focus per compatibilità
+button:-moz-focusring,
+[type="button"]:-moz-focusring,
+[type="reset"]:-moz-focusring,
+[type="submit"]:-moz-focusring {
+  outline: 1px dotted ButtonText;
+}
+
+// Textarea
+textarea {
+  overflow: auto;
+  resize: vertical;
+}
+
+// iOS style inconsistency
+[type="number"]::-webkit-inner-spin-button,
+[type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+
+// Nascondi icon search in Chrome e Safari
+[type="search"] {
+  -webkit-appearance: textfield;
+  outline-offset: -2px;
+  &::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+// Stile file selezionato
+[type="file"] {
+  cursor: pointer;
+}
+
+// Elementi in linea del browser
+progress {
+  vertical-align: baseline;
+}
+
+// Selezione testo
+::selection {
+  background-color: rgba($primary, 0.25);
+  color: $gray-900;
+}
+
+// Caret cursore
+::-webkit-input-placeholder {
+  color: $gray-500;
+  opacity: 1;
+}
+::-moz-placeholder {
+  color: $gray-500;
+  opacity: 1;
+}
+:-ms-input-placeholder {
+  color: $gray-500;
+  opacity: 1;
+}
+::-ms-input-placeholder {
+  color: $gray-500;
+  opacity: 1;
+}
+::placeholder {
+  color: $gray-500;
+  opacity: 1;
+}
+
+// Focus migliorato per accessibilità
+:focus-visible {
+  @include focus-outline;
+}
+
+// Nascondi elementi con aria-hidden
+[aria-hidden="true"] {
+  display: none !important;
+}
+
+// Ripristina corsivo
+i,
+em {
+  font-style: italic;
+}
+
+// Ripristina grassetto
+b,
+strong {
+  font-weight: $font-weight-bold;
+}
+
+// Rimuovi outline per elementi non-interattivi
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: 0 !important;
+}
+
+// Fix per dimensioni audio e video
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+// Nasconde elementi con [hidden]
+[hidden] {
+  display: none !important;
+}
+
+// RIMOSSE le sezioni duplicate di .d-* e .sr-only

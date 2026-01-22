@@ -1,0 +1,357 @@
+# SM Momsy OMS - Application Configuration
+server:
+  address: 0.0.0.0
+  port: 8080
+spring:
+  application:
+    name: sm-momsy-oms
+  
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:sm-oms}
+    username: ${DB_USERNAME:admin@sm}
+    password: ${DB_PASSWORD:admin@sm}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        enable_lazy_load_no_trans: true
+        dialect: com.sm.oms.config.CustomPostgreSQLDialect
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        format_sql: true
+        show_sql: false
+        use_sql_comments: true
+        # Force Hibernate to use PostgreSQL CAST for enums
+        type:
+          descriptor:
+            sql:
+              BasicBinder: TRACE
+  
+  # Flyway Configuration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+  
+  # Redis Configuration
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:admin@nk}
+      database: 0
+      timeout: 60000
+      jedis:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+  
+  # Session Configuration
+  session:
+    redis:
+      namespace: "SM_OMS:spring:session"  # Usa lo stesso prefisso
+      flush-mode: on-save
+      cleanup-cron: "0 */5 * * * *"  # Cleanup ogni 5 minuti
+  
+  # Mail Configuration
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:xx.xx@gmail.com}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000
+      cache-null-values: false
+
+# Application Configuration
+app:
+  name: SM Momsy OMS
+  version: 1.0.0
+  description: Order Management System for SM Momsy
+  frontendUrl: http://localhost:4200
+  # Deployment Configuration
+  deploy:
+    profile: ${SPRING_PROFILES_ACTIVE:dev}
+    dev-mode: true
+    csrf-disable: true
+    cors-disable: false
+    send-emails-enabled: true
+    send-sms-enabled: false
+    send-whatsapp-enabled: false
+    allowed-origins:
+      - http://localhost:4200
+      - http://localhost:3000
+      - http://127.0.0.1:4200
+      - http://127.0.0.1:8080
+      - http://localhost:8080
+      - http://192.168.1.137:4200
+      - http://192.168.1.137:8080
+  
+  # Security Configuration
+  security:
+    system-admin-uuid: a0000000-0000-0000-0000-000000000001
+    max-login-attempts: 5
+    lockout-duration-minutes: 15
+    password-reset-token-validity-hours: 1
+    
+    # Admin Password Reset Configuration
+    admin-reset:
+      token-validity-hours: 24
+      max-resets-per-hour: 10
+      notification-enabled: true
+      frontend-reset-url: http://localhost:4200/reset-password
+    
+  # Redis Configuration
+  redis:
+    key-prefix: "SM_OMS:"
+    default-ttl: PT10M
+    caches:
+      - name: users
+        ttl: PT30M
+      - name: user_permissions
+        ttl: PT1H
+      - name: user_stats
+        ttl: PT5M
+      - name: auth_sessions
+        ttl: PT24H
+      - name: "enumerations"
+        ttl: PT24H
+      - name: "locations"
+        ttl: 1h
+      - name: "locations_active"
+        ttl: 1h
+      - name: admin_reset_tokens
+        ttl: 24h
+      - name: trackings
+        ttl: PT30M
+      - name: tracking_stats
+        ttl: PT5M
+      - name: carriers
+        ttl: PT24H  
+      - name: geo_locations
+        ttl: PT24H
+        
+  # WebSocket Configuration
+  websocket:
+    enabled: true
+    prefix: /ws
+    endpoint: /notifications
+    topic:
+      name: /topic
+      user-prefix: /user
+      notification-path: /notifications
+    heartbeat:
+      enabled: true
+      interval: 30000
+  
+  # Audit Configuration
+  audit:
+    enabled: true
+    include-request-details: true
+    include-old-values: true
+    include-new-values: true
+    async: true
+    
+  password-recovery:
+    otp:
+      length: 6
+      expiration-minutes: 10
+      max-attempts: 5
+    reset-token:
+      expiration-minutes: 15
+    rate-limit:
+      max-requests: 3
+      time-window-minutes: 15
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:YourVerySecureSecretKeyThatIsAtLeast256BitsLongForHS256AlgorithmToWorkProperly}
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+# Cache Eviction
+cache:
+  eviction:
+    interval: 3600000
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.sm.oms: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: INFO
+    org.springframework.http: DEBUG
+    org.apache.http: DEBUG
+    jdk.httpclient: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  file:
+    name: logs/sm-oms.log
+    max-size: 10MB
+    max-history: 30
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Management Endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# SpringDoc OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  show-actuator: false
+  
+# Polling Configuration
+polling:
+  enabled: true
+  thread-pool:
+    core-size: 5
+    max-size: 10
+    queue-capacity: 100
+  batch-size: 50
+  scheduling:
+    initial-delay: 60000      # 1 minute initial delay
+    fixed-delay: 120000       # 2 minutes between runs
+  retry:
+    max-attempts: 3
+    backoff-multiplier: 2
+    initial-interval: 1000
+
+# Alert Detection Configuration  
+alerts:
+  detection:
+    enabled: true
+    thresholds:
+      # Delays
+      delay-days: 2
+      severe-delay-days: 5
+      critical-delay-days: 7
+      # Updates
+      no-update-days: 7
+      # Expiration
+      expiring-soon-days: 5
+      # ETA Changes
+      eta-change-hours: 48
+      # ✅ NEW: Customs
+      customs-clearance-days: 3
+      # ✅ NEW: Port Congestion
+      port-congestion-days: 5
+      # ✅ NEW: Arrival Imminent
+      arrival-imminent-hours: 48
+      
+      
+# Carrier Integration Configuration - UPDATED
+carriers:
+  # Global carrier integration settings
+  integration:
+    enabled: ${CARRIER_INTEGRATION_ENABLED:false}  # ✅ NEW: Global toggle
+    use-mock-in-dev: true  # ✅ NEW: Use mock service in dev mode
+    fetch-on-refresh: ${CARRIER_FETCH_ON_REFRESH:false}
+    
+  maersk:
+    # ✅ NEW: Per-carrier enable/disable
+    enabled: ${MAERSK_INTEGRATION_ENABLED:false}
+    api:
+#      base-url: ${MAERSK_API_URL:https://api.maersk.com}
+      base-url: ${MAERSK_API_URL:http://localhost:8081/api/maersk}
+      consumer-key: ${MAERSK_CONSUMER_KEY:}
+      consumer-secret: ${MAERSK_CONSUMER_SECRET:}
+      timeout: 30000
+      max-retry: 3
+      rate-limit:
+        requests-per-minute: 60
+        requests-per-hour: 4000
+    polling:
+      default-frequency-hours: 6
+      min-frequency-hours: 1
+      max-frequency-hours: 24
+    oauth:
+#      token-url: ${MAERSK_OAUTH_URL:https://api.maersk.com/oauth2/token}
+      token-url: ${MAERSK_API_URL:http://localhost:8081/api/maersk/oauth2/token}
+      grant-type: client_credentials
+      scope: "tracking:read"
+      
+  msc:
+    # ✅ NEW: Per-carrier enable/disable
+    enabled: ${MSC_INTEGRATION_ENABLED:false}
+    api:
+      base-url: ${MSC_API_URL:https://portal.api.msc.com/dpo/trackandtrace/v2.2}
+      api-key: ${MSC_API_KEY:}
+      timeout: 30000
+      max-retry: 3
+      rate-limit:
+        requests-per-minute: 30
+        requests-per-hour: 2000
+    polling:
+      default-frequency-hours: 8
+      min-frequency-hours: 2
+      max-frequency-hours: 24
+      
+  # ✅ NEW: CMA CGM configuration
+  cmacgm:
+    enabled: ${CMACGM_INTEGRATION_ENABLED:false}
+    api:
+      base-url: ${CMACGM_API_URL:}
+      api-key: ${CMACGM_API_KEY:}
+      timeout: 30000
+      max-retry: 3
+    polling:
+      default-frequency-hours: 8
+      min-frequency-hours: 2
+      max-frequency-hours: 24   
+      
+      
+# Mock Data Configuration (dev only)
+mock:
+  enabled: ${app.deploy.dev-mode:true}
+  auto-advance: false  # ✅ CHANGED: Manual advancement only
+  webhook:
+    enabled: true
+    base-path: /api/v1/mock/webhooks    

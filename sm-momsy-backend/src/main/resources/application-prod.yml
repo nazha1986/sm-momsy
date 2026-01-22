@@ -1,0 +1,13 @@
+# application-prod.yml
+spring:
+  jpa:
+    show-sql: false
+  
+  devtools:
+    restart:
+      enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.sm.oms: INFO

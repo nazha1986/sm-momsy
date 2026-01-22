@@ -1,0 +1,50 @@
+// main.scss - Versione Semplificata
+@use "sass:color";
+@use "sass:map";
+@use "sass:math";
+
+// 1. Solo abstractions
+@use 'abstracts' as *;
+
+// 2. Base
+@use 'base/reset';
+@use 'base/typography';
+// @use 'base/utilities';
+@use 'base/animations';
+
+// 3. Layout
+@use 'layout/grid';
+
+// 4. Componenti
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/forms';
+@use 'components/tables';
+@use 'components/modals';
+@use 'components/alerts';
+@use 'components/badges';
+@use 'components/dropdowns';
+@use 'components/tabs';
+@use 'components/progress';
+@use 'components/tooltips';
+@use 'components/notifications';
+@use 'components/loaders';
+@use 'components/pagination';
+@use 'components/utilities';
+@use 'components/timeline';
+
+//5. pages
+@use 'pages/common';
+@use 'pages/error';
+
+// 6. SOLO TEMA DEFAULT
+@use 'themes/default';
+
+
+i-feather {
+  @include flex-center;  
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}

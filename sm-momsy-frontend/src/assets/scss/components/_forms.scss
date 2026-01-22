@@ -1,0 +1,1135 @@
+// scss/components/_forms.scss
+// Controlli form, input, checkbox, radio, ecc.
+@use "sass:color";
+@use "sass:map";
+@use '../abstracts' as *;
+@use '../base/animations';
+
+// -----------------------------
+// FORM BASE
+// -----------------------------
+.form {
+
+  // Spacing tra elementi form
+  &-group {
+    margin-bottom: 1.25rem;
+
+    &--inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+
+      .form-label {
+        margin-bottom: 0;
+        margin-right: 1rem;
+      }
+    }
+
+    &--row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-right: -0.5rem;
+      margin-left: -0.5rem;
+
+      >* {
+        flex: 1 0 0%;
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
+      }
+    }
+  }
+
+  // Etichette form
+  &-label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-weight: $font-weight-medium;
+    color: $gray-800;
+
+    // Label richiesto
+    &.required::after {
+      content: '*';
+      color: $danger;
+      margin-left: 0.25rem;
+    }
+  }
+
+  // Testo helper sotto input
+  &-text {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: $font-size-sm;
+    color: $gray-600;
+  }
+
+  // Feedback validazione
+  &-feedback {
+    display: none;
+    width: 100%;
+    margin-top: 0.375rem;
+    font-size: $font-size-sm;
+
+    &--valid {
+      display: block;
+      color: $success;
+    }
+
+    &--invalid {
+      display: block;
+      color: $danger;
+    }
+  }
+
+  // Layout orizzontale
+  &-horizontal {
+    display: flex;
+    flex-wrap: wrap;
+
+    .form-label {
+      flex: 0 0 25%;
+      max-width: 25%;
+      display: flex;
+      align-items: center;
+      margin-bottom: 0;
+      padding-right: 1rem;
+
+      @include respond-down(sm) {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .form-control-wrapper {
+      flex: 0 0 75%;
+      max-width: 75%;
+
+      @include respond-down(sm) {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+// -----------------------------
+// FORM CONTROLS BASE (input, textarea, select)
+// -----------------------------
+.form-control {
+  display: block;
+  width: 100%;
+  padding: $input-padding-y $input-padding-x;
+  font-size: $input-font-size;
+  font-weight: $font-weight-normal;
+  line-height: 1.5;
+  color: $gray-900;
+  background-color: white;
+  background-clip: padding-box;
+  border: $input-border-width solid $gray-300;
+  border-radius: $input-border-radius;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  // Placeholder
+  &::placeholder {
+    color: $gray-500;
+    opacity: 1;
+  }
+
+  // Disabled
+  &:disabled,
+  &[readonly] {
+    background-color: $gray-100;
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  // Focus state
+  &:focus {
+    border-color: color.adjust($primary, $lightness: 10%);
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+  }
+
+  // Validation states
+  &.is-valid {
+    border-color: $success;
+
+    &:focus {
+      border-color: $success;
+      box-shadow: 0 0 0 0.2rem rgba($success, 0.25);
+    }
+  }
+
+  &.is-invalid {
+    border-color: $danger;
+
+    &:focus {
+      border-color: $danger;
+      box-shadow: 0 0 0 0.2rem rgba($danger, 0.25);
+    }
+  }
+
+  // Select
+  &:where(select) {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+
+    &::-ms-expand {
+      display: none;
+    }
+
+    &[multiple],
+    &[size]:not([size="1"]) {
+      padding-right: $input-padding-x;
+      background-image: none;
+    }
+  }
+
+  // Textarea
+  &:where(textarea) {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  // Sizes
+  &--sm {
+    padding: $btn-padding-y-sm $btn-padding-x-sm;
+    font-size: $font-size-sm;
+    border-radius: $border-radius-sm;
+  }
+
+  &--lg {
+    padding: $btn-padding-y-lg $btn-padding-x-lg;
+    font-size: $font-size-lg;
+    border-radius: $border-radius-lg;
+  }
+
+  // Input icon (prefisso o suffisso)
+  &-icon {
+    position: relative;
+
+    .icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $gray-500;
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+
+    &--prefix {
+      .icon {
+        left: 0.75rem;
+      }
+
+      .form-control {
+        padding-left: 2.5rem;
+      }
+    }
+
+    &--suffix {
+      .icon {
+        right: 0.75rem;
+      }
+
+      .form-control {
+        padding-right: 2.5rem;
+      }
+    }
+  }
+
+  // Floating label (Material Design style)
+  &-floating {
+    position: relative;
+
+    .form-control {
+      height: calc(3.5rem + 2px);
+      padding: 1.25rem 0.75rem 0.25rem;
+      line-height: 1.25;
+
+      &:focus,
+      &:not(:placeholder-shown) {
+        padding-top: 1.625rem;
+        padding-bottom: 0.625rem;
+      }
+
+      &:focus~.form-floating-label,
+      &:not(:placeholder-shown)~.form-floating-label {
+        opacity: 0.65;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+      }
+    }
+
+    .form-floating-label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 1rem 0.75rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      border: 1px solid transparent;
+      transform-origin: 0 0;
+      transition: opacity .1s ease-in-out, transform .1s ease-in-out;
+      color: $gray-500;
+    }
+  }
+}
+
+// -----------------------------
+// CHECKBOX E RADIO
+// -----------------------------
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+  padding-left: 1.75rem;
+  min-height: 1.5rem;
+  position: relative;
+
+  &--inline {
+    display: inline-flex;
+    margin-right: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  &-input {
+    position: absolute;
+    margin-top: 0.25rem;
+    margin-left: -1.75rem;
+    width: 1rem;
+    height: 1rem;
+
+    [type="checkbox"] {
+      border-radius: 0.25rem;
+    }
+
+    [type="radio"] {
+      border-radius: 50%;
+    }
+  }
+
+  &-label {
+    margin-bottom: 0;
+    font-weight: $font-weight-normal;
+    display: block;
+    color: $gray-800;
+  }
+
+  &-description {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: $font-size-sm;
+    color: $gray-600;
+  }
+}
+
+// Custom checkboxes e radio
+.custom-control {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+  min-height: 1.5rem;
+  position: relative;
+  padding-left: 2rem;
+
+  &--inline {
+    display: inline-flex;
+    margin-right: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  &-input {
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+
+    &:checked~.custom-control-label::before {
+      color: white;
+      border-color: $primary;
+      background-color: $primary;
+    }
+
+    &:focus~.custom-control-label::before {
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+
+    &:disabled~.custom-control-label {
+      color: $gray-500;
+
+      &::before {
+        background-color: $gray-200;
+      }
+    }
+  }
+
+  &-label {
+    margin-bottom: 0;
+    position: relative;
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 0.25rem;
+      left: -2rem;
+      display: block;
+      width: 1.25rem;
+      height: 1.25rem;
+      content: "";
+    }
+
+    &::before {
+      pointer-events: none;
+      background-color: white;
+      border: 1px solid $gray-400;
+    }
+
+    &::after {
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 50% 50%;
+    }
+  }
+
+  // Checkbox personalizzato
+  &-checkbox {
+    .custom-control-label::before {
+      border-radius: 0.25rem;
+    }
+
+    .custom-control-input:checked~.custom-control-label::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    .custom-control-input:indeterminate~.custom-control-label::before {
+      border-color: $primary;
+      background-color: $primary;
+    }
+
+    .custom-control-input:indeterminate~.custom-control-label::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E");
+    }
+  }
+
+  // Radio personalizzato
+  &-radio {
+    .custom-control-label::before {
+      border-radius: 50%;
+    }
+
+    .custom-control-input:checked~.custom-control-label::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5' fill='white'/%3E%3C/svg%3E");
+    }
+  }
+}
+
+// -----------------------------
+// TOGGLE SWITCH
+// -----------------------------
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 3rem;
+  height: 1.5rem;
+  margin-bottom: 0;
+
+  // Input nascosto
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked+.switch__slider {
+      background-color: $primary;
+
+      &::before {
+        transform: translateX(1.5rem);
+      }
+    }
+
+    &:focus+.switch__slider {
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+
+    &:disabled+.switch__slider {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  // Slider
+  &__slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $gray-300;
+    transition: .4s;
+    border-radius: 1.5rem;
+
+    &::before {
+      position: absolute;
+      content: "";
+      height: 1.25rem;
+      width: 1.25rem;
+      left: 0.125rem;
+      bottom: 0.125rem;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+  }
+
+  // Dimensioni
+  &--sm {
+    width: 2.5rem;
+    height: 1.25rem;
+
+    .switch__slider::before {
+      height: 0.875rem;
+      width: 0.875rem;
+      left: 0.25rem;
+      bottom: 0.1875rem;
+    }
+
+    input:checked+.switch__slider::before {
+      transform: translateX(1.125rem);
+    }
+  }
+
+  &--lg {
+    width: 3.5rem;
+    height: 1.75rem;
+
+    .switch__slider::before {
+      height: 1.5rem;
+      width: 1.5rem;
+      left: 0.125rem;
+      bottom: 0.125rem;
+    }
+
+    input:checked+.switch__slider::before {
+      transform: translateX(1.75rem);
+    }
+  }
+
+  // Varianti colore
+  &--success input:checked+.switch__slider {
+    background-color: $success;
+  }
+
+  &--danger input:checked+.switch__slider {
+    background-color: $danger;
+  }
+
+  &--warning input:checked+.switch__slider {
+    background-color: $warning;
+  }
+
+  &--info input:checked+.switch__slider {
+    background-color: $info;
+  }
+}
+
+// -----------------------------
+// INPUT GROUP
+// -----------------------------
+.input-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 100%;
+
+  // Input nel gruppo
+  >.form-control {
+    position: relative;
+    flex: 1 1 auto;
+    width: 1%;
+    margin-bottom: 0;
+
+    &:focus {
+      z-index: 3;
+    }
+  }
+
+  // Addon (prefisso/suffisso)
+  &-text {
+    display: flex;
+    align-items: center;
+    padding: $input-padding-y $input-padding-x;
+    margin-bottom: 0;
+    font-size: $input-font-size;
+    font-weight: normal;
+    line-height: 1.5;
+    color: $gray-700;
+    text-align: center;
+    white-space: nowrap;
+    background-color: $gray-100;
+    border: 1px solid $gray-300;
+
+    // Input-group-text con icona
+    .icon {
+      font-size: 1.1em;
+    }
+  }
+
+  // Posizionamento elementi
+  &-prepend {
+    margin-right: -1px;
+
+    >.input-group-text {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  &-append {
+    margin-left: -1px;
+
+    >.input-group-text {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  >.form-control:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  >.form-control:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  // Dimensioni
+  &--sm {
+    .form-control {
+      @extend .form-control--sm;
+    }
+
+    .input-group-text {
+      padding: $btn-padding-y-sm $btn-padding-x-sm;
+      font-size: $font-size-sm;
+    }
+  }
+
+  &--lg {
+    .form-control {
+      @extend .form-control--lg;
+    }
+
+    .input-group-text {
+      padding: $btn-padding-y-lg $btn-padding-x-lg;
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+// -----------------------------
+// FILE INPUT
+// -----------------------------
+.form-file {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  height: calc(1.5em + 0.75rem + 2px);
+  margin-bottom: 0;
+
+  &-input {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: calc(1.5em + 0.75rem + 2px);
+    margin: 0;
+    opacity: 0;
+
+    &:focus~.form-file-label {
+      border-color: color.adjust($primary, $lightness: 10%);
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+
+    &[disabled]~.form-file-label {
+      background-color: $gray-100;
+    }
+  }
+
+  &-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    height: calc(1.5em + 0.75rem + 2px);
+    border: 1px solid $gray-300;
+    border-radius: $input-border-radius;
+    background-color: white;
+  }
+
+  &-text {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    padding: $input-padding-y $input-padding-x;
+    overflow: hidden;
+    font-weight: $font-weight-normal;
+    color: $gray-700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-button {
+    display: flex;
+    align-items: center;
+    padding: $input-padding-y $input-padding-x;
+    color: $gray-700;
+    background-color: $gray-100;
+    border-left: 1px solid $gray-300;
+    border-radius: 0 $input-border-radius $input-border-radius 0;
+  }
+}
+
+// -----------------------------
+// RANGE INPUT
+// -----------------------------
+.form-range {
+  width: 100%;
+  height: 1.5rem;
+  padding: 0;
+  background-color: transparent;
+  appearance: none;
+
+  &:focus {
+    outline: 0;
+
+    &::-webkit-slider-thumb {
+      box-shadow: 0 0 0 1px white, 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+
+    &::-moz-range-thumb {
+      box-shadow: 0 0 0 1px white, 0 0 0 0.2rem rgba($primary, 0.25);
+    }
+  }
+
+  &::-webkit-slider-thumb {
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.25rem;
+    background-color: $primary;
+    border: 0;
+    border-radius: 1rem;
+    appearance: none;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    &:active {
+      background-color: color.adjust($primary, $lightness: 25%);
+    }
+  }
+
+  &::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 0.5rem;
+    color: transparent;
+    cursor: pointer;
+    background-color: $gray-300;
+    border-color: transparent;
+    border-radius: 1rem;
+  }
+
+  &::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    background-color: $primary;
+    border: 0;
+    border-radius: 1rem;
+    appearance: none;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    &:active {
+      background-color: color.adjust($primary, $lightness: 25%);
+    }
+  }
+
+  &::-moz-range-track {
+    width: 100%;
+    height: 0.5rem;
+    color: transparent;
+    cursor: pointer;
+    background-color: $gray-300;
+    border-color: transparent;
+    border-radius: 1rem;
+  }
+
+  &:disabled {
+    &::-webkit-slider-thumb {
+      background-color: $gray-500;
+    }
+
+    &::-moz-range-thumb {
+      background-color: $gray-500;
+    }
+  }
+}
+
+// -----------------------------
+// COLOR PICKER
+// -----------------------------
+.form-color {
+  width: 3rem;
+  height: calc(1.5em + 0.75rem + 2px);
+  padding: 0.1875rem;
+  background-color: white;
+  border: 1px solid $gray-300;
+  border-radius: $border-radius;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-color-swatch {
+    border: none;
+    border-radius: $border-radius-sm;
+  }
+
+  &::-moz-color-swatch {
+    border: none;
+    border-radius: $border-radius-sm;
+  }
+}
+
+// -----------------------------
+// SELECT2-LIKE COMPONENT
+// -----------------------------
+.select-custom {
+  position: relative;
+
+  &__control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: $input-height;
+    padding: $input-padding-y $input-padding-x;
+    background-color: white;
+    border: 1px solid $gray-300;
+    border-radius: $input-border-radius;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+
+    &:hover {
+      border-color: $gray-400;
+    }
+
+    &--is-focused,
+    &:focus {
+      border-color: color.adjust($primary, $lightness: 10%);
+      box-shadow: 0 0 0 0.2rem rgba($primary, 0.25);
+      outline: 0;
+    }
+
+    &--is-disabled {
+      background-color: $gray-100;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  }
+
+  &__value-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  &__single-value {
+    max-width: calc(100% - 8px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__multi-value {
+    display: flex;
+    align-items: center;
+    background-color: rgba($primary, 0.1);
+    border-radius: $border-radius-sm;
+    padding: 0.125rem 0.5rem 0.125rem 0.25rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.125rem;
+
+    &__label {
+      padding-left: 0.25rem;
+      font-size: 0.85em;
+    }
+
+    &__remove {
+      margin-left: 0.5rem;
+      color: $gray-700;
+      cursor: pointer;
+
+      &:hover {
+        color: $danger;
+      }
+    }
+  }
+
+  &__placeholder {
+    color: $gray-500;
+  }
+
+  &__indicators {
+    display: flex;
+    align-items: center;
+  }
+
+  &__indicator {
+    padding: 0 0.5rem;
+    color: $gray-500;
+    display: flex;
+
+    &:hover {
+      color: $gray-700;
+    }
+  }
+
+  &__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: map.get($z-index-levels, dropdown);
+    margin-top: 0.5rem;
+    background-color: white;
+    border-radius: $border-radius;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border: 1px solid $gray-200;
+  }
+
+  &__menu-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+    @include custom-scrollbar();
+  }
+
+  &__option {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+
+    &:hover {
+      background-color: rgba($primary, 0.1);
+    }
+
+    &--is-focused {
+      background-color: rgba($primary, 0.1);
+    }
+
+    &--is-selected {
+      background-color: $primary;
+      color: white;
+
+      &:hover {
+        background-color: color.adjust($primary, $lightness: 5%);
+      }
+    }
+  }
+}
+
+// -----------------------------
+// FORM LAYOUTS
+// -----------------------------
+// Grid form
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -0.5rem;
+  margin-left: -0.5rem;
+
+  >.col,
+  >[class*="col-"] {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+}
+
+// Input sizes
+.col-form-label {
+  padding-top: calc(#{$input-padding-y} + #{$input-border-width});
+  padding-bottom: calc(#{$input-padding-y} + #{$input-border-width});
+  margin-bottom: 0;
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+.col-form-label-lg {
+  padding-top: calc(#{$btn-padding-y-lg} + #{$input-border-width});
+  padding-bottom: calc(#{$btn-padding-y-lg} + #{$input-border-width});
+  font-size: $font-size-lg;
+}
+
+.col-form-label-sm {
+  padding-top: calc(#{$btn-padding-y-sm} + #{$input-border-width});
+  padding-bottom: calc(#{$btn-padding-y-sm} + #{$input-border-width});
+  font-size: $font-size-sm;
+}
+
+// Form with help icon
+.form-group-help {
+  position: relative;
+
+  .form-label {
+    display: flex;
+    align-items: center;
+  }
+
+  .help-icon {
+    margin-left: 0.5rem;
+    font-size: 0.9em;
+    color: $gray-500;
+    cursor: pointer;
+    position: relative;
+
+    &:hover {
+      color: $primary;
+    }
+
+    .help-tooltip {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background-color: $gray-900;
+      color: white;
+      border-radius: $border-radius;
+      font-size: 0.8rem;
+      font-weight: $font-weight-normal;
+      white-space: nowrap;
+      z-index: map.get($z-index-levels, tooltip);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s, visibility 0.2s;
+      pointer-events: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -0.375rem;
+        border-width: 0.375rem;
+        border-style: solid;
+        border-color: $gray-900 transparent transparent transparent;
+      }
+    }
+  }
+
+  &:hover .help-tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Password toggle
+.password-field {
+  position: relative;
+
+  .toggle-password {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: $secondary;
+    z-index: 2;
+    background: none;
+    border: none;
+    &:hover {
+        color: $primary;
+    }
+
+    i-feather {
+        width: 18px;
+        height: 18px;
+    }
+  }
+
+  .form-control {
+    padding-right: 2.5rem;
+  }
+}
+
+// Date picker base
+.datepicker {
+  position: relative;
+
+  &__icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $gray-500;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .form-control {
+    padding-right: 2.5rem;
+  }
+}
+
+// Input with icon right
+.input-icon-right {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+// Password strength indicator
+.password-strength {
+    &__bar {
+        height: 4px;
+        background-color: $gray-200;
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    &__fill {
+        height: 100%;
+        transition: width 0.3s ease, background-color 0.3s ease;
+        border-radius: 2px;
+
+        &--danger {
+            background-color: $danger;
+        }
+
+        &--warning {
+            background-color: $warning;
+        }
+
+        &--success {
+            background-color: $success;
+        }
+    }
+
+    &__label {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+    }
+}

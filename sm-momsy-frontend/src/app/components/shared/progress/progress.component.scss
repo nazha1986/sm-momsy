@@ -1,0 +1,18 @@
+// src/app/components/shared/progress/progress.component.scss
+
+// Importa gli abstracts per utilizzare le variabili e i mixin
+@use '../../../../assets/scss/abstracts' as *;
+
+// Il componente utilizza già gli stili globali da _progress.scss
+// Questo file può contenere override o stili specifici del componente Angular
+
+:host {
+  display: block;
+}
+
+// Eventuali personalizzazioni specifiche per Angular
+.progress-labeled {
+  &__top {
+    margin-bottom: 0.5rem;
+  }
+}

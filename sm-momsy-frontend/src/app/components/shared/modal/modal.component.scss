@@ -1,0 +1,401 @@
+// src/app/components/shared/modal/modal.component.scss
+@use "sass:map";
+@use '../../../../assets/scss/abstracts' as *;
+/**
+ * Modal Component Styles
+ * Estende gli stili base del _modals.scss con personalizzazioni per Angular
+ */
+
+// Import degli stili base
+@use '../../../../assets/scss/components/modals';
+
+/**
+ * Host Element Styling
+ * Stili applicati all'elemento host del componente Angular
+ */
+:host {
+  position: relative;
+  z-index: map.get($z-index-levels, modal);
+
+  // Quando il modal è aperto
+  &.modal-open {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    .modal {
+      pointer-events: auto;
+    }
+  }
+
+  // Prevenzione scroll body
+  &.modal-open ~ body,
+  &.modal-open body {
+    overflow: hidden;
+  }
+}
+
+/**
+ * Estensioni e personalizzazioni per Angular
+ */
+
+// Modal con animazioni migliorate per Angular
+.modal {
+  // Animazioni smooth per il componente
+  &.fade {
+    transition: opacity 0.15s linear;
+    
+    .modal-dialog {
+      transition: transform 0.3s ease-out;
+      transform: translate(0, -50px);
+    }
+
+    &.show .modal-dialog {
+      transform: none;
+    }
+  }
+
+  // Stato iniziale per tutte le animazioni
+  &:not(.show) {
+    opacity: 0;
+  }
+
+  &.show {
+    opacity: 1;
+  }
+
+  // Loading state per i pulsanti
+  .btn-loading {
+    position: relative;
+    pointer-events: none;
+    
+    .spinner {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .spinner--sm {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-width: 1.5px;
+    }
+  }
+}
+
+// Keyframes per loading spinner
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/**
+ * Miglioramenti per l'accessibilità
+ */
+.modal-dialog {
+  // Migliore focus outline
+  &:focus {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  // Skip link per screen readers
+  .sr-skip {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+
+    &:focus {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+  }
+}
+
+/**
+ * Varianti aggiuntive specifiche per Angular
+ */
+
+// Modal con bordo colorato dinamico
+.modal--border-dynamic {
+  .modal-content {
+    border-top: 4px solid var(--modal-border-color, #{$primary});
+  }
+}
+
+// Modal con header colorato dinamico
+.modal--header-dynamic {
+  .modal-header {
+    background-color: var(--modal-header-bg, #{$primary});
+    color: var(--modal-header-color, white);
+    border-bottom: none;
+
+    .modal-title {
+      color: inherit;
+    }
+
+    .modal-close {
+      color: var(--modal-header-color, white);
+      opacity: 0.8;
+      
+      &:hover {
+        opacity: 1;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+
+/**
+ * Responsive enhancements
+ */
+@include respond-down(sm) {
+  .modal-dialog {
+    margin: 0.5rem;
+    
+    &:not(.modal-dialog-fullscreen):not(.modal-dialog-fullscreen-sm-down) {
+      margin: 0.5rem;
+    }
+  }
+  
+  // Footer responsivo
+  .modal-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  // Header su mobile
+  .modal-header {
+    padding: 0.75rem 1rem;
+    
+    .modal-title {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+/**
+ * Dark mode support
+ */
+@media (prefers-color-scheme: dark) {
+  .modal {
+    .modal-content {
+      background-color: var(--bs-dark, #{$gray-800});
+      color: var(--bs-light, #{$gray-100});
+      border-color: var(--bs-gray-700, #{$gray-700});
+    }
+
+    .modal-header {
+      border-bottom-color: var(--bs-gray-700, #{$gray-700});
+    }
+
+    .modal-footer {
+      border-top-color: var(--bs-gray-700, #{$gray-700});
+    }
+  }
+
+  .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+/**
+ * Print styles
+ */
+@media print {
+  .modal,
+  .modal-backdrop {
+    display: none !important;
+  }
+}
+
+/**
+ * Reduced motion support
+ */
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    .modal-dialog {
+      transition: none;
+    }
+    
+    &.fade {
+      transition: none;
+    }
+  }
+  
+  .btn-loading .spinner {
+    animation: none;
+  }
+}
+
+/**
+ * High contrast mode
+ */
+@media (prefers-contrast: high) {
+  .modal {
+    .modal-content {
+      border: 2px solid;
+    }
+    
+    .modal-close {
+      border: 1px solid;
+    }
+  }
+}
+
+/**
+ * Utility classes specifiche per il componente
+ */
+.modal-body {
+  // Contenuto centrato
+  &--centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 200px;
+  }
+
+  // Contenuto con padding custom
+  &--compact {
+    padding: 1rem;
+  }
+
+  &--spacious {
+    padding: 2rem;
+  }
+}
+
+// Footer varianti
+.modal-footer {
+  // Footer con pulsanti stack su mobile
+  &--stack-mobile {
+    @include respond-down(sm) {
+      flex-direction: column;
+      
+      .btn {
+        width: 100%;
+        margin: 0.25rem 0;
+      }
+    }
+  }
+
+  // Footer con separatore
+  &--separated {
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1rem;
+      right: 1rem;
+      height: 1px;
+      background-color: var(--bs-border-color, #{$gray-200});
+    }
+  }
+}
+
+/**
+ * Animazioni avanzate per diverse varianti
+ */
+
+// Slide animations
+.modal--slide-up {
+  .modal-dialog {
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+  }
+  
+  &.show .modal-dialog {
+    transform: translateY(0);
+  }
+}
+
+.modal--slide-down {
+  .modal-dialog {
+    transform: translateY(-100%);
+    transition: transform 0.3s ease-out;
+  }
+  
+  &.show .modal-dialog {
+    transform: translateY(0);
+  }
+}
+
+.modal--slide-left {
+  .modal-dialog {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+  }
+  
+  &.show .modal-dialog {
+    transform: translateX(0);
+  }
+}
+
+.modal--slide-right {
+  .modal-dialog {
+    transform: translateX(100%);
+    transition: transform 0.3s ease-out;
+  }
+  
+  &.show .modal-dialog {
+    transform: translateX(0);
+  }
+}
+
+// Zoom animation
+.modal--zoom {
+  .modal-dialog {
+    transform: scale(0.3);
+    transition: transform 0.3s ease-out;
+  }
+  
+  &.show .modal-dialog {
+    transform: scale(1);
+  }
+}
+
+/**
+ * Specifiche per il componente Angular
+ */
+
+// Fix per l'integrazione con Angular CDK
+.cdk-overlay-container .modal {
+  position: relative;
+}
+
+// Fix per Angular Material integration
+.mat-dialog-container + .modal {
+  z-index: map.get($z-index-levels, modal) + 100;
+}
+
+/**
+ * Performance optimizations
+ */
+
+// GPU acceleration per animazioni smooth
+.modal-dialog {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+// Contenimento del reflow
+.modal-content {
+  contain: layout style paint;
+}
